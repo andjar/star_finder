@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>star_finder — Gaia DR4 Mission Control</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --panel-2: #192340;
+      --border: #27345a;
+      --text: #e6edf7;
+      --muted: #93a4c7;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --gold: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .pill.RUNNING { background: rgba(34,197,94,0.16); color: #4ade80; border-color: #22c55e; }
+    .pill.SCHEDULED { background: rgba(168,85,247,0.18); color: #d8b4fe; border-color: #a855f7; }
+    .pill.RETRY_WAITING { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: #f59e0b; }
+    .pill.COMPLETED { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: #38bdf8; }
+    .pill.PAUSED { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: #f59e0b; }
+    .pill.ERROR { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: #ef4444; }
+    .disk-bar {
+      display: flex; align-items: center; gap: 14px; font-size: 0.82rem; color: var(--muted);
+    }
+    .disk-bar strong { color: var(--good); }
+    main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 60px; display: grid; gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+    select, input[type="number"], input[type="text"] {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .check-row { flex-direction: row; align-items: center; gap: 8px; padding: 8px 0; color: var(--text); }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #071224; }
+    .btn-danger { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: #ef4444; }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+    .progress-wrap { margin-top: 12px; }
+    .progress-track { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); width: 0%; transition: width 0.35s ease; }
+    .funnel-row { display: grid; grid-template-columns: 220px 1fr 110px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.82rem; }
+    .funnel-bar { height: 12px; background: rgba(239,68,68,0.25); border-radius: 6px; overflow: hidden; }
+    .funnel-pass { height: 100%; background: var(--good); }
+    .log-box {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      height: 180px;
+      overflow-y: auto;
+      color: #b7c7e6;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: rgba(56,189,248,0.05); }
+    .badge { padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .tier-GOLD { background: rgba(234,179,8,0.18); color: #fde047; border: 1px solid #eab308; }
+    .tier-SILVER { background: rgba(148,163,184,0.2); color: #e2e8f0; border: 1px solid #94a3b8; }
+    .tier-CANDIDATE { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid #38bdf8; }
+    .badge-pass { background: rgba(34,197,94,0.18); color: #86efac; }
+    .badge-warn { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .niche-desc { font-size: 0.8rem; color: var(--muted); margin-top: 8px; padding: 8px 10px; background: var(--panel-2); border-radius: 8px; border-left: 3px solid var(--accent); }
+    /* Modal Inspector */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4,8,18,0.78); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      width: min(1100px, 96vw); max-height: 90vh; overflow-y: auto; padding: 20px 24px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .plots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin: 14px 0; }
+    .plots-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+    pre.doc-view {
+      background: #070b16; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      max-height: 300px; overflow: auto; font-size: 0.76rem; white-space: pre-wrap; color: #dbe7ff;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>star_finder — Gaia DR4 Mission Control</h1>
+      <span id="statusPill" class="pill">IDLE</span>
+      <select id="runSelect" title="Switch Run"></select>
+    </div>
+    <div class="disk-bar">
+      <span>Run Disk: <strong id="diskMb">0.00 MB</strong></span>
+      <span>Pruned CSVs: <strong id="prunedCount">0</strong> (<span id="reclaimedKb">0 KB</span> saved)</span>
+      <span>All Runs: <span id="totalDiskMb">0.00 MB</span></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Launcher Card -->
+    <section class="card">
+      <h2>Highest-Odds Stream-Prune Hunt Coordinator</h2>
+      <div class="controls">
+        <label>
+          Target Niche (Ordered by Discovery Odds)
+          <select id="nicheSelect"></select>
+        </label>
+        <label>
+          Run Name
+          <input id="runNameInput" type="text" value="live_dr4_hunt" />
+        </label>
+        <label>
+          Target Limit (Stars)
+          <input id="limitInput" type="number" min="10" max="50000" value="500" />
+        </label>
+        <label>
+          Micro-Batch Size
+          <input id="batchInput" type="number" min="5" max="100" value="20" />
+        </label>
+        <label>
+          CPU Workers
+          <input id="workersInput" type="number" min="1" max="22" value="8" />
+        </label>
+        <label>
+          Data Source Mode
+          <select id="modeSelect">
+            <option value="live">Live ESA Gaia DR4 (Dec 2+)</option>
+            <option value="demo">Offline Live Demo Simulation (Test Now)</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="pruneCheck" type="checkbox" checked />
+          <span>--stream-prune (delete rejected CSVs immediately)</span>
+        </label>
+        <div class="btn-row">
+          <button id="startBtn" class="btn-primary">Launch / Resume Hunt</button>
+          <button id="stopBtn" class="btn-danger" disabled>Pause</button>
+        </div>
+      </div>
+      <div id="nicheDesc" class="niche-desc"></div>
+      <div class="progress-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:4px;">
+          <span id="progressLabel">0 / 0 screened</span>
+          <span id="etaLabel">Throughput: 0 stars/min | ETA: —</span>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="grid-4">
+      <div class="kpi"><div class="label">Stars Screened</div><div id="kpiScreened" class="value">0</div><div id="kpiQueued" class="sub">of 0 queued</div></div>
+      <div class="kpi"><div class="label">Surviving Finalists</div><div id="kpiSurvivors" class="value" style="color:var(--good)">0</div><div id="kpiClasses" class="sub">—</div></div>
+      <div class="kpi"><div class="label">Rejected / Impostors Vetoed</div><div id="kpiRejected" class="value">0</div><div id="kpiPruned" class="sub">0 CSVs pruned</div></div>
+      <div class="kpi"><div class="label">Disk Footprint</div><div id="kpiDisk" class="value" style="color:var(--accent)">0.00 MB</div><div class="sub">Stream-prune keeps rejected disk ~0 MB</div></div>
+    </section>
+
+    <!-- Funnel + Live Logs -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>Deterministic 5-Gate Falsification Funnel</h2>
+        <div id="funnelContainer" style="color:var(--muted); font-size:0.84rem;">No screening data yet.</div>
+      </div>
+      <div class="card">
+        <h2>Live Telemetry Log</h2>
+        <div id="logBox" class="log-box">Ready. Launch a Live Gaia DR4 hunt (Dec 2+) or run Offline Live Demo Simulation to test end-to-end.</div>
+      </div>
+    </section>
+
+    <!-- Surviving Finalists Table -->
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0;">Surviving Finalists & Discovery Release Packs</h2>
+        <div class="btn-row" style="font-size:0.8rem; color:var(--muted);">
+          <label class="check-row" style="padding:0;">
+            <input id="offlineConfirmCheck" type="checkbox" />
+            <span>Offline novelty mock (for demo runs)</span>
+          </label>
+          <select id="rnaasDisplaySelect" style="padding:4px 8px; font-size:0.78rem;">
+            <option value="figure">RNAAS: 1 Figure</option>
+            <option value="table">RNAAS: 1 Table</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Source ID</th>
+              <th>Tier</th>
+              <th>Classification</th>
+              <th>Novelty (Gate 5)</th>
+              <th>Period (d)</th>
+              <th>M2 min</th>
+              <th>dBIC (H0 / Scan)</th>
+              <th>Release Pack</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="finalistsBody">
+            <tr><td colspan="9" style="color:var(--muted); text-align:center; padding:22px;">No surviving finalists in this run yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Finalist Inspector Modal -->
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle" style="margin:0; font-size:1.1rem; color:var(--text);">Finalist Inspector</h2>
+          <div id="modalSub" style="font-size:0.82rem; color:var(--muted); margin-top:2px;"></div>
+        </div>
+        <button class="btn-ghost btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalLinks" class="btn-row" style="margin-bottom:12px;"></div>
+      <div id="modalPlots" class="plots-grid"></div>
+      <div id="modalGates"></div>
+      <div id="modalDocs" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentRun = null;
+    let nichesData = {};
+    let initializedSelects = false;
+
+    async function apiGet(url) {
+      const r = await fetch(url);
+      return await r.json();
+    }
+    async function apiPost(url, body) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {})
+      });
+      return await r.json();
+    }
+
+    function fmtEta(sec) {
+      if (sec === null || sec === undefined) return "—";
+      if (sec < 60) return `${Math.round(sec)}s`;
+      const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+      return `${m}m ${s}s`;
+    }
+
+    function updateNicheDesc() {
+      const key = document.getElementById("nicheSelect").value;
+      const info = nichesData[key];
+      document.getElementById("nicheDesc").textContent = info ? info.desc : "";
+    }
+
+    async function refreshState() {
+      const url = currentRun ? `/api/state?run=${encodeURIComponent(currentRun)}` : "/api/state";
+      const data = await apiGet(url);
+      currentRun = data.active_run;
+      nichesData = data.niches || {};
+
+      // Populate selects once
+      if (!initializedSelects) {
+        const ns = document.getElementById("nicheSelect");
+        ns.innerHTML = "";
+        for (const [k, v] of Object.entries(nichesData)) {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = v.label;
+          ns.appendChild(opt);
+        }
+        ns.addEventListener("change", updateNicheDesc);
+        updateNicheDesc();
+        const maxCpu = Math.max(1, Math.min(16, (data.cpu_count || 4) - 2));
+        document.getElementById("workersInput").value = maxCpu;
+        initializedSelects = true;
+      }
+
+      // Update run switcher
+      const rs = document.getElementById("runSelect");
+      const prevRuns = Array.from(rs.options).map(o => o.value).join(",");
+      const nextRuns = (data.available_runs || []).join(",");
+      if (prevRuns !== nextRuns) {
+        rs.innerHTML = "";
+        for (const rname of (data.available_runs || [])) {
+          const opt = document.createElement("option");
+          opt.value = rname;
+          opt.textContent = `Run: ${rname}`;
+          rs.appendChild(opt);
+        }
+      }
+      rs.value = currentRun;
+
+      const hs = data.hunt_state || {};
+      const pill = document.getElementById("statusPill");
+      pill.textContent = hs.status || "IDLE";
+      pill.className = `pill ${hs.status || "IDLE"}`;
+
+      document.getElementById("startBtn").disabled = !!data.hunt_running;
+      document.getElementById("stopBtn").disabled = !data.hunt_running;
+
+      // Disk bar
+      document.getElementById("diskMb").textContent = `${(hs.disk_usage_mb || 0).toFixed(2)} MB`;
+      document.getElementById("totalDiskMb").textContent = `${(data.total_runs_disk_mb || 0).toFixed(2)} MB`;
+      document.getElementById("prunedCount").textContent = hs.pruned_files_count || 0;
+      document.getElementById("reclaimedKb").textContent = `${((hs.bytes_reclaimed || 0) / 1024).toFixed(1)} KB`;
+
+      // Progress
+      const screened = hs.screened_count || 0;
+      const queued = hs.total_queued || 0;
+      const pct = queued > 0 ? Math.min(100, (100 * screened / queued)) : 0;
+      document.getElementById("progressFill").style.width = `${pct.toFixed(1)}%`;
+      if (hs.status === "SCHEDULED" && hs.scheduled_start_iso) {
+        document.getElementById("progressLabel").textContent = `Scheduled launch: ${hs.scheduled_start_iso}`;
+        document.getElementById("etaLabel").textContent = `Countdown: ${fmtEta(hs.eta_seconds)} (auto-retries every 10m on launch-day 503)`;
+      } else if (hs.status === "RETRY_WAITING" && hs.next_retry_iso) {
+        document.getElementById("progressLabel").textContent = `Retry #${hs.retry_attempts || 1} waiting until ${hs.next_retry_iso}`;
+        document.getElementById("etaLabel").textContent = `Next retry in: ${fmtEta(hs.eta_seconds)}`;
+      } else {
+        document.getElementById("progressLabel").textContent = `${screened} / ${queued} screened (${pct.toFixed(1)}%)`;
+        document.getElementById("etaLabel").textContent = `Throughput: ${hs.stars_per_min || 0} stars/min | ETA: ${fmtEta(hs.eta_seconds)}`;
+      }
+
+      // KPIs
+      document.getElementById("kpiScreened").textContent = screened;
+      document.getElementById("kpiQueued").textContent = `of ${queued} queued`;
+      document.getElementById("kpiSurvivors").textContent = hs.survivor_count || 0;
+      const clsStr = Object.entries(hs.class_counts || {}).map(([k, v]) => `${k.replace("_CANDIDATE","")}: ${v}`).join(" | ");
+      document.getElementById("kpiClasses").textContent = clsStr || "Waiting for discoveries";
+      document.getElementById("kpiRejected").textContent = hs.rejected_count || 0;
+      document.getElementById("kpiPruned").textContent = `${hs.pruned_files_count || 0} CSVs pruned`;
+      document.getElementById("kpiDisk").textContent = `${(hs.disk_usage_mb || 0).toFixed(2)} MB`;
+
+      // Gate Funnel
+      const gp = hs.gate_pass_counts || {};
+      const gf = hs.gate_fail_counts || {};
+      const gnames = Array.from(new Set([...Object.keys(gp), ...Object.keys(gf)])).sort();
+      const fc = document.getElementById("funnelContainer");
+      if (gnames.length === 0) {
+        fc.innerHTML = `<div style="color:var(--muted)">No gate telemetry yet.</div>`;
+      } else {
+        fc.innerHTML = gnames.map(g => {
+          const p = gp[g] || 0, f = gf[g] || 0, tot = Math.max(1, p + f);
+          const pctP = (100 * p / tot).toFixed(1);
+          return `<div class="funnel-row">
+            <div><code>${g}</code></div>
+            <div class="funnel-bar"><div class="funnel-pass" style="width:${pctP}%"></div></div>
+            <div style="text-align:right; color:var(--muted)">${p} pass / ${f} veto</div>
+          </div>`;
+        }).join("");
+      }
+
+      // Logs
+      if (hs.recent_logs && hs.recent_logs.length > 0) {
+        const lb = document.getElementById("logBox");
+        lb.textContent = hs.recent_logs.join("\n");
+        lb.scrollTop = lb.scrollHeight;
+      }
+
+      // Finalists table
+      const tb = document.getElementById("finalistsBody");
+      const fins = data.finalists || [];
+      if (fins.length === 0) {
+        tb.innerHTML = `<tr><td colspan="9" style="color:var(--muted); text-align:center; padding:22px;">No surviving finalists in run <code>${currentRun}</code> yet.</td></tr>`;
+      } else {
+        tb.innerHTML = fins.map(f => {
+          const isCompact = f.classification.includes("COMPACT_OBJECT");
+          const m2 = isCompact ? `${f.m2_min_msun.toFixed(2)} M☉` : `${f.m2_min_mjup.toFixed(2)} Mjup`;
+          const packBadge = f.has_release_pack
+            ? `<span class="badge ${f.rnaas_lint_passed ? 'badge-pass' : 'badge-warn'}">${f.rnaas_lint_passed ? 'RNAAS PASS' : 'LINT CHECK'}</span>`
+            : (f.confirm_status === "RUNNING" ? `<span class="badge badge-warn">MCMC RUNNING...</span>` : `<span style="color:var(--muted)">Not built</span>`);
+          return `<tr>
+            <td><code>${f.source_id}</code></td>
+            <td><span class="badge tier-${f.tier}">${f.tier}</span></td>
+            <td>${f.classification}</td>
+            <td><code>${f.novelty}</code></td>
+            <td>${f.period_days.toFixed(1)}</td>
+            <td>${m2}</td>
+            <td>${f.delta_bic_h0.toFixed(1)} / ${f.delta_bic_scan.toFixed(1)}</td>
+            <td>${packBadge}</td>
+            <td class="btn-row">
+              <button class="btn-ghost btn-sm" onclick="inspectFinalist('${f.source_id}')">Inspect</button>
+              <button class="btn-primary btn-sm" ${f.confirm_status === 'RUNNING' ? 'disabled' : ''} onclick="confirmFinalist('${f.source_id}')">Confirm & Pack</button>
+            </td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
+    document.getElementById("runSelect").addEventListener("change", (e) => {
+      currentRun = e.target.value;
+      refreshState();
+    });
+
+    document.getElementById("startBtn").addEventListener("click", async () => {
+      const mode = document.getElementById("modeSelect").value;
+      const niche = document.getElementById("nicheSelect").value;
+      const runName = document.getElementById("runNameInput").value.trim() || `hunt_${niche}`;
+      const res = await apiPost("/api/hunt/start", {
+        niche,
+        run_name: runName,
+        target_limit: parseInt(document.getElementById("limitInput").value, 10) || 100,
+        batch_size: parseInt(document.getElementById("batchInput").value, 10) || 20,
+        workers: parseInt(document.getElementById("workersInput").value, 10) || 4,
+        stream_prune: document.getElementById("pruneCheck").checked,
+        demo_sim: (mode === "demo")
+      });
+      if (!res.ok) alert(res.error || "Failed to start hunt");
+      else {
+        currentRun = res.run_name;
+        if (mode === "demo") document.getElementById("offlineConfirmCheck").checked = true;
+        refreshState();
+      }
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", async () => {
+      await apiPost("/api/hunt/stop", {});
+      refreshState();
+    });
+
+    async function confirmFinalist(sourceId) {
+      const res = await apiPost("/api/confirm", {
+        source_id: sourceId,
+        run_name: currentRun,
+        display_item: document.getElementById("rnaasDisplaySelect").value,
+        offline_mock: document.getElementById("offlineConfirmCheck").checked
+      });
+      if (!res.ok) alert(res.error || "Could not start confirmation");
+      refreshState();
+    }
+
+    async function inspectFinalist(sourceId) {
+      const data = await apiGet(`/api/finalist/${encodeURIComponent(sourceId)}?run=${encodeURIComponent(currentRun)}`);
+      if (data.error) { alert(data.error); return; }
+      const d = data.dossier;
+      document.getElementById("modalTitle").textContent = `${d.source_id} — ${d.classification} [${d.confidence_tier}]`;
+      document.getElementById("modalSub").textContent = d.summary_note;
+
+      const links = [];
+      if (data.rnaas_url) links.push(`<a class="btn-primary btn-sm" style="text-decoration:none;" href="${data.rnaas_url}" download>Download RNAAS .tex</a>`);
+      if (data.outreach_url) links.push(`<a class="btn-ghost btn-sm" style="text-decoration:none;" href="${data.outreach_url}" download>Download Outreach .md</a>`);
+      if (data.bundle_url) links.push(`<a class="btn-ghost btn-sm" style="text-decoration:none;" href="${data.bundle_url}" download>Download Zenodo .zip</a>`);
+      if (data.manual_check_links) {
+        for (const [label, href] of Object.entries(data.manual_check_links)) {
+          links.push(`<a class="btn-ghost btn-sm" style="text-decoration:none;border-color:#38bdf8;color:#7dd3fc;" href="${href}" target="_blank" rel="noopener">Verify: ${label.replace("_"," ")} ↗</a>`);
+        }
+      }
+      if (data.rnaas_lint) {
+        const lr = data.rnaas_lint;
+        links.push(`<span class="badge ${lr.passed ? 'badge-pass' : 'badge-warn'}">RNAAS Lint ${lr.passed ? 'PASS' : 'FAIL'} (${lr.total_words}/1500 words, abs ${lr.abstract_words}/150)</span>`);
+      }
+      document.getElementById("modalLinks").innerHTML = links.join("");
+
+      const plots = [];
+      if (data.diagnostic_url) plots.push(`<div><div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">4-Panel Astrometric Diagnostics</div><img src="${data.diagnostic_url}?t=${Date.now()}" /></div>`);
+      if (data.corner_url) plots.push(`<div><div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">MCMC Posterior Corner Plot</div><img src="${data.corner_url}?t=${Date.now()}" /></div>`);
+      document.getElementById("modalPlots").innerHTML = plots.join("");
+
+      const gRows = (d.gates || []).map(g => `<tr><td><code>${g.gate_name}</code></td><td><span class="badge ${g.passed ? 'badge-pass' : 'badge-warn'}">${g.passed ? 'PASS' : 'FAIL'}</span></td><td style="font-size:0.76rem;"><code>${JSON.stringify(g.metrics)}</code></td></tr>`).join("");
+      let noveltyExtra = "";
+      if (d.archival_novelty) {
+        const nv = d.archival_novelty;
+        const aliases = (nv.simbad_aliases || []).slice(0, 8).join(", ") || "None";
+        const arxivList = (nv.arxiv_hits || []).map(h => `<li><a href="${h.url}" target="_blank" style="color:#7dd3fc;">[${h.published}] ${escapeHtml(h.title)}</a></li>`).join("");
+        const acc = (nv.prior_accelerations || []).join(", ") || "None";
+        const tois = (nv.tess_tois || []).map(t => `TOI-${t.toi} (${t.disposition}, P=${t.period_days || '?'}d)`).join(", ") || "None";
+        noveltyExtra = `<div class="niche-desc" style="margin-top:10px;">
+          <strong>Archival & Preprint Audit:</strong> Status <code>${nv.novelty_status}</code> | SIMBAD ID: <code>${nv.simbad_main_id || "—"}</code> (${nv.simbad_bibcode_count || 0} papers) | Aliases: <code>${escapeHtml(aliases)}</code><br/>
+          <strong>TESS TOIs:</strong> ${escapeHtml(tois)} | <strong>Prior Hipparcos–Gaia Accelerations:</strong> ${escapeHtml(acc)}
+          ${arxivList ? `<br/><strong>arXiv Matches:</strong><ul style="margin:4px 0 0 18px;">${arxivList}</ul>` : ""}
+        </div>`;
+      }
+      document.getElementById("modalGates").innerHTML = `<h3 style="font-size:0.86rem;color:var(--muted);text-transform:uppercase;">Deterministic Gate Audit</h3><table><thead><tr><th>Gate</th><th>Status</th><th>Metrics</th></tr></thead><tbody>${gRows}</tbody></table>${noveltyExtra}`;
+
+      let docsHtml = "";
+      if (data.outreach_text) docsHtml += `<h3 style="font-size:0.86rem;color:var(--muted);text-transform:uppercase;">60-Second Astronomer Outreach Brief</h3><pre class="doc-view">${escapeHtml(data.outreach_text)}</pre>`;
+      if (data.rnaas_text) docsHtml += `<h3 style="font-size:0.86rem;color:var(--muted);text-transform:uppercase;">RNAAS AASTeX v7 Manuscript Preview</h3><pre class="doc-view">${escapeHtml(data.rnaas_text)}</pre>`;
+      document.getElementById("modalDocs").innerHTML = docsHtml;
+
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
+    document.getElementById("modalBg").addEventListener("click", (e) => { if (e.target.id === "modalBg") closeModal(); });
+
+    refreshState();
+    setInterval(refreshState, 2000);
+  </script>
+</body>
+</html>

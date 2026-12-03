@@ -1,0 +1,8 @@
+# Copy to author_config.toml and fill in your details for RNAAS manuscripts, CITATION.cff, and outreach briefs.
+
+[author]
+name = "Your Name"
+affiliation = "Independent Researcher"
+email = "you@example.org"
+orcid = "0000-0000-0000-0000"
+repo_url = "https://github.com/yourhandle/star_finder"

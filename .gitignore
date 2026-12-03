@@ -1,0 +1,52 @@
+# Local survey outputs, figures, and Zenodo/Overleaf build archives
+# (Archived on Zenodo rather than committed to Git)
+runs/
+
+# Personal author configuration (keep author_config.example.toml tracked)
+author_config.toml
+
+# Raw astronomy data files (never mirror raw Gaia/TESS files into Git)
+*.parquet
+*.fits
+*.fit
+*.fz
+*.vot
+
+# Python bytecode, packaging, and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# LaTeX compilation intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
