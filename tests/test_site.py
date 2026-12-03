@@ -26,7 +26,7 @@ def test_site_build_links_assets_and_disclosures() -> None:
     assert len(cases) == 23
 
     # Required top-level pages
-    for rel in ("index.html", "cases/index.html", "methodology/index.html", "static/style.css", ".nojekyll"):
+    for rel in ("index.html", "cases/index.html", "guide/index.html", "methodology/index.html", "static/style.css", ".nojekyll"):
         assert (out_dir / rel).exists(), f"Missing generated file: {rel}"
 
     # Every non-rejected case must have its own case page and figures
@@ -38,7 +38,7 @@ def test_site_build_links_assets_and_disclosures() -> None:
 
     # Verify all relative href/src links inside every generated HTML page resolve on disk
     html_files = list(out_dir.rglob("*.html"))
-    assert len(html_files) == len(cases) + 3
+    assert len(html_files) == len(cases) + 4
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         # Privacy check: never leak institutional affiliation

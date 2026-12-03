@@ -127,6 +127,7 @@ def page_shell(
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="{rel_root}cases/index.html" class="{'active' if active_nav == 'cases' else ''}">Cases ({summary['stats']['flagship_non_rejected_cases']})</a>
+        <a href="{rel_root}guide/index.html" class="{'active' if active_nav == 'guide' else ''}">Object Guide</a>
         <a href="{rel_root}methodology/index.html" class="{'active' if active_nav == 'methodology' else ''}">Survey &amp; Methods</a>
         <a href="{esc(auth['repo_url'])}" target="_blank" rel="noopener">GitHub</a>
         <button id="themeBtn" class="theme-btn" type="button" onclick="toggleTheme()">Dark mode</button>
@@ -147,6 +148,7 @@ def page_shell(
         <p><strong>Links &amp; Reproducibility</strong></p>
         <p>
           <a href="{rel_root}cases/index.html">All {summary['stats']['flagship_non_rejected_cases']} Non-Rejected Cases</a><br>
+          <a href="{rel_root}guide/index.html">Guide to Object Types &amp; Glossary</a><br>
           <a href="{rel_root}methodology/index.html">Survey Log, Calibration &amp; Exclusions</a><br>
           <a href="{esc(auth['repo_url'])}" target="_blank" rel="noopener">GitHub Repository (MIT / CC-BY-4.0)</a><br>
           Site design inspired by <a href="https://derek.io/transit-trials/" target="_blank" rel="noopener">Transit Trials</a> (<a href="https://github.com/derek/transit-trials" target="_blank" rel="noopener">GitHub</a>)<br>
@@ -285,7 +287,8 @@ def build_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> str:
     </p>
     <div class="btn-row">
       <a class="btn btn-primary" href="cases/index.html">Browse all {st['flagship_non_rejected_cases']} non-rejected cases →</a>
-      <a class="btn" href="methodology/index.html">See how the survey &amp; vetting work</a>
+      <a class="btn" href="guide/index.html">Guide to object types</a>
+      <a class="btn" href="methodology/index.html">Survey &amp; vetting methods</a>
     </div>
   </div>
   <div class="hero-art">{hero_diagram_svg()}</div>
@@ -914,6 +917,207 @@ def build_methodology(summary: dict[str, Any]) -> str:
     )
 
 
+def mass_spectrum_svg() -> str:
+    return """<div class="skymap-wrap" style="margin-top:1.2rem;">
+  <div style="margin-bottom:0.5rem;"><strong>Companion Mass Spectrum: From Giant Planets to Stellar Black Holes</strong></div>
+  <svg viewBox="0 0 920 175" width="100%" role="img" aria-label="Log-mass spectrum from giant exoplanets to brown dwarfs, white dwarfs, neutron stars, and black holes">
+    <defs>
+      <linearGradient id="massGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0f766e" stop-opacity="0.22"/>
+        <stop offset="22%" stop-color="#d98a00" stop-opacity="0.25"/>
+        <stop offset="45%" stop-color="#6d28d9" stop-opacity="0.22"/>
+        <stop offset="68%" stop-color="#1e5fbf" stop-opacity="0.25"/>
+        <stop offset="86%" stop-color="#b91c1c" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#111827" stop-opacity="0.35"/>
+      </linearGradient>
+    </defs>
+    <rect x="24" y="42" width="872" height="44" rx="8" fill="url(#massGrad)" stroke="currentColor" opacity="0.35"/>
+
+    <!-- Regime dividers -->
+    <line x1="175" y1="34" x2="175" y2="94" stroke="currentColor" opacity="0.45" stroke-dasharray="4 3"/>
+    <line x1="335" y1="34" x2="335" y2="94" stroke="currentColor" opacity="0.45" stroke-dasharray="4 3"/>
+    <line x1="565" y1="34" x2="565" y2="94" stroke="currentColor" opacity="0.45" stroke-dasharray="4 3"/>
+    <line x1="720" y1="30" x2="720" y2="98" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="825" y1="34" x2="825" y2="94" stroke="currentColor" opacity="0.45" stroke-dasharray="4 3"/>
+
+    <!-- Top boundary labels -->
+    <text x="175" y="24" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.75">13 M_J (D-burn)</text>
+    <text x="335" y="24" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.75">80 M_J (H-burn)</text>
+    <text x="565" y="24" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.75">0.75 M_sun</text>
+    <text x="720" y="22" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" fill="#b91c1c">1.4 M_sun (Chandrasekhar)</text>
+    <text x="825" y="24" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.75">~2.5-3 M_sun</text>
+
+    <!-- Regime titles inside bar -->
+    <text x="100" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Giant Planets</text>
+    <text x="255" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Brown Dwarfs</text>
+    <text x="450" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Low-Mass / UV WDs &amp; M-Dwarfs</text>
+    <text x="642" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Massive Dark WDs</text>
+    <text x="772" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">NS / Heavy</text>
+    <text x="860" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Black Holes</text>
+
+    <!-- Star Finder counts below bar -->
+    <text x="100" y="118" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">Track B blind</text>
+    <text x="100" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.65">(HD 8673 b + 2)</text>
+
+    <text x="255" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#d98a00">2 flagship cases</text>
+    <text x="255" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.7">45.8 &amp; 61.5 M_J</text>
+
+    <text x="450" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">5 UV WDs + 2 edge/VLM</text>
+    <text x="450" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.7">0.10 - 0.86 M_sun</text>
+
+    <text x="642" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#1e5fbf">7 massive dark WDs</text>
+    <text x="642" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.7">0.77 - 1.08 M_sun</text>
+
+    <text x="772" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">7 compact cand.</text>
+    <text x="772" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.7">1.17 - 1.62 M_sun</text>
+
+    <text x="860" y="118" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.75">0 verified</text>
+    <text x="860" y="134" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="currentColor" opacity="0.6">(&gt;3 M_sun dark)</text>
+
+    <text x="460" y="164" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65">Note: Dark 1.2–1.6 M_sun companions can also be tight hierarchical inner binaries of two dim main-sequence stars until ruled out by spectroscopy.</text>
+  </svg>
+</div>"""
+
+
+def build_object_guide(cases: list[dict[str, Any]], summary: dict[str, Any]) -> str:
+    by_cat: dict[str, list[dict[str, Any]]] = {}
+    for c in cases:
+        by_cat.setdefault(c["category_key"], []).append(c)
+
+    def _example_links(keys: tuple[str, ...], limit: int = 3) -> str:
+        picked = [c for k in keys for c in by_cat.get(k, [])][:limit]
+        if not picked:
+            return "—"
+        return " · ".join(
+            f'<a href="../cases/{c["slug"]}/index.html" class="mono">{esc(c["case_id"])} ({esc(fmt_mass_short(c["joint_mcmc"]))})</a>'
+            for c in picked
+        )
+
+    body = f"""
+<div style="padding-top:1.8rem;">
+  <div class="eyebrow">FIELD GUIDE TO UNSEEN COMPANIONS</div>
+  <h1>What kinds of objects does Star Finder look for?</h1>
+  <p class="lead">
+    When Gaia watches a star wobble back and forth across the sky — and its RVS spectrograph sees the star move toward and away from Earth —
+    we can weigh its unseen partner in 3D without ever photographing the companion directly. Here is what each mass and light signature means.
+  </p>
+
+  {mass_spectrum_svg()}
+
+  <h2>The six object categories in our survey</h2>
+  <div class="grid-2" style="margin-top:0.9rem;">
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill pill-fail">Dark Compact Candidate</span>
+        <span class="pill mono">1.17 – 1.62 M_sun</span>
+        <span class="pill pill-pass">7 flagship cases</span>
+      </div>
+      <h3>Near- &amp; Above-Chandrasekhar Dark Companions</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        These companions weigh as much as — or more than — a Sun-like star, yet contribute almost no optical light (photocenter ratio
+        <span class="mono">a0/a1 = 0.76–0.95</span>). Because an ordinary 1.4 M<sub>sun</sub> main-sequence star would outshine or match the host star and shrink <span class="mono">a0/a1</span> below 0.50, a dark companion at this mass points toward an <strong>ultra-massive cool white dwarf</strong>, a <strong>dormant neutron star</strong>, or a <strong>tight hierarchical inner binary</strong> of two dimmer ~0.7 M<sub>sun</sub> stars.
+      </p>
+      <p style="margin:0;font-size:0.86rem;"><strong>What settles it:</strong> High-resolution ground-based spectroscopy searching for secondary absorption lines.</p>
+      <p style="margin:0;font-size:0.84rem;"><strong>Examples:</strong> {_example_links(('dark_compact',), 3)}</p>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill pill-blue">Massive Dark WD Candidate</span>
+        <span class="pill mono">0.77 – 1.08 M_sun</span>
+        <span class="pill pill-pass">7 flagship cases</span>
+      </div>
+      <h3>Massive Cool White Dwarfs</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        White dwarfs are the Earth-sized carbon–oxygen (or oxygen–neon) cores left behind after stars like our Sun die. Once a white dwarf cools for a few billion years, it becomes virtually invisible next to a Sun-like companion — leaving only its gravity behind. Companions at <span class="mono">0.8–1.1 M_sun</span> with <span class="mono">a0/a1 ≈ 1.0</span> sit right in the massive white dwarf regime (often linked to higher-mass progenitors or past binary evolution).
+      </p>
+      <p style="margin:0;font-size:0.86rem;"><strong>What settles it:</strong> Optical/NIR spectra (to rule out an inner pair of M/K dwarfs) and deep UV photometry.</p>
+      <p style="margin:0;font-size:0.84rem;"><strong>Examples:</strong> {_example_links(('massive_dark_wd',), 3)}</p>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill pill-violet">UV-Excess White Dwarf Candidate</span>
+        <span class="pill mono">0.18 – 0.86 M_sun</span>
+        <span class="pill pill-pass">5 flagship cases</span>
+      </div>
+      <h3>Hot &amp; Low-Mass White Dwarfs (GALEX UV)</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        Younger white dwarfs are still scorching hot (10,000–40,000 K). Even when completely hidden behind a cooler G/K host star in visible light, they shine unmistakably in NASA's <strong>GALEX</strong> far- and near-ultraviolet bands. Lower-mass cases (<span class="mono">0.18–0.35 M_sun</span>) are especially interesting: single stars cannot form such light white dwarfs within the age of the Universe, so they are strong signatures of past binary mass stripping (Helium-core / ELM white dwarfs).
+      </p>
+      <p style="margin:0;font-size:0.86rem;"><strong>What settles it:</strong> UV spectroscopy or high-contrast imaging to confirm the UV excess comes from the companion rather than chromospheric activity.</p>
+      <p style="margin:0;font-size:0.84rem;"><strong>Examples:</strong> {_example_links(('uv_wd',), 3)}</p>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill pill-amber">3D Brown Dwarf Candidate</span>
+        <span class="pill mono">13 – 80 M_Jup</span>
+        <span class="pill pill-pass">2 flagship cases</span>
+      </div>
+      <h3>Substellar "Failed Stars" with True 3D Masses</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        Brown dwarfs bridge the gap between giant planets and red-dwarf stars: heavy enough to fuse deuterium briefly (&gt;13 M<sub>Jup</sub>), but too light to sustain steady hydrogen fusion (&lt;80 M<sub>Jup</sub>). Radial velocities alone can only measure a lower limit (<span class="mono">M sin i</span>); combining Gaia's 3D orbital inclination <span class="mono">i</span> with RVS gives the <strong>true dynamical mass</strong>, and <span class="mono">a0/a1 ≈ 1</span> confirms the companion emits negligible optical light.
+      </p>
+      <p style="margin:0;font-size:0.86rem;"><strong>What settles it:</strong> Precision ground-based radial velocities around periastron (and direct imaging for nearby bright hosts).</p>
+      <p style="margin:0;font-size:0.84rem;"><strong>Examples:</strong> {_example_links(('brown_dwarf', 'vlm_binary'), 3)}</p>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill">Giant Exoplanets</span>
+        <span class="pill mono">&lt; 13 M_Jup</span>
+        <span class="pill pill-blue">Track B (Blind Astrometry)</span>
+      </div>
+      <h3>Wide-Orbit Giant Exoplanets (Astrometry-Only)</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        True giant exoplanets tug their host stars at only <span class="mono">~0.05–0.5 km/s</span> — too small for Gaia's RVS spectrograph (~1–2 km/s precision) to detect. Instead, Gaia detects them through tiny sub-milliarcsecond sky wobbles on nearby stars (<span class="mono">d ≲ 50 pc</span>), which is what our <strong>Track B Blind Astrometry</strong> search targets. Track B blindly recovered the known 13 M<sub>Jup</sub> companion <strong>HD 8673 b</strong> (even though it is missing from Gaia DR4's official exoplanet table) and flagged nearby M-dwarf wide-orbit accelerators like <span class="mono">LSPM J0430+3601</span>.
+      </p>
+      <p style="margin:0;font-size:0.86rem;"><strong>Key caveat:</strong> Long-period astrometric curvature (~2000 d) on nearby stars can mimic wide stellar pairs and requires dedicated high-precision RV or imaging confirmation.</p>
+      <p style="margin:0;font-size:0.84rem;"><strong>See benchmarks:</strong> <a href="../methodology/index.html">Track B blind calibration table →</a></p>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill">Luminous &amp; Edge-On Binaries</span>
+        <span class="pill mono">a0/a1 &lt; 0.50 = Diluted</span>
+        <span class="pill pill-amber">Impostor Detector</span>
+      </div>
+      <h3>Why Photocenter Dilution Separates Dark Remnants from Ordinary Stars</h3>
+      <p style="margin:0;font-size:0.92rem;color:var(--muted);">
+        If a companion is an ordinary glowing star, Gaia measures the blended <strong>center of light (photocenter)</strong> between both stars rather than the primary star alone. That extra light pulls the wobble inward toward the barycenter, making the astrometric orbit <span class="mono">a0</span> much smaller than the true spectroscopic orbit <span class="mono">a1</span> (<span class="mono">a0/a1 &lt; 0.50</span>). Our simultaneous joint MCMC automatically flags and removes these luminous binaries from the dark flagship roster — keeping only clean undiluted systems like edge-on <a href="../cases/sf-0023/index.html" class="mono">SF-0023</a> (<span class="mono">a0/a1 = 0.92</span>).
+      </p>
+      <p style="margin:0;font-size:0.84rem;"><strong>See rejected diluted systems:</strong> <a href="../methodology/index.html#exclusions">Exclusion log →</a></p>
+    </div>
+  </div>
+
+  <h2>Plain-English Glossary of Terms &amp; Badges</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th style="width:26%;">Term / Badge</th><th>What it means in plain English</th></tr></thead>
+      <tbody>
+        <tr><td><strong class="mono">a0 / a1</strong> (Photocenter ratio)</td><td>Ratio of the sky-plane light-center wobble (<span class="mono">a0</span>) to the true spectroscopic orbit size (<span class="mono">a1</span>). Near <strong>1.0</strong> means the companion is dark; below <strong>0.50</strong> means a luminous companion star is diluting the astrometry.</td></tr>
+        <tr><td><strong>180° Node Flip</strong></td><td>Astrometry on the sky alone cannot tell whether a tilted orbit is moving toward you or away from you at a given node — swapping (<span class="mono">ω1, Ω</span>) by 180° looks identical on the sky. Coupling Gaia RVS radial velocities with <span class="mono">K1 &gt; 0</span> breaks this ambiguity uniquely.</td></tr>
+        <tr><td><strong>Chandrasekhar Limit (~1.4 M<sub>sun</sub>)</strong></td><td>The maximum mass a stable white dwarf can support before collapsing into a neutron star or exploding as a Type Ia supernova. Dark companions near or above 1.4 M<sub>sun</sub> are prime compact-object (or hierarchical triple) targets.</td></tr>
+        <tr><td><strong>Hierarchical Triple</strong></td><td>A three-star system where a bright outer star orbits a tight inner binary of two dimmer stars. Because two 0.7 M<sub>sun</sub> stars are much dimmer combined than one 1.4 M<sub>sun</sub> star, an inner pair can masquerade as a dark compact object until spectroscopy checks for their lines.</td></tr>
+        <tr><td><span class="pill pill-pass">DR4 Clean</span> vs <span class="pill">DR4 Accel only</span></td><td><strong>DR4 Clean</strong> means the star is absent from all Gaia DR4 astrometric non-single-star tables; <strong>DR4 Accel only</strong> means Gaia DR4 only fitted a simple curvature/acceleration term (<span class="mono">NssAccelerationAstro</span>) rather than a full 3D orbit. None of our 23 flagship cases appear in any DR4 orbital catalog.</td></tr>
+        <tr><td><span class="pill pill-pass">TESS flat</span></td><td>Independent NASA TESS detrended light curves (<span class="mono">PDCSAP</span>/<span class="mono">KSPSAP</span>) were visually inspected and show no short-period eclipses, ruling out a bright eclipsing inner binary.</td></tr>
+        <tr><td><strong class="mono">Split-R̂ &amp; ESS</strong></td><td>Bayesian MCMC convergence diagnostics. <span class="mono">R̂ ≤ 1.10</span> and high Effective Sample Size (<span class="mono">ESS</span>) confirm that all 32 walkers agree on the same posterior distribution.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+"""
+    return page_shell(
+        title="Object Guide",
+        description="Plain-English guide to dark compact candidates, massive white dwarfs, UV-excess white dwarfs, 3D brown dwarfs, giant exoplanets, and photocenter dilution.",
+        rel_root="../",
+        active_nav="guide",
+        body_html=body,
+        summary=summary,
+    )
+
+
 def build_site() -> Path:
     cases = json.loads((DATA_DIR / "flagship_cases.json").read_text(encoding="utf-8"))
     summary = json.loads((DATA_DIR / "survey_summary.json").read_text(encoding="utf-8"))
@@ -941,11 +1145,15 @@ def build_site() -> Path:
         cdir.mkdir(parents=True, exist_ok=True)
         (cdir / "index.html").write_text(build_case_page(c, summary), encoding="utf-8")
 
-    # 4. Methodology & Survey Log
+    # 4. Object Types Guide & Glossary
+    (OUT_DIR / "guide").mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "guide" / "index.html").write_text(build_object_guide(cases, summary), encoding="utf-8")
+
+    # 5. Methodology & Survey Log
     (OUT_DIR / "methodology").mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "methodology" / "index.html").write_text(build_methodology(summary), encoding="utf-8")
 
-    print(f"Built Star Finder static site in {OUT_DIR}: index + cases + {len(cases)} individual case files + methodology")
+    print(f"Built Star Finder static site in {OUT_DIR}: index + cases + {len(cases)} individual case files + guide + methodology")
     return OUT_DIR
 
 
