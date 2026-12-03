@@ -1,0 +1,3061 @@
+[
+  {
+    "case_id": "SF-0001",
+    "slug": "sf-0001",
+    "source_id": "1088876468413417984",
+    "campaign": "Waves 1-2",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.62-solar-mass companion orbiting a sun-like host every 232 days at ~4,764 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.76). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 112.332443,
+    "dec_deg": 63.185657,
+    "g_mag": 13.84,
+    "dist_pc": 1460.6,
+    "dist_ly": 4764,
+    "tic_id": "85143188",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 18.81,
+    "galex_fuv_mag": null,
+    "tic_teff": 5995.0,
+    "delta_bic_h0": 355.2,
+    "delta_bic_scan": 351.5,
+    "rv_lock_dchi2": 42.7,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1088876468413417984",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 121,
+      "n_rv_epochs": 28,
+      "host_mass_used_msun": 1.1,
+      "host_mass_err_used_msun": 0.242,
+      "max_rhat": 1.0353,
+      "min_ess": 1428.9,
+      "converged": true,
+      "ast_corr_r": 0.951,
+      "period_days": {
+        "median": 231.7524,
+        "err_plus": 0.4669,
+        "err_minus": 0.4166,
+        "p16": 231.3357,
+        "p84": 232.2192
+      },
+      "eccentricity": {
+        "median": 0.1928,
+        "err_plus": 0.0747,
+        "err_minus": 0.0677,
+        "p16": 0.125,
+        "p84": 0.2675
+      },
+      "a0_mas": {
+        "median": 0.317,
+        "err_plus": 0.0151,
+        "err_minus": 0.014,
+        "p16": 0.303,
+        "p84": 0.332
+      },
+      "inclination_deg": {
+        "median": 50.4692,
+        "err_plus": 2.8782,
+        "err_minus": 3.0145,
+        "p16": 47.4547,
+        "p84": 53.3474
+      },
+      "omega_deg": {
+        "median": 243.1233,
+        "err_plus": 14.3667,
+        "err_minus": 14.5498,
+        "p16": 228.5735,
+        "p84": 257.4899
+      },
+      "big_omega_deg": {
+        "median": 199.4451,
+        "err_plus": 4.5937,
+        "err_minus": 4.8051,
+        "p16": 194.6401,
+        "p84": 204.0389
+      },
+      "k1_rv_kms": {
+        "median": 22.8031,
+        "err_plus": 4.7929,
+        "err_minus": 4.213,
+        "p16": 18.59,
+        "p84": 27.5959
+      },
+      "k1_ast_kms": {
+        "median": 17.1219,
+        "err_plus": 1.4103,
+        "err_minus": 1.2789,
+        "p16": 15.843,
+        "p84": 18.5322
+      },
+      "rv_jitter_kms": {
+        "median": 11.3705,
+        "err_plus": 2.8522,
+        "err_minus": 2.4621,
+        "p16": 8.9084,
+        "p84": 14.2227
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.7554,
+        "err_plus": 0.1704,
+        "err_minus": 0.1453,
+        "p16": 0.61,
+        "p84": 0.9258
+      },
+      "m2_dyn_msun": {
+        "median": 1.6188,
+        "err_plus": 0.7227,
+        "err_minus": 0.4651,
+        "p16": 1.1538,
+        "p84": 2.3416
+      },
+      "m2_dyn_mjup": {
+        "median": 1695.4995,
+        "err_plus": 756.9609,
+        "err_minus": 487.1052,
+        "p16": 1208.3943,
+        "p84": 2452.4604
+      }
+    },
+    "fit_figure": "figures/1088876468413417984_joint_fit.png",
+    "corner_figure": "figures/1088876468413417984_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0002",
+    "slug": "sf-0002",
+    "source_id": "224549037792719616",
+    "campaign": "Waves 1-2",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.56-solar-mass companion orbiting a sun-like host every 313 days at ~3,496 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.83). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 54.616274,
+    "dec_deg": 39.209961,
+    "g_mag": 13.35,
+    "dist_pc": 1071.9,
+    "dist_ly": 3496,
+    "tic_id": "200924954",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 18.64,
+    "galex_fuv_mag": null,
+    "tic_teff": 5862.0,
+    "delta_bic_h0": 307.3,
+    "delta_bic_scan": 208.0,
+    "rv_lock_dchi2": 114.3,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "224549037792719616",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 69,
+      "n_rv_epochs": 34,
+      "host_mass_used_msun": 1.06,
+      "host_mass_err_used_msun": 0.234,
+      "max_rhat": 1.0941,
+      "min_ess": 740.5,
+      "converged": true,
+      "ast_corr_r": 0.993,
+      "period_days": {
+        "median": 312.8337,
+        "err_plus": 1.1079,
+        "err_minus": 0.8858,
+        "p16": 311.9479,
+        "p84": 313.9415
+      },
+      "eccentricity": {
+        "median": 0.5941,
+        "err_plus": 0.0761,
+        "err_minus": 0.0953,
+        "p16": 0.4988,
+        "p84": 0.6703
+      },
+      "a0_mas": {
+        "median": 0.5663,
+        "err_plus": 0.0641,
+        "err_minus": 0.0508,
+        "p16": 0.5156,
+        "p84": 0.6305
+      },
+      "inclination_deg": {
+        "median": 58.4022,
+        "err_plus": 2.3394,
+        "err_minus": 2.8252,
+        "p16": 55.577,
+        "p84": 60.7416
+      },
+      "omega_deg": {
+        "median": 97.5646,
+        "err_plus": 4.9827,
+        "err_minus": 5.7284,
+        "p16": 91.8362,
+        "p84": 102.5473
+      },
+      "big_omega_deg": {
+        "median": 76.9104,
+        "err_plus": 2.6474,
+        "err_minus": 2.6182,
+        "p16": 74.2922,
+        "p84": 79.5577
+      },
+      "k1_rv_kms": {
+        "median": 27.1743,
+        "err_plus": 3.8775,
+        "err_minus": 3.5169,
+        "p16": 23.6574,
+        "p84": 31.0518
+      },
+      "k1_ast_kms": {
+        "median": 22.2685,
+        "err_plus": 5.1017,
+        "err_minus": 3.8146,
+        "p16": 18.4538,
+        "p84": 27.3701
+      },
+      "rv_jitter_kms": {
+        "median": 1.8564,
+        "err_plus": 4.4092,
+        "err_minus": 1.7156,
+        "p16": 0.1408,
+        "p84": 6.2656
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.8284,
+        "err_plus": 0.1423,
+        "err_minus": 0.1245,
+        "p16": 0.7039,
+        "p84": 0.9708
+      },
+      "m2_dyn_msun": {
+        "median": 1.5648,
+        "err_plus": 0.3128,
+        "err_minus": 0.3028,
+        "p16": 1.262,
+        "p84": 1.8776
+      },
+      "m2_dyn_mjup": {
+        "median": 1638.8934,
+        "err_plus": 327.5998,
+        "err_minus": 317.1856,
+        "p16": 1321.7078,
+        "p84": 1966.4932
+      }
+    },
+    "fit_figure": "figures/224549037792719616_joint_fit.png",
+    "corner_figure": "figures/224549037792719616_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0003",
+    "slug": "sf-0003",
+    "source_id": "121928387753553152",
+    "campaign": "Waves 1-2",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.42-solar-mass companion orbiting a sun-like host every 250 days at ~3,264 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.92). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 47.529823,
+    "dec_deg": 28.635806,
+    "g_mag": 13.8,
+    "dist_pc": 1000.7,
+    "dist_ly": 3264,
+    "tic_id": "34888491",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 6403.06,
+    "delta_bic_h0": 389.7,
+    "delta_bic_scan": 280.0,
+    "rv_lock_dchi2": 47.8,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 8,
+      "rms_ppm": 3400,
+      "note": "Detrended KSPSAP sectors flat across 3 covered conjunctions (Sector 71 raw SAP drift confirmed Earthshine artifact)."
+    },
+    "joint_mcmc": {
+      "source_id": "121928387753553152",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 79,
+      "n_rv_epochs": 22,
+      "host_mass_used_msun": 1.29,
+      "host_mass_err_used_msun": 0.209,
+      "max_rhat": 1.0475,
+      "min_ess": 1047.3,
+      "converged": true,
+      "ast_corr_r": 0.984,
+      "period_days": {
+        "median": 250.1489,
+        "err_plus": 0.4619,
+        "err_minus": 0.4434,
+        "p16": 249.7055,
+        "p84": 250.6108
+      },
+      "eccentricity": {
+        "median": 0.2902,
+        "err_plus": 0.0536,
+        "err_minus": 0.0528,
+        "p16": 0.2374,
+        "p84": 0.3438
+      },
+      "a0_mas": {
+        "median": 0.5224,
+        "err_plus": 0.0197,
+        "err_minus": 0.0184,
+        "p16": 0.504,
+        "p84": 0.5421
+      },
+      "inclination_deg": {
+        "median": 118.3065,
+        "err_plus": 2.1782,
+        "err_minus": 1.7719,
+        "p16": 116.5346,
+        "p84": 120.4847
+      },
+      "omega_deg": {
+        "median": 73.0802,
+        "err_plus": 11.5678,
+        "err_minus": 12.0243,
+        "p16": 61.0558,
+        "p84": 84.648
+      },
+      "big_omega_deg": {
+        "median": 212.2741,
+        "err_plus": 2.4122,
+        "err_minus": 2.4356,
+        "p16": 209.8385,
+        "p84": 214.6863
+      },
+      "k1_rv_kms": {
+        "median": 22.7303,
+        "err_plus": 5.2363,
+        "err_minus": 5.175,
+        "p16": 17.5554,
+        "p84": 27.9667
+      },
+      "k1_ast_kms": {
+        "median": 20.9192,
+        "err_plus": 1.2971,
+        "err_minus": 1.2118,
+        "p16": 19.7073,
+        "p84": 22.2163
+      },
+      "rv_jitter_kms": {
+        "median": 6.9877,
+        "err_plus": 3.2385,
+        "err_minus": 2.6322,
+        "p16": 4.3554,
+        "p84": 10.2262
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.9233,
+        "err_plus": 0.2867,
+        "err_minus": 0.178,
+        "p16": 0.7453,
+        "p84": 1.21
+      },
+      "m2_dyn_msun": {
+        "median": 1.4186,
+        "err_plus": 0.5773,
+        "err_minus": 0.4659,
+        "p16": 0.9527,
+        "p84": 1.9959
+      },
+      "m2_dyn_mjup": {
+        "median": 1485.7934,
+        "err_plus": 604.6335,
+        "err_minus": 487.9948,
+        "p16": 997.7986,
+        "p84": 2090.4269
+      }
+    },
+    "fit_figure": "figures/121928387753553152_joint_fit.png",
+    "corner_figure": "figures/121928387753553152_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0004",
+    "slug": "sf-0004",
+    "source_id": "4051628330348563840",
+    "campaign": "Wave 3",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.40-solar-mass companion orbiting a sun-like host every 883 days at ~3,226 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.95). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 276.729681,
+    "dec_deg": -28.073445,
+    "g_mag": 13.15,
+    "dist_pc": 989.0,
+    "dist_ly": 3226,
+    "tic_id": "52471028",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 19.11,
+    "galex_fuv_mag": null,
+    "tic_teff": 5357.0,
+    "delta_bic_h0": 439.5,
+    "delta_bic_scan": 329.3,
+    "rv_lock_dchi2": 95.5,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "4051628330348563840",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 44,
+      "n_rv_epochs": 23,
+      "host_mass_used_msun": 1.304,
+      "host_mass_err_used_msun": 0.237,
+      "max_rhat": 1.0409,
+      "min_ess": 1150.8,
+      "converged": true,
+      "ast_corr_r": 0.999,
+      "period_days": {
+        "median": 882.7606,
+        "err_plus": 3.6701,
+        "err_minus": 3.5684,
+        "p16": 879.1922,
+        "p84": 886.4308
+      },
+      "eccentricity": {
+        "median": 0.2717,
+        "err_plus": 0.0288,
+        "err_minus": 0.0268,
+        "p16": 0.245,
+        "p84": 0.3005
+      },
+      "a0_mas": {
+        "median": 1.2441,
+        "err_plus": 0.0212,
+        "err_minus": 0.0204,
+        "p16": 1.2237,
+        "p84": 1.2653
+      },
+      "inclination_deg": {
+        "median": 55.7419,
+        "err_plus": 1.1978,
+        "err_minus": 1.2403,
+        "p16": 54.5016,
+        "p84": 56.9397
+      },
+      "omega_deg": {
+        "median": 325.6563,
+        "err_plus": 5.5993,
+        "err_minus": 6.4669,
+        "p16": 319.1893,
+        "p84": 331.2556
+      },
+      "big_omega_deg": {
+        "median": 133.9015,
+        "err_plus": 1.4962,
+        "err_minus": 1.5915,
+        "p16": 132.3099,
+        "p84": 135.3977
+      },
+      "k1_rv_kms": {
+        "median": 13.838,
+        "err_plus": 1.3466,
+        "err_minus": 1.3822,
+        "p16": 12.4558,
+        "p84": 15.1846
+      },
+      "k1_ast_kms": {
+        "median": 13.0141,
+        "err_plus": 1.0291,
+        "err_minus": 0.8947,
+        "p16": 12.1195,
+        "p84": 14.0432
+      },
+      "rv_jitter_kms": {
+        "median": 0.2606,
+        "err_plus": 0.9483,
+        "err_minus": 0.1985,
+        "p16": 0.062,
+        "p84": 1.2089
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.9457,
+        "err_plus": 0.1321,
+        "err_minus": 0.106,
+        "p16": 0.8397,
+        "p84": 1.0778
+      },
+      "m2_dyn_msun": {
+        "median": 1.3983,
+        "err_plus": 0.2712,
+        "err_minus": 0.2264,
+        "p16": 1.172,
+        "p84": 1.6695
+      },
+      "m2_dyn_mjup": {
+        "median": 1464.5411,
+        "err_plus": 284.0075,
+        "err_minus": 237.087,
+        "p16": 1227.4541,
+        "p84": 1748.5486
+      }
+    },
+    "fit_figure": "figures/4051628330348563840_joint_fit.png",
+    "corner_figure": "figures/4051628330348563840_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0005",
+    "slug": "sf-0005",
+    "source_id": "152172757177972864",
+    "campaign": "Waves 1-2",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.38-solar-mass companion orbiting a sun-like host every 1194 days at ~1,329 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.82). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 67.11181,
+    "dec_deg": 26.992739,
+    "g_mag": 13.18,
+    "dist_pc": 407.4,
+    "dist_ly": 1329,
+    "tic_id": "268080535",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 5935.0,
+    "delta_bic_h0": 693.2,
+    "delta_bic_scan": 533.0,
+    "rv_lock_dchi2": 48.8,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 4,
+      "rms_ppm": 3222,
+      "note": "4 TESS sectors (24,128 epochs), 3,222 ppm scatter; quiet across covered orbital conjunction."
+    },
+    "joint_mcmc": {
+      "source_id": "152172757177972864",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 42,
+      "n_rv_epochs": 23,
+      "host_mass_used_msun": 1.08,
+      "host_mass_err_used_msun": 0.166,
+      "max_rhat": 1.028,
+      "min_ess": 1706.3,
+      "converged": true,
+      "ast_corr_r": 1.0,
+      "period_days": {
+        "median": 1193.7295,
+        "err_plus": 22.1296,
+        "err_minus": 19.0608,
+        "p16": 1174.6688,
+        "p84": 1215.8591
+      },
+      "eccentricity": {
+        "median": 0.4889,
+        "err_plus": 0.0165,
+        "err_minus": 0.0165,
+        "p16": 0.4725,
+        "p84": 0.5054
+      },
+      "a0_mas": {
+        "median": 3.3673,
+        "err_plus": 0.0806,
+        "err_minus": 0.0734,
+        "p16": 3.2939,
+        "p84": 3.4479
+      },
+      "inclination_deg": {
+        "median": 78.317,
+        "err_plus": 0.4356,
+        "err_minus": 0.4262,
+        "p16": 77.8909,
+        "p84": 78.7527
+      },
+      "omega_deg": {
+        "median": 58.6913,
+        "err_plus": 1.9538,
+        "err_minus": 1.9839,
+        "p16": 56.7074,
+        "p84": 60.6451
+      },
+      "big_omega_deg": {
+        "median": 247.7463,
+        "err_plus": 0.4257,
+        "err_minus": 0.4143,
+        "p16": 247.3319,
+        "p84": 248.172
+      },
+      "k1_rv_kms": {
+        "median": 17.1209,
+        "err_plus": 2.3115,
+        "err_minus": 2.2611,
+        "p16": 14.8598,
+        "p84": 19.4324
+      },
+      "k1_ast_kms": {
+        "median": 14.0611,
+        "err_plus": 0.7535,
+        "err_minus": 0.7274,
+        "p16": 13.3337,
+        "p84": 14.8146
+      },
+      "rv_jitter_kms": {
+        "median": 0.2914,
+        "err_plus": 1.0552,
+        "err_minus": 0.2293,
+        "p16": 0.0621,
+        "p84": 1.3466
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.8219,
+        "err_plus": 0.1325,
+        "err_minus": 0.1068,
+        "p16": 0.7151,
+        "p84": 0.9544
+      },
+      "m2_dyn_msun": {
+        "median": 1.3801,
+        "err_plus": 0.3496,
+        "err_minus": 0.2784,
+        "p16": 1.1017,
+        "p84": 1.7297
+      },
+      "m2_dyn_mjup": {
+        "median": 1445.4514,
+        "err_plus": 366.1249,
+        "err_minus": 291.6173,
+        "p16": 1153.8341,
+        "p84": 1811.5763
+      }
+    },
+    "fit_figure": "figures/152172757177972864_joint_fit.png",
+    "corner_figure": "figures/152172757177972864_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0006",
+    "slug": "sf-0006",
+    "source_id": "4046066042842894848",
+    "campaign": "Wave 3",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.27-solar-mass companion orbiting a sun-like host every 296 days at ~3,666 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.84). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 276.433839,
+    "dec_deg": -31.87785,
+    "g_mag": 10.19,
+    "dist_pc": 1124.1,
+    "dist_ly": 3666,
+    "tic_id": "26327890",
+    "simbad_main_id": "CD-31 15505",
+    "simbad_otype": "*",
+    "simbad_nbref": 1,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 18.23,
+    "galex_fuv_mag": null,
+    "tic_teff": 4472.0,
+    "delta_bic_h0": 267.4,
+    "delta_bic_scan": 217.2,
+    "rv_lock_dchi2": 14775.2,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "4046066042842894848",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 45,
+      "n_rv_epochs": 11,
+      "host_mass_used_msun": 1.15,
+      "host_mass_err_used_msun": 0.3,
+      "max_rhat": 1.024,
+      "min_ess": 2048.9,
+      "converged": true,
+      "ast_corr_r": 0.992,
+      "period_days": {
+        "median": 296.0974,
+        "err_plus": 0.2443,
+        "err_minus": 0.2521,
+        "p16": 295.8453,
+        "p84": 296.3417
+      },
+      "eccentricity": {
+        "median": 0.2898,
+        "err_plus": 0.0133,
+        "err_minus": 0.012,
+        "p16": 0.2778,
+        "p84": 0.3031
+      },
+      "a0_mas": {
+        "median": 0.4568,
+        "err_plus": 0.0152,
+        "err_minus": 0.0154,
+        "p16": 0.4414,
+        "p84": 0.472
+      },
+      "inclination_deg": {
+        "median": 121.8482,
+        "err_plus": 2.9849,
+        "err_minus": 2.7324,
+        "p16": 119.1159,
+        "p84": 124.8331
+      },
+      "omega_deg": {
+        "median": 136.6452,
+        "err_plus": 2.4942,
+        "err_minus": 2.3279,
+        "p16": 134.3173,
+        "p84": 139.1395
+      },
+      "big_omega_deg": {
+        "median": 348.7074,
+        "err_plus": 2.1271,
+        "err_minus": 2.1919,
+        "p16": 346.5155,
+        "p84": 350.8345
+      },
+      "k1_rv_kms": {
+        "median": 19.9651,
+        "err_plus": 0.2929,
+        "err_minus": 0.2823,
+        "p16": 19.6828,
+        "p84": 20.258
+      },
+      "k1_ast_kms": {
+        "median": 16.7076,
+        "err_plus": 1.0281,
+        "err_minus": 1.0223,
+        "p16": 15.6853,
+        "p84": 17.7357
+      },
+      "rv_jitter_kms": {
+        "median": 0.0865,
+        "err_plus": 0.0966,
+        "err_minus": 0.0428,
+        "p16": 0.0437,
+        "p84": 0.1831
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.8377,
+        "err_plus": 0.0503,
+        "err_minus": 0.0517,
+        "p16": 0.786,
+        "p84": 0.888
+      },
+      "m2_dyn_msun": {
+        "median": 1.2723,
+        "err_plus": 0.1773,
+        "err_minus": 0.1804,
+        "p16": 1.0919,
+        "p84": 1.4495
+      },
+      "m2_dyn_mjup": {
+        "median": 1332.5069,
+        "err_plus": 185.6764,
+        "err_minus": 188.9398,
+        "p16": 1143.5672,
+        "p84": 1518.1834
+      }
+    },
+    "fit_figure": "figures/4046066042842894848_joint_fit.png",
+    "corner_figure": "figures/4046066042842894848_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0007",
+    "slug": "sf-0007",
+    "source_id": "2518407610777517312",
+    "campaign": "Wave 3",
+    "category_key": "dark_compact",
+    "category_label": "Dark Compact Candidate",
+    "summary": "An unseen 1.17-solar-mass companion orbiting a sun-like host every 272 days at ~1,377 light-years, with a dark-consistent photocenter ratio (a0/a1 = 0.85). Candidate massive cool white dwarf, neutron star, or tight hierarchical inner binary.",
+    "ra_deg": 32.166755,
+    "dec_deg": 4.827667,
+    "g_mag": 13.81,
+    "dist_pc": 422.3,
+    "dist_ly": 1377,
+    "tic_id": "270355318",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 20.42,
+    "galex_fuv_mag": null,
+    "tic_teff": 5092.0,
+    "delta_bic_h0": 418.4,
+    "delta_bic_scan": 323.1,
+    "rv_lock_dchi2": 62.2,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "2518407610777517312",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 59,
+      "n_rv_epochs": 24,
+      "host_mass_used_msun": 0.85,
+      "host_mass_err_used_msun": 0.102,
+      "max_rhat": 1.0314,
+      "min_ess": 1498.3,
+      "converged": true,
+      "ast_corr_r": 0.996,
+      "period_days": {
+        "median": 272.3009,
+        "err_plus": 0.3619,
+        "err_minus": 0.3736,
+        "p16": 271.9273,
+        "p84": 272.6628
+      },
+      "eccentricity": {
+        "median": 0.5697,
+        "err_plus": 0.0642,
+        "err_minus": 0.0715,
+        "p16": 0.4983,
+        "p84": 0.634
+      },
+      "a0_mas": {
+        "median": 1.21,
+        "err_plus": 0.0882,
+        "err_minus": 0.0709,
+        "p16": 1.139,
+        "p84": 1.2982
+      },
+      "inclination_deg": {
+        "median": 95.8663,
+        "err_plus": 1.6314,
+        "err_minus": 1.7042,
+        "p16": 94.1621,
+        "p84": 97.4978
+      },
+      "omega_deg": {
+        "median": 48.0437,
+        "err_plus": 4.564,
+        "err_minus": 5.6915,
+        "p16": 42.3522,
+        "p84": 52.6077
+      },
+      "big_omega_deg": {
+        "median": 256.1622,
+        "err_plus": 0.8156,
+        "err_minus": 0.8714,
+        "p16": 255.2907,
+        "p84": 256.9778
+      },
+      "k1_rv_kms": {
+        "median": 29.2295,
+        "err_plus": 5.4535,
+        "err_minus": 5.4532,
+        "p16": 23.7764,
+        "p84": 34.683
+      },
+      "k1_ast_kms": {
+        "median": 24.7433,
+        "err_plus": 3.4089,
+        "err_minus": 2.7139,
+        "p16": 22.0294,
+        "p84": 28.1522
+      },
+      "rv_jitter_kms": {
+        "median": 0.9724,
+        "err_plus": 5.5527,
+        "err_minus": 0.8766,
+        "p16": 0.0958,
+        "p84": 6.5251
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.8529,
+        "err_plus": 0.157,
+        "err_minus": 0.1106,
+        "p16": 0.7423,
+        "p84": 1.0099
+      },
+      "m2_dyn_msun": {
+        "median": 1.1664,
+        "err_plus": 0.3337,
+        "err_minus": 0.2928,
+        "p16": 0.8736,
+        "p84": 1.5001
+      },
+      "m2_dyn_mjup": {
+        "median": 1221.6257,
+        "err_plus": 349.4771,
+        "err_minus": 306.6544,
+        "p16": 914.9713,
+        "p84": 1571.1028
+      }
+    },
+    "fit_figure": "figures/2518407610777517312_joint_fit.png",
+    "corner_figure": "figures/2518407610777517312_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0008",
+    "slug": "sf-0008",
+    "source_id": "3487173252878920832",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 1.08-solar-mass companion on a 120-day orbit (e = 0.39, a0/a1 = 1.07) about 2,521 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 179.382863,
+    "dec_deg": -26.910519,
+    "g_mag": 13.55,
+    "dist_pc": 772.8,
+    "dist_ly": 2521,
+    "tic_id": "403800262",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 19.73,
+    "galex_fuv_mag": null,
+    "tic_teff": 5598.0,
+    "delta_bic_h0": 261.9,
+    "delta_bic_scan": 147.5,
+    "rv_lock_dchi2": 490.2,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "3487173252878920832",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 85,
+      "n_rv_epochs": 39,
+      "host_mass_used_msun": 0.99,
+      "host_mass_err_used_msun": 0.119,
+      "max_rhat": 1.0259,
+      "min_ess": 1822.5,
+      "converged": true,
+      "ast_corr_r": 0.975,
+      "period_days": {
+        "median": 120.0792,
+        "err_plus": 0.1075,
+        "err_minus": 0.109,
+        "p16": 119.9702,
+        "p84": 120.1866
+      },
+      "eccentricity": {
+        "median": 0.389,
+        "err_plus": 0.0411,
+        "err_minus": 0.04,
+        "p16": 0.3491,
+        "p84": 0.4301
+      },
+      "a0_mas": {
+        "median": 0.4393,
+        "err_plus": 0.0185,
+        "err_minus": 0.0169,
+        "p16": 0.4224,
+        "p84": 0.4578
+      },
+      "inclination_deg": {
+        "median": 80.676,
+        "err_plus": 2.5665,
+        "err_minus": 2.2638,
+        "p16": 78.4122,
+        "p84": 83.2425
+      },
+      "omega_deg": {
+        "median": 142.7637,
+        "err_plus": 7.7689,
+        "err_minus": 6.909,
+        "p16": 135.8546,
+        "p84": 150.5326
+      },
+      "big_omega_deg": {
+        "median": 245.9143,
+        "err_plus": 1.9622,
+        "err_minus": 2.278,
+        "p16": 243.6363,
+        "p84": 247.8765
+      },
+      "k1_rv_kms": {
+        "median": 30.6606,
+        "err_plus": 2.039,
+        "err_minus": 1.843,
+        "p16": 28.8176,
+        "p84": 32.6996
+      },
+      "k1_ast_kms": {
+        "median": 32.9531,
+        "err_plus": 1.8614,
+        "err_minus": 1.6492,
+        "p16": 31.3039,
+        "p84": 34.8145
+      },
+      "rv_jitter_kms": {
+        "median": 0.2868,
+        "err_plus": 0.9167,
+        "err_minus": 0.2223,
+        "p16": 0.0645,
+        "p84": 1.2035
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0739,
+        "err_plus": 0.0715,
+        "err_minus": 0.0615,
+        "p16": 1.0123,
+        "p84": 1.1454
+      },
+      "m2_dyn_msun": {
+        "median": 1.0813,
+        "err_plus": 0.1151,
+        "err_minus": 0.1207,
+        "p16": 0.9607,
+        "p84": 1.1964
+      },
+      "m2_dyn_mjup": {
+        "median": 1132.5426,
+        "err_plus": 120.5538,
+        "err_minus": 126.3915,
+        "p16": 1006.1511,
+        "p84": 1253.0964
+      }
+    },
+    "fit_figure": "figures/3487173252878920832_joint_fit.png",
+    "corner_figure": "figures/3487173252878920832_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0009",
+    "slug": "sf-0009",
+    "source_id": "3758380199734920960",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 1.02-solar-mass companion on a 306-day orbit (e = 0.19, a0/a1 = 1.02) about 5,148 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 165.893946,
+    "dec_deg": -11.09333,
+    "g_mag": 13.62,
+    "dist_pc": 1578.3,
+    "dist_ly": 5148,
+    "tic_id": "211447092",
+    "simbad_main_id": "2MASS J11033453-1105357",
+    "simbad_otype": "RG*",
+    "simbad_nbref": 6,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 20.88,
+    "galex_fuv_mag": null,
+    "tic_teff": 5002.56,
+    "delta_bic_h0": 188.5,
+    "delta_bic_scan": 123.0,
+    "rv_lock_dchi2": 115.2,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "3758380199734920960",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 82,
+      "n_rv_epochs": 37,
+      "host_mass_used_msun": 1.448,
+      "host_mass_err_used_msun": 0.261,
+      "max_rhat": 1.0479,
+      "min_ess": 1126.4,
+      "converged": true,
+      "ast_corr_r": 0.94,
+      "period_days": {
+        "median": 305.6274,
+        "err_plus": 0.9331,
+        "err_minus": 0.9998,
+        "p16": 304.6276,
+        "p84": 306.5604
+      },
+      "eccentricity": {
+        "median": 0.1898,
+        "err_plus": 0.0738,
+        "err_minus": 0.0664,
+        "p16": 0.1234,
+        "p84": 0.2636
+      },
+      "a0_mas": {
+        "median": 0.3231,
+        "err_plus": 0.0231,
+        "err_minus": 0.023,
+        "p16": 0.3001,
+        "p84": 0.3462
+      },
+      "inclination_deg": {
+        "median": 105.44,
+        "err_plus": 2.7832,
+        "err_minus": 2.3456,
+        "p16": 103.0943,
+        "p84": 108.2231
+      },
+      "omega_deg": {
+        "median": 104.8299,
+        "err_plus": 20.6019,
+        "err_minus": 19.2275,
+        "p16": 85.6024,
+        "p84": 125.4318
+      },
+      "big_omega_deg": {
+        "median": 89.8581,
+        "err_plus": 2.0735,
+        "err_minus": 2.5105,
+        "p16": 87.3476,
+        "p84": 91.9317
+      },
+      "k1_rv_kms": {
+        "median": 17.4506,
+        "err_plus": 1.8941,
+        "err_minus": 1.8513,
+        "p16": 15.5994,
+        "p84": 19.3447
+      },
+      "k1_ast_kms": {
+        "median": 17.8423,
+        "err_plus": 1.6136,
+        "err_minus": 1.4683,
+        "p16": 16.374,
+        "p84": 19.4559
+      },
+      "rv_jitter_kms": {
+        "median": 0.271,
+        "err_plus": 0.9171,
+        "err_minus": 0.2068,
+        "p16": 0.0641,
+        "p84": 1.1881
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0222,
+        "err_plus": 0.1518,
+        "err_minus": 0.1124,
+        "p16": 0.9098,
+        "p84": 1.174
+      },
+      "m2_dyn_msun": {
+        "median": 1.0213,
+        "err_plus": 0.1898,
+        "err_minus": 0.1716,
+        "p16": 0.8496,
+        "p84": 1.2111
+      },
+      "m2_dyn_mjup": {
+        "median": 1069.6424,
+        "err_plus": 198.7845,
+        "err_minus": 179.7763,
+        "p16": 889.8661,
+        "p84": 1268.4269
+      }
+    },
+    "fit_figure": "figures/3758380199734920960_joint_fit.png",
+    "corner_figure": "figures/3758380199734920960_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0010",
+    "slug": "sf-0010",
+    "source_id": "3329576570482488192",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 0.89-solar-mass companion on a 1569-day orbit (e = 0.51, a0/a1 = 1.20) about 2,639 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 90.856246,
+    "dec_deg": 9.160681,
+    "g_mag": 13.02,
+    "dist_pc": 809.1,
+    "dist_ly": 2639,
+    "tic_id": "156628306",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 5934.0,
+    "delta_bic_h0": 509.8,
+    "delta_bic_scan": 385.7,
+    "rv_lock_dchi2": 25.1,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 3,
+      "rms_ppm": 8705,
+      "note": "Detrended KSPSAP Sector 6 flat (no short-period eclipsing triple; Sector 87 raw SAP drift)."
+    },
+    "joint_mcmc": {
+      "source_id": "3329576570482488192",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 40,
+      "n_rv_epochs": 18,
+      "host_mass_used_msun": 1.083,
+      "host_mass_err_used_msun": 0.225,
+      "max_rhat": 1.0441,
+      "min_ess": 1265.5,
+      "converged": true,
+      "ast_corr_r": 0.917,
+      "period_days": {
+        "median": 1568.7157,
+        "err_plus": 28.5573,
+        "err_minus": 27.0937,
+        "p16": 1541.622,
+        "p84": 1597.2731
+      },
+      "eccentricity": {
+        "median": 0.512,
+        "err_plus": 0.0221,
+        "err_minus": 0.0233,
+        "p16": 0.4887,
+        "p84": 0.5342
+      },
+      "a0_mas": {
+        "median": 2.2193,
+        "err_plus": 0.0362,
+        "err_minus": 0.0322,
+        "p16": 2.1871,
+        "p84": 2.2555
+      },
+      "inclination_deg": {
+        "median": 64.0517,
+        "err_plus": 0.6131,
+        "err_minus": 0.6122,
+        "p16": 63.4395,
+        "p84": 64.6648
+      },
+      "omega_deg": {
+        "median": 335.3045,
+        "err_plus": 4.0329,
+        "err_minus": 4.0262,
+        "p16": 331.2783,
+        "p84": 339.3374
+      },
+      "big_omega_deg": {
+        "median": 272.9614,
+        "err_plus": 0.76,
+        "err_minus": 0.6959,
+        "p16": 272.2654,
+        "p84": 273.7214
+      },
+      "k1_rv_kms": {
+        "median": 10.9355,
+        "err_plus": 2.3005,
+        "err_minus": 2.1564,
+        "p16": 8.7791,
+        "p84": 13.236
+      },
+      "k1_ast_kms": {
+        "median": 13.0478,
+        "err_plus": 1.3468,
+        "err_minus": 1.1811,
+        "p16": 11.8667,
+        "p84": 14.3947
+      },
+      "rv_jitter_kms": {
+        "median": 0.2646,
+        "err_plus": 0.8802,
+        "err_minus": 0.2004,
+        "p16": 0.0642,
+        "p84": 1.1448
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.198,
+        "err_plus": 0.3189,
+        "err_minus": 0.2223,
+        "p16": 0.9758,
+        "p84": 1.5169
+      },
+      "m2_dyn_msun": {
+        "median": 0.8898,
+        "err_plus": 0.3075,
+        "err_minus": 0.2483,
+        "p16": 0.6415,
+        "p84": 1.1973
+      },
+      "m2_dyn_mjup": {
+        "median": 931.9525,
+        "err_plus": 322.0115,
+        "err_minus": 260.0495,
+        "p16": 671.903,
+        "p84": 1253.964
+      }
+    },
+    "fit_figure": "figures/3329576570482488192_joint_fit.png",
+    "corner_figure": "figures/3329576570482488192_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0011",
+    "slug": "sf-0011",
+    "source_id": "2912947807716539648",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 0.88-solar-mass companion on a 294-day orbit (e = 0.63, a0/a1 = 0.87) about 4,021 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 91.797479,
+    "dec_deg": -24.389133,
+    "g_mag": 13.55,
+    "dist_pc": 1232.9,
+    "dist_ly": 4021,
+    "tic_id": "37306645",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 21.84,
+    "galex_fuv_mag": null,
+    "tic_teff": 4904.0,
+    "delta_bic_h0": 249.5,
+    "delta_bic_scan": 267.0,
+    "rv_lock_dchi2": 385.9,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "2912947807716539648",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 122,
+      "n_rv_epochs": 63,
+      "host_mass_used_msun": 1.325,
+      "host_mass_err_used_msun": 0.239,
+      "max_rhat": 1.0461,
+      "min_ess": 1178.9,
+      "converged": true,
+      "ast_corr_r": 0.961,
+      "period_days": {
+        "median": 294.0924,
+        "err_plus": 0.6565,
+        "err_minus": 0.516,
+        "p16": 293.5764,
+        "p84": 294.7489
+      },
+      "eccentricity": {
+        "median": 0.6268,
+        "err_plus": 0.0382,
+        "err_minus": 0.0407,
+        "p16": 0.586,
+        "p84": 0.665
+      },
+      "a0_mas": {
+        "median": 0.3166,
+        "err_plus": 0.0222,
+        "err_minus": 0.022,
+        "p16": 0.2946,
+        "p84": 0.3388
+      },
+      "inclination_deg": {
+        "median": 100.2843,
+        "err_plus": 2.0723,
+        "err_minus": 1.9894,
+        "p16": 98.2949,
+        "p84": 102.3566
+      },
+      "omega_deg": {
+        "median": 269.38,
+        "err_plus": 4.3915,
+        "err_minus": 3.9148,
+        "p16": 265.4652,
+        "p84": 273.7715
+      },
+      "big_omega_deg": {
+        "median": 143.2289,
+        "err_plus": 2.2967,
+        "err_minus": 2.4372,
+        "p16": 140.7916,
+        "p84": 145.5255
+      },
+      "k1_rv_kms": {
+        "median": 21.007,
+        "err_plus": 1.4784,
+        "err_minus": 1.352,
+        "p16": 19.6551,
+        "p84": 22.4854
+      },
+      "k1_ast_kms": {
+        "median": 18.2064,
+        "err_plus": 2.0792,
+        "err_minus": 1.7967,
+        "p16": 16.4097,
+        "p84": 20.2857
+      },
+      "rv_jitter_kms": {
+        "median": 0.2715,
+        "err_plus": 0.8934,
+        "err_minus": 0.2074,
+        "p16": 0.0641,
+        "p84": 1.1649
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.869,
+        "err_plus": 0.0796,
+        "err_minus": 0.0754,
+        "p16": 0.7936,
+        "p84": 0.9486
+      },
+      "m2_dyn_msun": {
+        "median": 0.8778,
+        "err_plus": 0.1019,
+        "err_minus": 0.105,
+        "p16": 0.7729,
+        "p84": 0.9797
+      },
+      "m2_dyn_mjup": {
+        "median": 919.4124,
+        "err_plus": 106.6967,
+        "err_minus": 109.9453,
+        "p16": 809.4671,
+        "p84": 1026.1091
+      }
+    },
+    "fit_figure": "figures/2912947807716539648_joint_fit.png",
+    "corner_figure": "figures/2912947807716539648_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0012",
+    "slug": "sf-0012",
+    "source_id": "2168097777341080832",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 0.86-solar-mass companion on a 234-day orbit (e = 0.80, a0/a1 = 1.03) about 4,976 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 312.859568,
+    "dec_deg": 49.436467,
+    "g_mag": 13.63,
+    "dist_pc": 1525.7,
+    "dist_ly": 4976,
+    "tic_id": "366262165",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 4703.0,
+    "delta_bic_h0": 105.0,
+    "delta_bic_scan": 118.9,
+    "rv_lock_dchi2": 537.8,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 8,
+      "rms_ppm": 7171,
+      "note": "Detrended KSPSAP Sectors 15/16/55 flat within +/-0.5% (Sector 75 raw SAP Earthshine drift)."
+    },
+    "joint_mcmc": {
+      "source_id": "2168097777341080832",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 87,
+      "n_rv_epochs": 44,
+      "host_mass_used_msun": 1.426,
+      "host_mass_err_used_msun": 0.257,
+      "max_rhat": 1.078,
+      "min_ess": 1063.1,
+      "converged": true,
+      "ast_corr_r": 0.984,
+      "period_days": {
+        "median": 233.5397,
+        "err_plus": 0.3292,
+        "err_minus": 0.3494,
+        "p16": 233.1903,
+        "p84": 233.8689
+      },
+      "eccentricity": {
+        "median": 0.8003,
+        "err_plus": 0.0278,
+        "err_minus": 0.0276,
+        "p16": 0.7727,
+        "p84": 0.8282
+      },
+      "a0_mas": {
+        "median": 0.249,
+        "err_plus": 0.0172,
+        "err_minus": 0.0158,
+        "p16": 0.2332,
+        "p84": 0.2662
+      },
+      "inclination_deg": {
+        "median": 76.8073,
+        "err_plus": 4.174,
+        "err_minus": 4.277,
+        "p16": 72.5303,
+        "p84": 80.9812
+      },
+      "omega_deg": {
+        "median": 145.1615,
+        "err_plus": 3.6148,
+        "err_minus": 3.2726,
+        "p16": 141.889,
+        "p84": 148.7763
+      },
+      "big_omega_deg": {
+        "median": 110.8145,
+        "err_plus": 3.8842,
+        "err_minus": 4.0982,
+        "p16": 106.7162,
+        "p84": 114.6987
+      },
+      "k1_rv_kms": {
+        "median": 27.5023,
+        "err_plus": 3.4305,
+        "err_minus": 2.3059,
+        "p16": 25.1964,
+        "p84": 30.9328
+      },
+      "k1_ast_kms": {
+        "median": 28.706,
+        "err_plus": 3.5234,
+        "err_minus": 2.8223,
+        "p16": 25.8837,
+        "p84": 32.2294
+      },
+      "rv_jitter_kms": {
+        "median": 0.1586,
+        "err_plus": 0.3333,
+        "err_minus": 0.1053,
+        "p16": 0.0532,
+        "p84": 0.4919
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0312,
+        "err_plus": 0.1136,
+        "err_minus": 0.0982,
+        "p16": 0.933,
+        "p84": 1.1448
+      },
+      "m2_dyn_msun": {
+        "median": 0.8552,
+        "err_plus": 0.1252,
+        "err_minus": 0.1128,
+        "p16": 0.7424,
+        "p84": 0.9804
+      },
+      "m2_dyn_mjup": {
+        "median": 895.668,
+        "err_plus": 131.133,
+        "err_minus": 118.1065,
+        "p16": 777.5615,
+        "p84": 1026.8011
+      }
+    },
+    "fit_figure": "figures/2168097777341080832_joint_fit.png",
+    "corner_figure": "figures/2168097777341080832_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0013",
+    "slug": "sf-0013",
+    "source_id": "1263491490568880896",
+    "campaign": "Waves 1-2",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 0.83-solar-mass companion on a 1700-day orbit (e = 0.02, a0/a1 = 1.21) about 2,877 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 228.088306,
+    "dec_deg": 23.321981,
+    "g_mag": 13.53,
+    "dist_pc": 882.2,
+    "dist_ly": 2877,
+    "tic_id": "349359631",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 6193.0,
+    "delta_bic_h0": 809.6,
+    "delta_bic_scan": 802.2,
+    "rv_lock_dchi2": 53.0,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": "I/357/acc7 (P=n/ad)",
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 3,
+      "rms_ppm": null,
+      "note": "3 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "1263491490568880896",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 94,
+      "n_rv_epochs": 36,
+      "host_mass_used_msun": 1.19,
+      "host_mass_err_used_msun": 0.143,
+      "max_rhat": 1.3325,
+      "min_ess": 581.8,
+      "converged": false,
+      "ast_corr_r": 0.999,
+      "period_days": {
+        "median": 1700.367,
+        "err_plus": 20.0884,
+        "err_minus": 24.8045,
+        "p16": 1675.5625,
+        "p84": 1720.4555
+      },
+      "eccentricity": {
+        "median": 0.0189,
+        "err_plus": 0.0113,
+        "err_minus": 0.0103,
+        "p16": 0.0086,
+        "p84": 0.0302
+      },
+      "a0_mas": {
+        "median": 1.9942,
+        "err_plus": 0.0299,
+        "err_minus": 0.0329,
+        "p16": 1.9613,
+        "p84": 2.0241
+      },
+      "inclination_deg": {
+        "median": 76.7867,
+        "err_plus": 0.3593,
+        "err_minus": 0.348,
+        "p16": 76.4387,
+        "p84": 77.1461
+      },
+      "omega_deg": {
+        "median": 245.2619,
+        "err_plus": 31.5147,
+        "err_minus": 36.1251,
+        "p16": 209.1368,
+        "p84": 276.7766
+      },
+      "big_omega_deg": {
+        "median": 136.9294,
+        "err_plus": 0.4489,
+        "err_minus": 0.4365,
+        "p16": 136.4929,
+        "p84": 137.3783
+      },
+      "k1_rv_kms": {
+        "median": 9.1156,
+        "err_plus": 3.3315,
+        "err_minus": 3.1308,
+        "p16": 5.9848,
+        "p84": 12.4472
+      },
+      "k1_ast_kms": {
+        "median": 10.9558,
+        "err_plus": 0.5377,
+        "err_minus": 0.4999,
+        "p16": 10.4559,
+        "p84": 11.4935
+      },
+      "rv_jitter_kms": {
+        "median": 8.6693,
+        "err_plus": 2.3883,
+        "err_minus": 1.8667,
+        "p16": 6.8026,
+        "p84": 11.0576
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.2107,
+        "err_plus": 0.6415,
+        "err_minus": 0.3308,
+        "p16": 0.8799,
+        "p84": 1.8522
+      },
+      "m2_dyn_msun": {
+        "median": 0.8311,
+        "err_plus": 0.5037,
+        "err_minus": 0.3507,
+        "p16": 0.4804,
+        "p84": 1.3348
+      },
+      "m2_dyn_mjup": {
+        "median": 870.426,
+        "err_plus": 527.6008,
+        "err_minus": 367.2683,
+        "p16": 503.1576,
+        "p84": 1398.0268
+      }
+    },
+    "fit_figure": "figures/1263491490568880896_joint_fit.png",
+    "corner_figure": "figures/1263491490568880896_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0014",
+    "slug": "sf-0014",
+    "source_id": "3293973701075631488",
+    "campaign": "Wave 3",
+    "category_key": "massive_dark_wd",
+    "category_label": "Massive Dark WD Candidate",
+    "summary": "A dark 0.77-solar-mass companion on a 102-day orbit (e = 0.76, a0/a1 = 1.05) about 1,156 light-years away \u2014 matching the mass and darkness of a massive carbon-oxygen or O-Ne white dwarf.",
+    "ra_deg": 71.301938,
+    "dec_deg": 10.539036,
+    "g_mag": 10.26,
+    "dist_pc": 354.4,
+    "dist_ly": 1156,
+    "tic_id": "450067384",
+    "simbad_main_id": "HD 287072",
+    "simbad_otype": "*",
+    "simbad_nbref": 4,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 18.74,
+    "galex_fuv_mag": null,
+    "tic_teff": 4853.0,
+    "delta_bic_h0": 163.5,
+    "delta_bic_scan": 173.2,
+    "rv_lock_dchi2": 14150.9,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "3293973701075631488",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 68,
+      "n_rv_epochs": 26,
+      "host_mass_used_msun": 1.477,
+      "host_mass_err_used_msun": 0.266,
+      "max_rhat": 1.0454,
+      "min_ess": 1239.2,
+      "converged": true,
+      "ast_corr_r": 0.989,
+      "period_days": {
+        "median": 101.6198,
+        "err_plus": 0.0272,
+        "err_minus": 0.0286,
+        "p16": 101.5912,
+        "p84": 101.647
+      },
+      "eccentricity": {
+        "median": 0.7627,
+        "err_plus": 0.029,
+        "err_minus": 0.0259,
+        "p16": 0.7368,
+        "p84": 0.7916
+      },
+      "a0_mas": {
+        "median": 0.5646,
+        "err_plus": 0.0441,
+        "err_minus": 0.0386,
+        "p16": 0.526,
+        "p84": 0.6086
+      },
+      "inclination_deg": {
+        "median": 107.4198,
+        "err_plus": 1.8523,
+        "err_minus": 1.6539,
+        "p16": 105.7659,
+        "p84": 109.2721
+      },
+      "omega_deg": {
+        "median": 81.113,
+        "err_plus": 1.5075,
+        "err_minus": 1.4722,
+        "p16": 79.6408,
+        "p84": 82.6206
+      },
+      "big_omega_deg": {
+        "median": 273.3263,
+        "err_plus": 2.5032,
+        "err_minus": 2.1487,
+        "p16": 271.1776,
+        "p84": 275.8295
+      },
+      "k1_rv_kms": {
+        "median": 30.1723,
+        "err_plus": 2.5852,
+        "err_minus": 1.9906,
+        "p16": 28.1817,
+        "p84": 32.7575
+      },
+      "k1_ast_kms": {
+        "median": 31.5698,
+        "err_plus": 4.464,
+        "err_minus": 3.3262,
+        "p16": 28.2436,
+        "p84": 36.0338
+      },
+      "rv_jitter_kms": {
+        "median": 0.0749,
+        "err_plus": 0.073,
+        "err_minus": 0.0334,
+        "p16": 0.0415,
+        "p84": 0.1479
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0472,
+        "err_plus": 0.0722,
+        "err_minus": 0.0666,
+        "p16": 0.9805,
+        "p84": 1.1193
+      },
+      "m2_dyn_msun": {
+        "median": 0.7674,
+        "err_plus": 0.0799,
+        "err_minus": 0.0829,
+        "p16": 0.6846,
+        "p84": 0.8473
+      },
+      "m2_dyn_mjup": {
+        "median": 803.7726,
+        "err_plus": 83.6593,
+        "err_minus": 86.7811,
+        "p16": 716.9915,
+        "p84": 887.4319
+      }
+    },
+    "fit_figure": "figures/3293973701075631488_joint_fit.png",
+    "corner_figure": "figures/3293973701075631488_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0015",
+    "slug": "sf-0015",
+    "source_id": "2647108882782701824",
+    "campaign": "Wave 3",
+    "category_key": "uv_wd",
+    "category_label": "UV-Excess White Dwarf Candidate",
+    "summary": "A 0.86-solar-mass companion on a 297-day 3D orbit paired with GALEX ultraviolet excess at ~4,304 light-years, pointing to a hot white dwarf orbiting a cooler host.",
+    "ra_deg": 353.235044,
+    "dec_deg": 2.097307,
+    "g_mag": 13.72,
+    "dist_pc": 1319.6,
+    "dist_ly": 4304,
+    "tic_id": "422591753",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 21.43,
+    "galex_fuv_mag": 22.96,
+    "tic_teff": 4925.75,
+    "delta_bic_h0": 85.5,
+    "delta_bic_scan": 82.0,
+    "rv_lock_dchi2": 133.1,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 3,
+      "rms_ppm": null,
+      "note": "3 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "2647108882782701824",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 70,
+      "n_rv_epochs": 38,
+      "host_mass_used_msun": 1.318,
+      "host_mass_err_used_msun": 0.238,
+      "max_rhat": 1.0482,
+      "min_ess": 1032.5,
+      "converged": true,
+      "ast_corr_r": 0.965,
+      "period_days": {
+        "median": 297.156,
+        "err_plus": 0.5513,
+        "err_minus": 0.3593,
+        "p16": 296.7967,
+        "p84": 297.7074
+      },
+      "eccentricity": {
+        "median": 0.5952,
+        "err_plus": 0.0721,
+        "err_minus": 0.0695,
+        "p16": 0.5257,
+        "p84": 0.6673
+      },
+      "a0_mas": {
+        "median": 0.3238,
+        "err_plus": 0.0308,
+        "err_minus": 0.0299,
+        "p16": 0.2939,
+        "p84": 0.3546
+      },
+      "inclination_deg": {
+        "median": 98.7935,
+        "err_plus": 4.0679,
+        "err_minus": 3.9953,
+        "p16": 94.7982,
+        "p84": 102.8614
+      },
+      "omega_deg": {
+        "median": 130.2455,
+        "err_plus": 6.3435,
+        "err_minus": 7.1386,
+        "p16": 123.107,
+        "p84": 136.589
+      },
+      "big_omega_deg": {
+        "median": 13.9096,
+        "err_plus": 3.3241,
+        "err_minus": 3.9099,
+        "p16": 9.9997,
+        "p84": 17.2337
+      },
+      "k1_rv_kms": {
+        "median": 20.0265,
+        "err_plus": 3.7788,
+        "err_minus": 2.8104,
+        "p16": 17.2161,
+        "p84": 23.8053
+      },
+      "k1_ast_kms": {
+        "median": 19.2785,
+        "err_plus": 2.9682,
+        "err_minus": 2.5503,
+        "p16": 16.7282,
+        "p84": 22.2467
+      },
+      "rv_jitter_kms": {
+        "median": 0.2935,
+        "err_plus": 1.3165,
+        "err_minus": 0.2265,
+        "p16": 0.067,
+        "p84": 1.61
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.946,
+        "err_plus": 0.1858,
+        "err_minus": 0.1452,
+        "p16": 0.8008,
+        "p84": 1.1318
+      },
+      "m2_dyn_msun": {
+        "median": 0.8564,
+        "err_plus": 0.2104,
+        "err_minus": 0.1683,
+        "p16": 0.6882,
+        "p84": 1.0668
+      },
+      "m2_dyn_mjup": {
+        "median": 896.9897,
+        "err_plus": 220.3649,
+        "err_minus": 176.2361,
+        "p16": 720.7536,
+        "p84": 1117.3546
+      }
+    },
+    "fit_figure": "figures/2647108882782701824_joint_fit.png",
+    "corner_figure": "figures/2647108882782701824_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0016",
+    "slug": "sf-0016",
+    "source_id": "1929152425781479808",
+    "campaign": "Blind Wave 2",
+    "category_key": "uv_wd",
+    "category_label": "UV-Excess White Dwarf Candidate",
+    "summary": "A 0.67-solar-mass companion on a 1403-day 3D orbit paired with GALEX ultraviolet excess at ~1,423 light-years, pointing to a hot white dwarf orbiting a cooler host. Discovered completely blind to Gaia's RVS orbital table.",
+    "ra_deg": 342.081643,
+    "dec_deg": 39.620176,
+    "g_mag": 9.88,
+    "dist_pc": 436.4,
+    "dist_ly": 1423,
+    "tic_id": "129198367",
+    "simbad_main_id": "BD+38  4869",
+    "simbad_otype": "*",
+    "simbad_nbref": 9,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 13.07,
+    "galex_fuv_mag": 15.29,
+    "tic_teff": 7840.0,
+    "delta_bic_h0": 2372.0,
+    "delta_bic_scan": 1464.1,
+    "rv_lock_dchi2": 22.6,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 5,
+      "rms_ppm": 3213,
+      "note": "PDCSAP Sectors 16 & 83 razor-flat (Sector 56 raw SAP Earthshine drift ruled out visually)."
+    },
+    "joint_mcmc": {
+      "source_id": "1929152425781479808",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 142,
+      "n_rv_epochs": 45,
+      "host_mass_used_msun": 1.87,
+      "host_mass_err_used_msun": 0.224,
+      "max_rhat": 1.0394,
+      "min_ess": 1163.8,
+      "converged": true,
+      "ast_corr_r": 0.999,
+      "period_days": {
+        "median": 1402.5378,
+        "err_plus": 10.0223,
+        "err_minus": 10.2728,
+        "p16": 1392.265,
+        "p84": 1412.5601
+      },
+      "eccentricity": {
+        "median": 0.4749,
+        "err_plus": 0.0105,
+        "err_minus": 0.01,
+        "p16": 0.4649,
+        "p84": 0.4854
+      },
+      "a0_mas": {
+        "median": 2.5936,
+        "err_plus": 0.028,
+        "err_minus": 0.0293,
+        "p16": 2.5642,
+        "p84": 2.6216
+      },
+      "inclination_deg": {
+        "median": 122.6539,
+        "err_plus": 0.5498,
+        "err_minus": 0.5813,
+        "p16": 122.0726,
+        "p84": 123.2037
+      },
+      "omega_deg": {
+        "median": 263.6681,
+        "err_plus": 0.9212,
+        "err_minus": 0.8707,
+        "p16": 262.7974,
+        "p84": 264.5893
+      },
+      "big_omega_deg": {
+        "median": 79.0668,
+        "err_plus": 0.5344,
+        "err_minus": 0.5546,
+        "p16": 78.5122,
+        "p84": 79.6013
+      },
+      "k1_rv_kms": {
+        "median": 6.5822,
+        "err_plus": 1.52,
+        "err_minus": 1.5337,
+        "p16": 5.0485,
+        "p84": 8.1022
+      },
+      "k1_ast_kms": {
+        "median": 8.4035,
+        "err_plus": 0.4159,
+        "err_minus": 0.3722,
+        "p16": 8.0313,
+        "p84": 8.8194
+      },
+      "rv_jitter_kms": {
+        "median": 1.2241,
+        "err_plus": 2.3258,
+        "err_minus": 1.1002,
+        "p16": 0.1239,
+        "p84": 3.55
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.2824,
+        "err_plus": 0.3975,
+        "err_minus": 0.2442,
+        "p16": 1.0382,
+        "p84": 1.6799
+      },
+      "m2_dyn_msun": {
+        "median": 0.6694,
+        "err_plus": 0.2005,
+        "err_minus": 0.1876,
+        "p16": 0.4818,
+        "p84": 0.8699
+      },
+      "m2_dyn_mjup": {
+        "median": 701.1152,
+        "err_plus": 209.9837,
+        "err_minus": 196.4609,
+        "p16": 504.6543,
+        "p84": 911.0989
+      }
+    },
+    "fit_figure": "figures/1929152425781479808_joint_fit.png",
+    "corner_figure": "figures/1929152425781479808_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0017",
+    "slug": "sf-0017",
+    "source_id": "1375772827723138944",
+    "campaign": "Blind Wave 2",
+    "category_key": "uv_wd",
+    "category_label": "UV-Excess White Dwarf Candidate",
+    "summary": "A 0.32-solar-mass companion on a 2410-day 3D orbit paired with GALEX ultraviolet excess at ~567 light-years, pointing to a hot white dwarf orbiting a cooler host. Discovered completely blind to Gaia's RVS orbital table.",
+    "ra_deg": 233.868292,
+    "dec_deg": 38.050569,
+    "g_mag": 11.15,
+    "dist_pc": 173.9,
+    "dist_ly": 567,
+    "tic_id": "148816146",
+    "simbad_main_id": "TYC 3053-2039-1",
+    "simbad_otype": "Em*",
+    "simbad_nbref": 1,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 17.31,
+    "galex_fuv_mag": 22.55,
+    "tic_teff": 5549.21,
+    "delta_bic_h0": 1155.7,
+    "delta_bic_scan": 1088.6,
+    "rv_lock_dchi2": 103.2,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": "I/357/acc7 (P=n/ad)",
+    "tess": {
+      "checked": true,
+      "verdict": "flat",
+      "sectors": 8,
+      "rms_ppm": 1043,
+      "note": "8 TESS light curves quiet at 1,043 ppm scatter; no eclipses or flares."
+    },
+    "joint_mcmc": {
+      "source_id": "1375772827723138944",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 97,
+      "n_rv_epochs": 42,
+      "host_mass_used_msun": 0.977,
+      "host_mass_err_used_msun": 0.117,
+      "max_rhat": 1.1379,
+      "min_ess": 909.9,
+      "converged": false,
+      "ast_corr_r": 1.0,
+      "period_days": {
+        "median": 2409.674,
+        "err_plus": 112.0185,
+        "err_minus": 98.4661,
+        "p16": 2311.208,
+        "p84": 2521.6925
+      },
+      "eccentricity": {
+        "median": 0.8575,
+        "err_plus": 0.0259,
+        "err_minus": 0.0304,
+        "p16": 0.827,
+        "p84": 0.8834
+      },
+      "a0_mas": {
+        "median": 5.9044,
+        "err_plus": 0.8572,
+        "err_minus": 0.7289,
+        "p16": 5.1754,
+        "p84": 6.7616
+      },
+      "inclination_deg": {
+        "median": 64.3362,
+        "err_plus": 4.1837,
+        "err_minus": 4.6686,
+        "p16": 59.6675,
+        "p84": 68.5199
+      },
+      "omega_deg": {
+        "median": 298.9836,
+        "err_plus": 4.599,
+        "err_minus": 3.9526,
+        "p16": 295.031,
+        "p84": 303.5826
+      },
+      "big_omega_deg": {
+        "median": 22.06,
+        "err_plus": 5.3045,
+        "err_minus": 4.5919,
+        "p16": 17.4681,
+        "p84": 27.3645
+      },
+      "k1_rv_kms": {
+        "median": 7.3545,
+        "err_plus": 0.9582,
+        "err_minus": 0.87,
+        "p16": 6.4845,
+        "p84": 8.3127
+      },
+      "k1_ast_kms": {
+        "median": 8.1617,
+        "err_plus": 1.655,
+        "err_minus": 1.5787,
+        "p16": 6.583,
+        "p84": 9.8167
+      },
+      "rv_jitter_kms": {
+        "median": 0.0928,
+        "err_plus": 0.1196,
+        "err_minus": 0.0471,
+        "p16": 0.0457,
+        "p84": 0.2124
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.1109,
+        "err_plus": 0.2273,
+        "err_minus": 0.2165,
+        "p16": 0.8944,
+        "p84": 1.3381
+      },
+      "m2_dyn_msun": {
+        "median": 0.3164,
+        "err_plus": 0.0644,
+        "err_minus": 0.0537,
+        "p16": 0.2627,
+        "p84": 0.3808
+      },
+      "m2_dyn_mjup": {
+        "median": 331.388,
+        "err_plus": 67.4305,
+        "err_minus": 56.2119,
+        "p16": 275.176,
+        "p84": 398.8184
+      }
+    },
+    "fit_figure": "figures/1375772827723138944_joint_fit.png",
+    "corner_figure": "figures/1375772827723138944_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0018",
+    "slug": "sf-0018",
+    "source_id": "1991597092737686016",
+    "campaign": "Wave 3",
+    "category_key": "uv_wd",
+    "category_label": "UV-Excess White Dwarf Candidate",
+    "summary": "A 0.24-solar-mass companion on a 126-day 3D orbit paired with GALEX ultraviolet excess at ~1,119 light-years, pointing to a hot white dwarf orbiting a cooler host.",
+    "ra_deg": 351.50534,
+    "dec_deg": 51.610009,
+    "g_mag": 10.47,
+    "dist_pc": 343.1,
+    "dist_ly": 1119,
+    "tic_id": "25387677",
+    "simbad_main_id": "TYC 3648-640-1",
+    "simbad_otype": "*",
+    "simbad_nbref": 1,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 14.63,
+    "galex_fuv_mag": 19.97,
+    "tic_teff": 6509.0,
+    "delta_bic_h0": 293.3,
+    "delta_bic_scan": 178.0,
+    "rv_lock_dchi2": 67.4,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 3,
+      "rms_ppm": null,
+      "note": "3 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "1991597092737686016",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 110,
+      "n_rv_epochs": 32,
+      "host_mass_used_msun": 1.336,
+      "host_mass_err_used_msun": 0.253,
+      "max_rhat": 1.0432,
+      "min_ess": 1108.3,
+      "converged": true,
+      "ast_corr_r": 0.971,
+      "period_days": {
+        "median": 125.7271,
+        "err_plus": 0.2031,
+        "err_minus": 0.1857,
+        "p16": 125.5414,
+        "p84": 125.9302
+      },
+      "eccentricity": {
+        "median": 0.4752,
+        "err_plus": 0.0706,
+        "err_minus": 0.0753,
+        "p16": 0.3999,
+        "p84": 0.5458
+      },
+      "a0_mas": {
+        "median": 0.1903,
+        "err_plus": 0.0111,
+        "err_minus": 0.0103,
+        "p16": 0.18,
+        "p84": 0.2013
+      },
+      "inclination_deg": {
+        "median": 23.5457,
+        "err_plus": 7.6172,
+        "err_minus": 9.1499,
+        "p16": 14.3958,
+        "p84": 31.1629
+      },
+      "omega_deg": {
+        "median": 108.1966,
+        "err_plus": 13.3945,
+        "err_minus": 13.076,
+        "p16": 95.1206,
+        "p84": 121.5911
+      },
+      "big_omega_deg": {
+        "median": 298.9391,
+        "err_plus": 9.8233,
+        "err_minus": 9.9737,
+        "p16": 288.9654,
+        "p84": 308.7624
+      },
+      "k1_rv_kms": {
+        "median": 3.5037,
+        "err_plus": 0.5719,
+        "err_minus": 0.5276,
+        "p16": 2.9761,
+        "p84": 4.0756
+      },
+      "k1_ast_kms": {
+        "median": 2.5528,
+        "err_plus": 0.9175,
+        "err_minus": 1.0196,
+        "p16": 1.5332,
+        "p84": 3.4703
+      },
+      "rv_jitter_kms": {
+        "median": 0.1135,
+        "err_plus": 0.1739,
+        "err_minus": 0.066,
+        "p16": 0.0475,
+        "p84": 0.2873
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.7358,
+        "err_plus": 0.2618,
+        "err_minus": 0.2913,
+        "p16": 0.4445,
+        "p84": 0.9976
+      },
+      "m2_dyn_msun": {
+        "median": 0.2442,
+        "err_plus": 0.1852,
+        "err_minus": 0.0682,
+        "p16": 0.176,
+        "p84": 0.4294
+      },
+      "m2_dyn_mjup": {
+        "median": 255.7569,
+        "err_plus": 193.9607,
+        "err_minus": 71.4298,
+        "p16": 184.3271,
+        "p84": 449.7176
+      }
+    },
+    "fit_figure": "figures/1991597092737686016_joint_fit.png",
+    "corner_figure": "figures/1991597092737686016_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0019",
+    "slug": "sf-0019",
+    "source_id": "515698789120355328",
+    "campaign": "Waves 1-2",
+    "category_key": "uv_wd",
+    "category_label": "UV-Excess White Dwarf Candidate",
+    "summary": "A 0.18-solar-mass companion on a 75-day 3D orbit paired with GALEX ultraviolet excess at ~1,797 light-years, pointing to a hot white dwarf orbiting a cooler host.",
+    "ra_deg": 40.412764,
+    "dec_deg": 63.91044,
+    "g_mag": 10.61,
+    "dist_pc": 551.1,
+    "dist_ly": 1797,
+    "tic_id": "50265000",
+    "simbad_main_id": "TYC 4055-1452-1",
+    "simbad_otype": "*",
+    "simbad_nbref": 1,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 15.92,
+    "galex_fuv_mag": 18.25,
+    "tic_teff": 7086.0,
+    "delta_bic_h0": 175.9,
+    "delta_bic_scan": 150.2,
+    "rv_lock_dchi2": 26.0,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 6,
+      "rms_ppm": null,
+      "note": "6 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "515698789120355328",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 190,
+      "n_rv_epochs": 77,
+      "host_mass_used_msun": 1.571,
+      "host_mass_err_used_msun": 0.306,
+      "max_rhat": 1.0874,
+      "min_ess": 765.6,
+      "converged": true,
+      "ast_corr_r": 0.952,
+      "period_days": {
+        "median": 75.4546,
+        "err_plus": 0.0768,
+        "err_minus": 0.0718,
+        "p16": 75.3828,
+        "p84": 75.5314
+      },
+      "eccentricity": {
+        "median": 0.5128,
+        "err_plus": 0.127,
+        "err_minus": 0.1208,
+        "p16": 0.392,
+        "p84": 0.6397
+      },
+      "a0_mas": {
+        "median": 0.1495,
+        "err_plus": 0.023,
+        "err_minus": 0.0154,
+        "p16": 0.1341,
+        "p84": 0.1725
+      },
+      "inclination_deg": {
+        "median": 147.2642,
+        "err_plus": 12.9798,
+        "err_minus": 10.5531,
+        "p16": 136.7111,
+        "p84": 160.244
+      },
+      "omega_deg": {
+        "median": 103.0321,
+        "err_plus": 17.5664,
+        "err_minus": 16.2265,
+        "p16": 86.8056,
+        "p84": 120.5985
+      },
+      "big_omega_deg": {
+        "median": 127.6517,
+        "err_plus": 12.6812,
+        "err_minus": 13.2817,
+        "p16": 114.37,
+        "p84": 140.3329
+      },
+      "k1_rv_kms": {
+        "median": 3.94,
+        "err_plus": 0.9222,
+        "err_minus": 0.8283,
+        "p16": 3.1118,
+        "p84": 4.8622
+      },
+      "k1_ast_kms": {
+        "median": 7.4868,
+        "err_plus": 3.9357,
+        "err_minus": 3.2913,
+        "p16": 4.1956,
+        "p84": 11.4225
+      },
+      "rv_jitter_kms": {
+        "median": 0.1464,
+        "err_plus": 0.3624,
+        "err_minus": 0.0957,
+        "p16": 0.0507,
+        "p84": 0.5088
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.9134,
+        "err_plus": 1.0155,
+        "err_minus": 0.8088,
+        "p16": 1.1046,
+        "p84": 2.9289
+      },
+      "m2_dyn_msun": {
+        "median": 0.1803,
+        "err_plus": 0.1259,
+        "err_minus": 0.0592,
+        "p16": 0.1211,
+        "p84": 0.3062
+      },
+      "m2_dyn_mjup": {
+        "median": 188.8667,
+        "err_plus": 131.8096,
+        "err_minus": 61.9931,
+        "p16": 126.8736,
+        "p84": 320.6763
+      }
+    },
+    "fit_figure": "figures/515698789120355328_joint_fit.png",
+    "corner_figure": "figures/515698789120355328_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0020",
+    "slug": "sf-0020",
+    "source_id": "315779670777808896",
+    "campaign": "Waves 1-2",
+    "category_key": "brown_dwarf",
+    "category_label": "3D Brown Dwarf Candidate",
+    "summary": "A dark 62-Jupiter-mass substellar companion on an eccentric 486-day 3D orbit (i = 54.3 deg, a0/a1 = 1.04) roughly 647 light-years from Earth.",
+    "ra_deg": 22.147377,
+    "dec_deg": 32.420664,
+    "g_mag": 11.14,
+    "dist_pc": 198.5,
+    "dist_ly": 647,
+    "tic_id": "44630471",
+    "simbad_main_id": "TYC 2296-1012-1",
+    "simbad_otype": "PM*",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 16.71,
+    "galex_fuv_mag": null,
+    "tic_teff": 5817.18,
+    "delta_bic_h0": 172.7,
+    "delta_bic_scan": 147.6,
+    "rv_lock_dchi2": 15.7,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "315779670777808896",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 71,
+      "n_rv_epochs": 33,
+      "host_mass_used_msun": 1.047,
+      "host_mass_err_used_msun": 0.126,
+      "max_rhat": 1.0756,
+      "min_ess": 872.7,
+      "converged": true,
+      "ast_corr_r": 0.991,
+      "period_days": {
+        "median": 486.3403,
+        "err_plus": 3.9069,
+        "err_minus": 4.1358,
+        "p16": 482.2045,
+        "p84": 490.2472
+      },
+      "eccentricity": {
+        "median": 0.8149,
+        "err_plus": 0.0515,
+        "err_minus": 0.0674,
+        "p16": 0.7475,
+        "p84": 0.8664
+      },
+      "a0_mas": {
+        "median": 0.3444,
+        "err_plus": 0.0493,
+        "err_minus": 0.0342,
+        "p16": 0.3102,
+        "p84": 0.3936
+      },
+      "inclination_deg": {
+        "median": 54.344,
+        "err_plus": 4.2576,
+        "err_minus": 4.9655,
+        "p16": 49.3786,
+        "p84": 58.6016
+      },
+      "omega_deg": {
+        "median": 299.3841,
+        "err_plus": 8.4321,
+        "err_minus": 7.819,
+        "p16": 291.5651,
+        "p84": 307.8162
+      },
+      "big_omega_deg": {
+        "median": 28.7236,
+        "err_plus": 7.352,
+        "err_minus": 7.2157,
+        "p16": 21.5079,
+        "p84": 36.0756
+      },
+      "k1_rv_kms": {
+        "median": 2.0554,
+        "err_plus": 0.4675,
+        "err_minus": 0.3899,
+        "p16": 1.6654,
+        "p84": 2.5228
+      },
+      "k1_ast_kms": {
+        "median": 2.129,
+        "err_plus": 0.7686,
+        "err_minus": 0.4866,
+        "p16": 1.6424,
+        "p84": 2.8976
+      },
+      "rv_jitter_kms": {
+        "median": 0.0955,
+        "err_plus": 0.1297,
+        "err_minus": 0.0527,
+        "p16": 0.0428,
+        "p84": 0.2253
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0419,
+        "err_plus": 0.3501,
+        "err_minus": 0.238,
+        "p16": 0.8039,
+        "p84": 1.392
+      },
+      "m2_dyn_msun": {
+        "median": 0.0587,
+        "err_plus": 0.0132,
+        "err_minus": 0.0132,
+        "p16": 0.0455,
+        "p84": 0.0719
+      },
+      "m2_dyn_mjup": {
+        "median": 61.515,
+        "err_plus": 13.7946,
+        "err_minus": 13.872,
+        "p16": 47.6431,
+        "p84": 75.3097
+      }
+    },
+    "fit_figure": "figures/315779670777808896_joint_fit.png",
+    "corner_figure": "figures/315779670777808896_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0021",
+    "slug": "sf-0021",
+    "source_id": "1362692311548464256",
+    "campaign": "Waves 1-2",
+    "category_key": "brown_dwarf",
+    "category_label": "3D Brown Dwarf Candidate",
+    "summary": "A dark 46-Jupiter-mass substellar companion on an eccentric 79-day 3D orbit (i = 34.6 deg, a0/a1 = 1.43) roughly 383 light-years from Earth.",
+    "ra_deg": 263.892549,
+    "dec_deg": 46.300956,
+    "g_mag": 9.48,
+    "dist_pc": 117.4,
+    "dist_ly": 383,
+    "tic_id": "270402455",
+    "simbad_main_id": "BD+46  2338",
+    "simbad_otype": "*",
+    "simbad_nbref": 2,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 6089.0,
+    "delta_bic_h0": 123.3,
+    "delta_bic_scan": 133.3,
+    "rv_lock_dchi2": 41.9,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 11,
+      "rms_ppm": null,
+      "note": "11 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "1362692311548464256",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 76,
+      "n_rv_epochs": 22,
+      "host_mass_used_msun": 1.142,
+      "host_mass_err_used_msun": 0.137,
+      "max_rhat": 1.063,
+      "min_ess": 862.5,
+      "converged": true,
+      "ast_corr_r": 0.972,
+      "period_days": {
+        "median": 79.4926,
+        "err_plus": 0.1171,
+        "err_minus": 0.1343,
+        "p16": 79.3583,
+        "p84": 79.6097
+      },
+      "eccentricity": {
+        "median": 0.6042,
+        "err_plus": 0.1126,
+        "err_minus": 0.1187,
+        "p16": 0.4854,
+        "p84": 0.7168
+      },
+      "a0_mas": {
+        "median": 0.1718,
+        "err_plus": 0.0222,
+        "err_minus": 0.0161,
+        "p16": 0.1556,
+        "p84": 0.194
+      },
+      "inclination_deg": {
+        "median": 34.5601,
+        "err_plus": 11.4665,
+        "err_minus": 12.0581,
+        "p16": 22.5021,
+        "p84": 46.0266
+      },
+      "omega_deg": {
+        "median": 302.2834,
+        "err_plus": 13.7674,
+        "err_minus": 15.2422,
+        "p16": 287.0412,
+        "p84": 316.0508
+      },
+      "big_omega_deg": {
+        "median": 338.3106,
+        "err_plus": 13.3756,
+        "err_minus": 25.3386,
+        "p16": 312.972,
+        "p84": 351.6862
+      },
+      "k1_rv_kms": {
+        "median": 1.3639,
+        "err_plus": 0.315,
+        "err_minus": 0.2323,
+        "p16": 1.1316,
+        "p84": 1.6789
+      },
+      "k1_ast_kms": {
+        "median": 1.9512,
+        "err_plus": 0.8237,
+        "err_minus": 0.7434,
+        "p16": 1.2078,
+        "p84": 2.7749
+      },
+      "rv_jitter_kms": {
+        "median": 0.0935,
+        "err_plus": 0.1334,
+        "err_minus": 0.0477,
+        "p16": 0.0458,
+        "p84": 0.2268
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.4277,
+        "err_plus": 0.5567,
+        "err_minus": 0.5231,
+        "p16": 0.9046,
+        "p84": 1.9844
+      },
+      "m2_dyn_msun": {
+        "median": 0.0437,
+        "err_plus": 0.0229,
+        "err_minus": 0.011,
+        "p16": 0.0327,
+        "p84": 0.0666
+      },
+      "m2_dyn_mjup": {
+        "median": 45.782,
+        "err_plus": 23.9586,
+        "err_minus": 11.4965,
+        "p16": 34.2855,
+        "p84": 69.7406
+      }
+    },
+    "fit_figure": "figures/1362692311548464256_joint_fit.png",
+    "corner_figure": "figures/1362692311548464256_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0022",
+    "slug": "sf-0022",
+    "source_id": "1563629607712730496",
+    "campaign": "Waves 1-2",
+    "category_key": "vlm_binary",
+    "category_label": "VLM / BD Boundary",
+    "summary": "A highly eccentric (e = 0.90) 1145-day orbit placing an unseen 0.10-solar-mass companion right at the hydrogen-burning boundary between brown dwarfs and red dwarfs.",
+    "ra_deg": 200.364147,
+    "dec_deg": 54.065006,
+    "g_mag": 9.66,
+    "dist_pc": 301.0,
+    "dist_ly": 982,
+    "tic_id": "159167467",
+    "simbad_main_id": "TYC 3850-577-1",
+    "simbad_otype": "PM*",
+    "simbad_nbref": 5,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 4783.89,
+    "delta_bic_h0": 93.9,
+    "delta_bic_scan": 110.0,
+    "rv_lock_dchi2": 358.1,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 5,
+      "rms_ppm": null,
+      "note": "5 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "1563629607712730496",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 101,
+      "n_rv_epochs": 38,
+      "host_mass_used_msun": 1.15,
+      "host_mass_err_used_msun": 0.3,
+      "max_rhat": 1.037,
+      "min_ess": 1310.0,
+      "converged": true,
+      "ast_corr_r": 0.989,
+      "period_days": {
+        "median": 1144.828,
+        "err_plus": 21.1532,
+        "err_minus": 20.31,
+        "p16": 1124.518,
+        "p84": 1165.9812
+      },
+      "eccentricity": {
+        "median": 0.8957,
+        "err_plus": 0.0031,
+        "err_minus": 0.0064,
+        "p16": 0.8893,
+        "p84": 0.8988
+      },
+      "a0_mas": {
+        "median": 0.3348,
+        "err_plus": 0.0241,
+        "err_minus": 0.0222,
+        "p16": 0.3126,
+        "p84": 0.3589
+      },
+      "inclination_deg": {
+        "median": 80.4922,
+        "err_plus": 3.307,
+        "err_minus": 3.7158,
+        "p16": 76.7765,
+        "p84": 83.7993
+      },
+      "omega_deg": {
+        "median": 121.9429,
+        "err_plus": 3.3545,
+        "err_minus": 3.1195,
+        "p16": 118.8234,
+        "p84": 125.2974
+      },
+      "big_omega_deg": {
+        "median": 327.1425,
+        "err_plus": 4.1076,
+        "err_minus": 3.8699,
+        "p16": 323.2726,
+        "p84": 331.2501
+      },
+      "k1_rv_kms": {
+        "median": 3.8074,
+        "err_plus": 0.3129,
+        "err_minus": 0.2869,
+        "p16": 3.5205,
+        "p84": 4.1203
+      },
+      "k1_ast_kms": {
+        "median": 2.1062,
+        "err_plus": 0.1933,
+        "err_minus": 0.173,
+        "p16": 1.9332,
+        "p84": 2.2996
+      },
+      "rv_jitter_kms": {
+        "median": 0.1055,
+        "err_plus": 0.1068,
+        "err_minus": 0.0557,
+        "p16": 0.0498,
+        "p84": 0.2123
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.5518,
+        "err_plus": 0.0696,
+        "err_minus": 0.0608,
+        "p16": 0.491,
+        "p84": 0.6214
+      },
+      "m2_dyn_msun": {
+        "median": 0.0979,
+        "err_plus": 0.0197,
+        "err_minus": 0.0184,
+        "p16": 0.0795,
+        "p84": 0.1176
+      },
+      "m2_dyn_mjup": {
+        "median": 102.5356,
+        "err_plus": 20.5886,
+        "err_minus": 19.3112,
+        "p16": 83.2245,
+        "p84": 123.1243
+      }
+    },
+    "fit_figure": "figures/1563629607712730496_joint_fit.png",
+    "corner_figure": "figures/1563629607712730496_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0023",
+    "slug": "sf-0023",
+    "source_id": "1102758455550081920",
+    "campaign": "Waves 1-2",
+    "category_key": "edge_on_binary",
+    "category_label": "Edge-On 3D Binary Candidate",
+    "summary": "An undiluted (a0/a1 = 0.92), nearly edge-on (i = 87.6 deg) 1732-day 3D binary with a 0.42-solar-mass companion about 1,713 light-years away.",
+    "ra_deg": 102.891729,
+    "dec_deg": 67.125965,
+    "g_mag": 14.15,
+    "dist_pc": 525.2,
+    "dist_ly": 1713,
+    "tic_id": "456274304",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 4844.0,
+    "delta_bic_h0": 1382.4,
+    "delta_bic_scan": 1262.2,
+    "rv_lock_dchi2": 28.1,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 4,
+      "rms_ppm": null,
+      "note": "4 TESS observations cataloged in MAST (light curve not yet audited)."
+    },
+    "joint_mcmc": {
+      "source_id": "1102758455550081920",
+      "sampler": "simultaneous_joint_ast_rvs_emcee",
+      "n_ast_transits": 159,
+      "n_rv_epochs": 41,
+      "host_mass_used_msun": 0.79,
+      "host_mass_err_used_msun": 0.095,
+      "max_rhat": 1.0739,
+      "min_ess": 955.3,
+      "converged": true,
+      "ast_corr_r": 0.999,
+      "period_days": {
+        "median": 1732.1602,
+        "err_plus": 27.4106,
+        "err_minus": 27.3149,
+        "p16": 1704.8453,
+        "p84": 1759.5709
+      },
+      "eccentricity": {
+        "median": 0.8211,
+        "err_plus": 0.02,
+        "err_minus": 0.0181,
+        "p16": 0.803,
+        "p84": 0.8411
+      },
+      "a0_mas": {
+        "median": 1.8336,
+        "err_plus": 0.0374,
+        "err_minus": 0.0323,
+        "p16": 1.8013,
+        "p84": 1.871
+      },
+      "inclination_deg": {
+        "median": 87.6264,
+        "err_plus": 0.838,
+        "err_minus": 0.7892,
+        "p16": 86.8372,
+        "p84": 88.4644
+      },
+      "omega_deg": {
+        "median": 336.7566,
+        "err_plus": 2.281,
+        "err_minus": 2.4166,
+        "p16": 334.34,
+        "p84": 339.0377
+      },
+      "big_omega_deg": {
+        "median": 251.7769,
+        "err_plus": 0.6331,
+        "err_minus": 0.6058,
+        "p16": 251.171,
+        "p84": 252.41
+      },
+      "k1_rv_kms": {
+        "median": 11.5243,
+        "err_plus": 2.6831,
+        "err_minus": 2.8736,
+        "p16": 8.6507,
+        "p84": 14.2074
+      },
+      "k1_ast_kms": {
+        "median": 10.6246,
+        "err_plus": 0.757,
+        "err_minus": 0.6214,
+        "p16": 10.0032,
+        "p84": 11.3817
+      },
+      "rv_jitter_kms": {
+        "median": 0.491,
+        "err_plus": 2.3092,
+        "err_minus": 0.4165,
+        "p16": 0.0745,
+        "p84": 2.8001
+      },
+      "dilution_a0_over_a1": {
+        "median": 0.9182,
+        "err_plus": 0.3019,
+        "err_minus": 0.1631,
+        "p16": 0.7551,
+        "p84": 1.2201
+      },
+      "m2_dyn_msun": {
+        "median": 0.4159,
+        "err_plus": 0.1373,
+        "err_minus": 0.1241,
+        "p16": 0.2918,
+        "p84": 0.5532
+      },
+      "m2_dyn_mjup": {
+        "median": 435.6236,
+        "err_plus": 143.7711,
+        "err_minus": 129.9953,
+        "p16": 305.6283,
+        "p84": 579.3947
+      }
+    },
+    "fit_figure": "figures/1102758455550081920_joint_fit.png",
+    "corner_figure": "figures/1102758455550081920_joint_corner.png"
+  }
+]

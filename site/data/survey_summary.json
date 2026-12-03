@@ -1,0 +1,132 @@
+{
+  "version": "2.0.0",
+  "updated_date": "2026-12-03",
+  "author": {
+    "name": "Anders Hagen Jarmund",
+    "affiliation": "Independent Researcher",
+    "orcid": "0000-0002-3923-1637",
+    "email": "ajarmund@gmail.com",
+    "repo_url": "https://github.com/andjar/star_finder"
+  },
+  "stats": {
+    "total_region_sweeps": 896,
+    "rvs_regions_searched": 566,
+    "blind_regions_searched": 330,
+    "blind_stars_screened": 3286,
+    "broader_3d_candidates": 141,
+    "blind_high_snr_hits": 46,
+    "flagship_non_rejected_cases": 23,
+    "tess_verified_flat": 6,
+    "confirmed_compact_or_planets": 0
+  },
+  "campaigns": [
+    {
+      "id": "SF-CAM-01",
+      "name": "Joint 3D Pilot",
+      "track": "Track A (RVS + Astrometry)",
+      "regions": "0-5 (6)",
+      "hits": "34 dual-validated 3D orbits",
+      "status": "Completed"
+    },
+    {
+      "id": "SF-CAM-02",
+      "name": "Rare Exotics Wave 1",
+      "track": "Track A (RVS + Astrometry)",
+      "regions": "6-45 (40)",
+      "hits": "16 rare exotic candidates",
+      "status": "Completed"
+    },
+    {
+      "id": "SF-CAM-03",
+      "name": "Rare Exotics Wave 2",
+      "track": "Track A (RVS + Astrometry)",
+      "regions": "46-165 (120)",
+      "hits": "20 rare exotic candidates",
+      "status": "Completed"
+    },
+    {
+      "id": "SF-CAM-04",
+      "name": "Rare Exotics Wave 3",
+      "track": "Track A (RVS + Astrometry)",
+      "regions": "166-565 (400)",
+      "hits": "71 rare exotic candidates",
+      "status": "Completed"
+    },
+    {
+      "id": "SF-CAM-05",
+      "name": "Blind Astrometry Calibration",
+      "track": "Track B (Blind Non-RVS)",
+      "regions": "0-79 (80)",
+      "hits": "7 hits (Zeta Aur, HD 8673 b)",
+      "status": "Completed"
+    },
+    {
+      "id": "SF-CAM-06",
+      "name": "Blind Astrometry Wave 2",
+      "track": "Track B (Blind Non-RVS)",
+      "regions": "80-329 (250)",
+      "hits": "39 hits (2 flagship UV WDs)",
+      "status": "Completed"
+    }
+  ],
+  "blind_calibration": [
+    {
+      "source_id": "200929706966014976",
+      "name": "Zeta Aurigae",
+      "p_days": 986.4,
+      "inc_deg": 88.5,
+      "m2": "1.94 Msun",
+      "r_ast": 0.997,
+      "note": "Matches canonical K4Ib+B5V eclipsing orbit (972.2 d, ~88 deg)."
+    },
+    {
+      "source_id": "317350357498173312",
+      "name": "HD 8673 b",
+      "p_days": 1817.6,
+      "inc_deg": 92.3,
+      "m2": "12.6 M_Jup",
+      "r_ast": 0.996,
+      "note": "Matches published 13.25 M_Jup companion; missed by DR4 GaiaExoplanetCandidates."
+    },
+    {
+      "source_id": "127114543583090176",
+      "name": "35 Ari",
+      "p_days": 543.8,
+      "inc_deg": 155.1,
+      "m2": "1.49 Msun",
+      "r_ast": 0.998,
+      "note": "Known B3V spectroscopic binary recovered blind."
+    },
+    {
+      "source_id": "135039063187620864",
+      "name": "15 Tri",
+      "p_days": 1003.0,
+      "inc_deg": 147.5,
+      "m2": "0.47 Msun",
+      "r_ast": 0.991,
+      "note": "Known M3III + hot UV companion recovered blind with GALEX excess."
+    }
+  ],
+  "exclusions_summary": [
+    {
+      "category": "Prior Gaia DR3 I/357 astrometric orbits",
+      "count": 4,
+      "examples": "1051398205831655808, 420563408085902208, 691508705528340608, 3931991608291720192"
+    },
+    {
+      "category": "Known SIMBAD SB* / EB* / ** binaries",
+      "count": 5,
+      "examples": "2019527883590218240, 2855636451310918784, 2044059014451089664, 2988427872213366656, 1644367399375346816"
+    },
+    {
+      "category": "Photocenter-diluted luminous binaries (a0/a1 < 0.50)",
+      "count": 6,
+      "examples": "1754431094594534784, 455164661051842560, 419167818594805376, 1612724146219139712, 1753652880881788928, 1033016020682107264"
+    },
+    {
+      "category": "Isolated RV glitches, harmonics, or saturated stars (G < 6)",
+      "count": 6,
+      "examples": "11567107138154752, 55320901055251712, 1250169120491310720, 2791675003769950592"
+    }
+  ]
+}

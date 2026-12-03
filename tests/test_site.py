@@ -1,0 +1,57 @@
+"""Automated validation for the Star Finder GitHub Pages static site.
+
+Verifies:
+  - site/build.py builds cleanly into site/_site/
+  - All 23 non-rejected cases get individual case pages
+  - Zero broken relative internal links or missing local figure assets
+  - Transparent Google Neon AI disclosure present on homepage and methodology
+  - Zero institutional affiliation leaks (Independent Researcher only)
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "site"))
+import build as site_build
+
+
+def test_site_build_links_assets_and_disclosures() -> None:
+    out_dir = site_build.build_site()
+    cases = json.loads((ROOT / "site" / "data" / "flagship_cases.json").read_text(encoding="utf-8"))
+    assert len(cases) == 23
+
+    # Required top-level pages
+    for rel in ("index.html", "cases/index.html", "methodology/index.html", "static/style.css", ".nojekyll"):
+        assert (out_dir / rel).exists(), f"Missing generated file: {rel}"
+
+    # Every non-rejected case must have its own case page and figures
+    for c in cases:
+        page = out_dir / "cases" / c["slug"] / "index.html"
+        assert page.exists(), f"Missing case page: {page}"
+        assert (out_dir / c["fit_figure"]).exists(), f"Missing fit figure: {c['fit_figure']}"
+        assert (out_dir / c["corner_figure"]).exists(), f"Missing corner figure: {c['corner_figure']}"
+
+    # Verify all relative href/src links inside every generated HTML page resolve on disk
+    html_files = list(out_dir.rglob("*.html"))
+    assert len(html_files) == len(cases) + 3
+    for hf in html_files:
+        txt = hf.read_text(encoding="utf-8")
+        # Privacy check: never leak institutional affiliation
+        assert not re.search(r"\bNTNU\b", txt, flags=re.IGNORECASE), f"Unexpected institutional mention in {hf}"
+        # Every page footer declares Google Neon and Transit Trials site inspiration transparently
+        assert "Google Neon" in txt, f"Missing Google Neon disclosure in {hf}"
+        assert "https://derek.io/transit-trials/" in txt, f"Missing Transit Trials attribution in {hf}"
+
+        for attr, target in re.findall(r'(href|src)="([^"]+)"', txt):
+            if target.startswith(("http://", "https://", "mailto:", "#", "javascript:")):
+                continue
+            clean = target.split("#", 1)[0].split("?", 1)[0]
+            if not clean:
+                continue
+            resolved = (hf.parent / clean).resolve()
+            assert resolved.exists(), f"Broken {attr}='{target}' in {hf.relative_to(out_dir)}"

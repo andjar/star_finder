@@ -2,6 +2,9 @@
 # (Archived on Zenodo rather than committed to Git)
 runs/
 
+# Built static site output (generated automatically by GitHub Actions)
+site/_site/
+
 # Personal author configuration (keep author_config.example.toml tracked)
 author_config.toml
 
