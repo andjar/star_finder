@@ -201,8 +201,59 @@
         "p_diluted_fphot_lt_060": 0.0203
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_III",
+        "shahaf_class": "Class III (Exceeds MS Inner-Binary Ceiling)",
+        "q_median": 1.2777,
+        "f_phot_median": 0.8422,
+        "f_phot_single_ms_at_q": 0.4868,
+        "f_phot_triple_max_at_q": 0.5582,
+        "p_above_single_ms": 0.9896,
+        "p_above_triple_max": 0.8048,
+        "mg_primary_used": 3.798
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.378,
+          "h_mag": 12.008,
+          "ks_mag": 11.912
+        },
+        "allwise": {
+          "w1_mag": 11.848,
+          "w2_mag": 11.89
+        },
+        "nir_excess_mag": -0.039,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/121928387753553152_joint_fit.png",
-    "corner_figure": "figures/121928387753553152_joint_corner.png"
+    "corner_figure": "figures/121928387753553152_joint_corner.png",
+    "sky_figure": "figures/121928387753553152_sky_dossier.png"
   },
   {
     "case_id": "SF-0002",
@@ -406,8 +457,59 @@
         "p_diluted_fphot_lt_060": 0.0123
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.4981,
+        "f_phot_median": 0.8249,
+        "f_phot_single_ms_at_q": 0.0884,
+        "f_phot_triple_max_at_q": 0.8248,
+        "p_above_single_ms": 0.9892,
+        "p_above_triple_max": 0.51,
+        "mg_primary_used": 2.893
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.306,
+          "ebpminrp_gspphot": 0.165,
+          "teff_gspphot": 6038.4,
+          "logg_gspphot": 4.077,
+          "mh_gspphot": -0.35
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.306,
+        "ebpminrp_gspphot": 0.165,
+        "teff_gspphot": 6038.4,
+        "logg_gspphot": 4.077,
+        "mh_gspphot": -0.35
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.177,
+          "h_mag": 11.856,
+          "ks_mag": 11.796
+        },
+        "allwise": {
+          "w1_mag": 11.75,
+          "w2_mag": 11.787
+        },
+        "nir_excess_mag": -0.082,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/224549037792719616_joint_fit.png",
-    "corner_figure": "figures/224549037792719616_joint_corner.png"
+    "corner_figure": "figures/224549037792719616_joint_corner.png",
+    "sky_figure": "figures/224549037792719616_sky_dossier.png"
   },
   {
     "case_id": "SF-0003",
@@ -611,8 +713,90 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.1479,
+        "f_phot_median": 0.8981,
+        "f_phot_single_ms_at_q": 0.0194,
+        "f_phot_triple_max_at_q": 0.8875,
+        "p_above_single_ms": 0.9988,
+        "p_above_triple_max": 0.5708,
+        "mg_primary_used": 2.559
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 7,
+        "closest_sep_arcsec": 1.589,
+        "closest_delta_g": 4.81,
+        "neighbors": [
+          {
+            "source_id": "4051628334753685120",
+            "sep_arcsec": 1.589,
+            "g_mag": 17.96,
+            "delta_g": 4.81
+          },
+          {
+            "source_id": "4051628334754486016",
+            "sep_arcsec": 4.021,
+            "g_mag": 20.45,
+            "delta_g": 7.3
+          },
+          {
+            "source_id": "4051628334692377216",
+            "sep_arcsec": 4.043,
+            "g_mag": 19.62,
+            "delta_g": 6.47
+          },
+          {
+            "source_id": "4051628334692378368",
+            "sep_arcsec": 4.342,
+            "g_mag": 19.12,
+            "delta_g": 5.97
+          },
+          {
+            "source_id": "4051628334692360960",
+            "sep_arcsec": 4.519,
+            "g_mag": 18.02,
+            "delta_g": 4.87
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.615,
+          "ebpminrp_gspphot": 0.333,
+          "teff_gspphot": 5901.0,
+          "logg_gspphot": 3.404,
+          "mh_gspphot": -0.279
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.615,
+        "ebpminrp_gspphot": 0.333,
+        "teff_gspphot": 5901.0,
+        "logg_gspphot": 3.404,
+        "mh_gspphot": -0.279
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.725,
+          "h_mag": 11.396,
+          "ks_mag": 11.268
+        },
+        "allwise": {
+          "w1_mag": 11.171,
+          "w2_mag": 11.277
+        },
+        "nir_excess_mag": -0.044,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/4051628330348563840_joint_fit.png",
-    "corner_figure": "figures/4051628330348563840_joint_corner.png"
+    "corner_figure": "figures/4051628330348563840_joint_corner.png",
+    "sky_figure": "figures/4051628330348563840_sky_dossier.png"
   },
   {
     "case_id": "SF-0004",
@@ -816,8 +1000,66 @@
         "p_diluted_fphot_lt_060": 0.0007
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.3042,
+        "f_phot_median": 0.8161,
+        "f_phot_single_ms_at_q": 0.1905,
+        "f_phot_triple_max_at_q": 0.9191,
+        "p_above_single_ms": 0.9528,
+        "p_above_triple_max": 0.2496,
+        "mg_primary_used": 2.593
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 1,
+        "closest_sep_arcsec": 4.673,
+        "closest_delta_g": 7.32,
+        "neighbors": [
+          {
+            "source_id": "152172757177550976",
+            "sep_arcsec": 4.673,
+            "g_mag": 20.5,
+            "delta_g": 7.32
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 2.537,
+          "ebpminrp_gspphot": 1.402,
+          "teff_gspphot": 7298.4,
+          "logg_gspphot": 4.106,
+          "mh_gspphot": -1.122
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 2.537,
+        "ebpminrp_gspphot": 1.402,
+        "teff_gspphot": 7298.4,
+        "logg_gspphot": 4.106,
+        "mh_gspphot": -1.122
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 10.945,
+          "h_mag": 10.411,
+          "ks_mag": 10.222
+        },
+        "allwise": {
+          "w1_mag": 10.097,
+          "w2_mag": 10.068
+        },
+        "nir_excess_mag": -0.001,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/152172757177972864_joint_fit.png",
-    "corner_figure": "figures/152172757177972864_joint_corner.png"
+    "corner_figure": "figures/152172757177972864_joint_corner.png",
+    "sky_figure": "figures/152172757177972864_sky_dossier.png"
   },
   {
     "case_id": "SF-0005",
@@ -1021,8 +1263,78 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_I",
+        "shahaf_class": "Class I (Compatible with Single MS Companion)",
+        "q_median": 1.1105,
+        "f_phot_median": 0.837,
+        "f_phot_single_ms_at_q": 0.9165,
+        "f_phot_triple_max_at_q": 0.9955,
+        "p_above_single_ms": 0.1516,
+        "p_above_triple_max": 0.002,
+        "mg_primary_used": -0.064
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 3,
+        "closest_sep_arcsec": 3.399,
+        "closest_delta_g": 7.91,
+        "neighbors": [
+          {
+            "source_id": "4046066042843336704",
+            "sep_arcsec": 3.399,
+            "g_mag": 18.1,
+            "delta_g": 7.91
+          },
+          {
+            "source_id": "4046066042763879808",
+            "sep_arcsec": 3.737,
+            "g_mag": 19.06,
+            "delta_g": 8.87
+          },
+          {
+            "source_id": "4046066042842894336",
+            "sep_arcsec": 4.292,
+            "g_mag": 18.6,
+            "delta_g": 8.41
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 8.116,
+          "h_mag": 7.494,
+          "ks_mag": 7.286
+        },
+        "allwise": {
+          "w1_mag": 7.12,
+          "w2_mag": 7.288
+        },
+        "nir_excess_mag": 0.267,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/4046066042842894848_joint_fit.png",
-    "corner_figure": "figures/4046066042842894848_joint_corner.png"
+    "corner_figure": "figures/4046066042842894848_joint_corner.png",
+    "sky_figure": "figures/4046066042842894848_sky_dossier.png"
   },
   {
     "case_id": "SF-0006",
@@ -1226,8 +1538,59 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.1508,
+        "f_phot_median": 0.9212,
+        "f_phot_single_ms_at_q": 0.1789,
+        "f_phot_triple_max_at_q": 0.9281,
+        "p_above_single_ms": 0.994,
+        "p_above_triple_max": 0.534,
+        "mg_primary_used": 3.134
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.346,
+          "ebpminrp_gspphot": 0.187,
+          "teff_gspphot": 6001.7,
+          "logg_gspphot": 3.662,
+          "mh_gspphot": -0.308
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.346,
+        "ebpminrp_gspphot": 0.187,
+        "teff_gspphot": 6001.7,
+        "logg_gspphot": 3.662,
+        "mh_gspphot": -0.308
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.845,
+          "h_mag": 11.543,
+          "ks_mag": 11.47
+        },
+        "allwise": {
+          "w1_mag": 11.35,
+          "w2_mag": 11.39
+        },
+        "nir_excess_mag": -0.087,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/3329576570482488192_joint_fit.png",
-    "corner_figure": "figures/3329576570482488192_joint_corner.png"
+    "corner_figure": "figures/3329576570482488192_joint_corner.png",
+    "sky_figure": "figures/3329576570482488192_sky_dossier.png"
   },
   {
     "case_id": "SF-0007",
@@ -1431,8 +1794,59 @@
         "p_diluted_fphot_lt_060": 0.003
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_III",
+        "shahaf_class": "Class III (Exceeds MS Inner-Binary Ceiling)",
+        "q_median": 1.4108,
+        "f_phot_median": 0.8456,
+        "f_phot_single_ms_at_q": 0.4612,
+        "f_phot_triple_max_at_q": 0.6092,
+        "p_above_single_ms": 0.994,
+        "p_above_triple_max": 0.842,
+        "mg_primary_used": 5.532
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.15,
+          "ebpminrp_gspphot": 0.081,
+          "teff_gspphot": 4977.8,
+          "logg_gspphot": 4.342,
+          "mh_gspphot": -1.073
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.15,
+        "ebpminrp_gspphot": 0.081,
+        "teff_gspphot": 4977.8,
+        "logg_gspphot": 4.342,
+        "mh_gspphot": -1.073
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.338,
+          "h_mag": 11.876,
+          "ks_mag": 11.751
+        },
+        "allwise": {
+          "w1_mag": 11.686,
+          "w2_mag": 11.665
+        },
+        "nir_excess_mag": 0.046,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/2518407610777517312_joint_fit.png",
-    "corner_figure": "figures/2518407610777517312_joint_corner.png"
+    "corner_figure": "figures/2518407610777517312_joint_corner.png",
+    "sky_figure": "figures/2518407610777517312_sky_dossier.png"
   },
   {
     "case_id": "SF-0008",
@@ -1636,8 +2050,66 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_III",
+        "shahaf_class": "Class III (Exceeds MS Inner-Binary Ceiling)",
+        "q_median": 1.2063,
+        "f_phot_median": 0.9763,
+        "f_phot_single_ms_at_q": 0.0368,
+        "f_phot_triple_max_at_q": 0.9032,
+        "p_above_single_ms": 1.0,
+        "p_above_triple_max": 0.9856,
+        "mg_primary_used": 3.745
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 1,
+        "closest_sep_arcsec": 4.441,
+        "closest_delta_g": 7.15,
+        "neighbors": [
+          {
+            "source_id": "3487173252878224384",
+            "sep_arcsec": 4.441,
+            "g_mag": 20.7,
+            "delta_g": 7.15
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.365,
+          "ebpminrp_gspphot": 0.195,
+          "teff_gspphot": 5987.8,
+          "logg_gspphot": 4.019,
+          "mh_gspphot": 0.202
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.365,
+        "ebpminrp_gspphot": 0.195,
+        "teff_gspphot": 5987.8,
+        "logg_gspphot": 4.019,
+        "mh_gspphot": 0.202
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.356,
+          "h_mag": 11.962,
+          "ks_mag": 11.902
+        },
+        "allwise": {
+          "w1_mag": 11.799,
+          "w2_mag": 11.831
+        },
+        "nir_excess_mag": -0.04,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/3487173252878920832_joint_fit.png",
-    "corner_figure": "figures/3487173252878920832_joint_corner.png"
+    "corner_figure": "figures/3487173252878920832_joint_corner.png",
+    "sky_figure": "figures/3487173252878920832_sky_dossier.png"
   },
   {
     "case_id": "SF-0009",
@@ -1841,8 +2313,59 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.7705,
+        "f_phot_median": 0.9304,
+        "f_phot_single_ms_at_q": 0.5011,
+        "f_phot_triple_max_at_q": 0.9684,
+        "p_above_single_ms": 0.9924,
+        "p_above_triple_max": 0.3008,
+        "mg_primary_used": 2.629
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.197,
+          "h_mag": 11.688,
+          "ks_mag": 11.584
+        },
+        "allwise": {
+          "w1_mag": 11.57,
+          "w2_mag": 11.623
+        },
+        "nir_excess_mag": 0.083,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/3758380199734920960_joint_fit.png",
-    "corner_figure": "figures/3758380199734920960_joint_corner.png"
+    "corner_figure": "figures/3758380199734920960_joint_corner.png",
+    "sky_figure": "figures/3758380199734920960_sky_dossier.png"
   },
   {
     "case_id": "SF-0010",
@@ -2046,8 +2569,59 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.5365,
+        "f_phot_median": 0.9296,
+        "f_phot_single_ms_at_q": 0.8185,
+        "f_phot_triple_max_at_q": 0.99,
+        "p_above_single_ms": 0.8876,
+        "p_above_triple_max": 0.1512,
+        "mg_primary_used": 1.681
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 9.375,
+          "h_mag": 9.274,
+          "ks_mag": 9.208
+        },
+        "allwise": {
+          "w1_mag": 9.191,
+          "w2_mag": 9.201
+        },
+        "nir_excess_mag": 0.013,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1929152425781479808_joint_fit.png",
-    "corner_figure": "figures/1929152425781479808_joint_corner.png"
+    "corner_figure": "figures/1929152425781479808_joint_corner.png",
+    "sky_figure": "figures/1929152425781479808_sky_dossier.png"
   },
   {
     "case_id": "SF-0011",
@@ -2251,8 +2825,78 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.6404,
+        "f_phot_median": 0.94,
+        "f_phot_single_ms_at_q": 0.7582,
+        "f_phot_triple_max_at_q": 0.9842,
+        "p_above_single_ms": 0.9544,
+        "p_above_triple_max": 0.2008,
+        "mg_primary_used": 2.713
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 3,
+        "closest_sep_arcsec": 3.099,
+        "closest_delta_g": 5.46,
+        "neighbors": [
+          {
+            "source_id": "2168097777341080576",
+            "sep_arcsec": 3.099,
+            "g_mag": 19.09,
+            "delta_g": 5.46
+          },
+          {
+            "source_id": "2168097777338520192",
+            "sep_arcsec": 3.216,
+            "g_mag": 20.27,
+            "delta_g": 6.64
+          },
+          {
+            "source_id": "2168097777332804608",
+            "sep_arcsec": 4.43,
+            "g_mag": 18.87,
+            "delta_g": 5.24
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.103,
+          "h_mag": 10.39,
+          "ks_mag": 10.21
+        },
+        "allwise": {
+          "w1_mag": 10.063,
+          "w2_mag": 10.152
+        },
+        "nir_excess_mag": 0.297,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/2168097777341080832_joint_fit.png",
-    "corner_figure": "figures/2168097777341080832_joint_corner.png"
+    "corner_figure": "figures/2168097777341080832_joint_corner.png",
+    "sky_figure": "figures/2168097777341080832_sky_dossier.png"
   },
   {
     "case_id": "SF-0012",
@@ -2456,8 +3100,59 @@
         "p_diluted_fphot_lt_060": 0.0043
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.6985,
+        "f_phot_median": 0.8728,
+        "f_phot_single_ms_at_q": 0.6682,
+        "f_phot_triple_max_at_q": 0.9776,
+        "p_above_single_ms": 0.8396,
+        "p_above_triple_max": 0.1524,
+        "mg_primary_used": 3.118
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.192,
+          "h_mag": 11.671,
+          "ks_mag": 11.607
+        },
+        "allwise": {
+          "w1_mag": 11.518,
+          "w2_mag": 11.603
+        },
+        "nir_excess_mag": 0.02,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/2647108882782701824_joint_fit.png",
-    "corner_figure": "figures/2647108882782701824_joint_corner.png"
+    "corner_figure": "figures/2647108882782701824_joint_corner.png",
+    "sky_figure": "figures/2647108882782701824_sky_dossier.png"
   },
   {
     "case_id": "SF-0013",
@@ -2661,8 +3356,59 @@
         "p_diluted_fphot_lt_060": 0.0003
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.6657,
+        "f_phot_median": 0.8709,
+        "f_phot_single_ms_at_q": 0.7611,
+        "f_phot_triple_max_at_q": 0.9836,
+        "p_above_single_ms": 0.8344,
+        "p_above_triple_max": 0.0512,
+        "mg_primary_used": 2.92
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.175,
+          "ebpminrp_gspphot": 0.092,
+          "teff_gspphot": 5102.2,
+          "logg_gspphot": 3.718,
+          "mh_gspphot": 0.077
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.175,
+        "ebpminrp_gspphot": 0.092,
+        "teff_gspphot": 5102.2,
+        "logg_gspphot": 3.718,
+        "mh_gspphot": 0.077
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.047,
+          "h_mag": 11.568,
+          "ks_mag": 11.496
+        },
+        "allwise": {
+          "w1_mag": 11.401,
+          "w2_mag": 11.506
+        },
+        "nir_excess_mag": -0.035,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/2912947807716539648_joint_fit.png",
-    "corner_figure": "figures/2912947807716539648_joint_corner.png"
+    "corner_figure": "figures/2912947807716539648_joint_corner.png",
+    "sky_figure": "figures/2912947807716539648_sky_dossier.png"
   },
   {
     "case_id": "SF-0014",
@@ -2866,8 +3612,59 @@
         "p_diluted_fphot_lt_060": 0.0
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 0.5177,
+        "f_phot_median": 0.9698,
+        "f_phot_single_ms_at_q": 0.9512,
+        "f_phot_triple_max_at_q": 0.996,
+        "p_above_single_ms": 0.7176,
+        "p_above_triple_max": 0.1812,
+        "mg_primary_used": 1.752
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.76,
+          "ebpminrp_gspphot": 0.404,
+          "teff_gspphot": 4927.8,
+          "logg_gspphot": 3.113,
+          "mh_gspphot": -0.105
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.76,
+        "ebpminrp_gspphot": 0.404,
+        "teff_gspphot": 4927.8,
+        "logg_gspphot": 3.113,
+        "mh_gspphot": -0.105
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 8.27,
+          "h_mag": 7.686,
+          "ks_mag": 7.543
+        },
+        "allwise": {
+          "w1_mag": 7.494,
+          "w2_mag": 7.557
+        },
+        "nir_excess_mag": 0.112,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/3293973701075631488_joint_fit.png",
-    "corner_figure": "figures/3293973701075631488_joint_corner.png"
+    "corner_figure": "figures/3293973701075631488_joint_corner.png",
+    "sky_figure": "figures/3293973701075631488_sky_dossier.png"
   },
   {
     "case_id": "SF-0015",
@@ -3071,8 +3868,59 @@
         "p_diluted_fphot_lt_060": 0.004
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_I",
+        "shahaf_class": "Class I (Compatible with Single MS Companion)",
+        "q_median": 0.5996,
+        "f_phot_median": 0.8416,
+        "f_phot_single_ms_at_q": 0.8896,
+        "f_phot_triple_max_at_q": 0.9743,
+        "p_above_single_ms": 0.3888,
+        "p_above_triple_max": 0.0924,
+        "mg_primary_used": 5.418
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.13,
+          "ebpminrp_gspphot": 0.069,
+          "teff_gspphot": 4740.6,
+          "logg_gspphot": 4.182,
+          "mh_gspphot": -0.169
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.13,
+        "ebpminrp_gspphot": 0.069,
+        "teff_gspphot": 4740.6,
+        "logg_gspphot": 4.182,
+        "mh_gspphot": -0.169
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.606,
+          "h_mag": 12.044,
+          "ks_mag": 11.975
+        },
+        "allwise": {
+          "w1_mag": 11.92,
+          "w2_mag": 11.985
+        },
+        "nir_excess_mag": -0.001,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1102758455550081920_joint_fit.png",
-    "corner_figure": "figures/1102758455550081920_joint_corner.png"
+    "corner_figure": "figures/1102758455550081920_joint_corner.png",
+    "sky_figure": "figures/1102758455550081920_sky_dossier.png"
   },
   {
     "case_id": "SF-0016",
@@ -3276,8 +4124,59 @@
         "p_diluted_fphot_lt_060": 0.024
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "LOW_MASS",
+        "shahaf_class": "Substellar / Low-Mass Regime",
+        "q_median": 0.0645,
+        "f_phot_median": 0.8625,
+        "f_phot_single_ms_at_q": 1.0,
+        "f_phot_triple_max_at_q": 1.0,
+        "p_above_single_ms": 0.1112,
+        "p_above_triple_max": 0.1108,
+        "mg_primary_used": 4.627
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.024,
+          "ebpminrp_gspphot": 0.013,
+          "teff_gspphot": 5678.6,
+          "logg_gspphot": 4.339,
+          "mh_gspphot": -0.117
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.024,
+        "ebpminrp_gspphot": 0.013,
+        "teff_gspphot": 5678.6,
+        "logg_gspphot": 4.339,
+        "mh_gspphot": -0.117
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 10.113,
+          "h_mag": 9.784,
+          "ks_mag": 9.715
+        },
+        "allwise": {
+          "w1_mag": 9.674,
+          "w2_mag": 9.724
+        },
+        "nir_excess_mag": -0.115,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/315779670777808896_joint_fit.png",
-    "corner_figure": "figures/315779670777808896_joint_corner.png"
+    "corner_figure": "figures/315779670777808896_joint_corner.png",
+    "sky_figure": "figures/315779670777808896_sky_dossier.png"
   },
   {
     "case_id": "SF-0017",
@@ -3481,8 +4380,59 @@
         "p_diluted_fphot_lt_060": 0.0057
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "LOW_MASS",
+        "shahaf_class": "Substellar / Low-Mass Regime",
+        "q_median": 0.0763,
+        "f_phot_median": 0.8149,
+        "f_phot_single_ms_at_q": 0.9999,
+        "f_phot_triple_max_at_q": 1.0,
+        "p_above_single_ms": 0.0188,
+        "p_above_triple_max": 0.0188,
+        "mg_primary_used": 2.046
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.221,
+          "ebpminrp_gspphot": 0.117,
+          "teff_gspphot": 5069.0,
+          "logg_gspphot": 3.306,
+          "mh_gspphot": -0.101
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.221,
+        "ebpminrp_gspphot": 0.117,
+        "teff_gspphot": 5069.0,
+        "logg_gspphot": 3.306,
+        "mh_gspphot": -0.101
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 8.184,
+          "h_mag": 7.669,
+          "ks_mag": 7.553
+        },
+        "allwise": {
+          "w1_mag": 7.456,
+          "w2_mag": 7.584
+        },
+        "nir_excess_mag": 0.054,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1563629607712730496_joint_fit.png",
-    "corner_figure": "figures/1563629607712730496_joint_corner.png"
+    "corner_figure": "figures/1563629607712730496_joint_corner.png",
+    "sky_figure": "figures/1563629607712730496_sky_dossier.png"
   },
   {
     "case_id": "SF-0018",
@@ -3686,8 +4636,66 @@
         "p_diluted_fphot_lt_060": 0.157
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "LOW_MASS",
+        "shahaf_class": "Substellar / Low-Mass Regime",
+        "q_median": 0.0648,
+        "f_phot_median": 0.815,
+        "f_phot_single_ms_at_q": 1.0,
+        "f_phot_triple_max_at_q": 1.0,
+        "p_above_single_ms": 0.1276,
+        "p_above_triple_max": 0.1256,
+        "mg_primary_used": 4.076
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 1,
+        "closest_sep_arcsec": 4.681,
+        "closest_delta_g": 9.59,
+        "neighbors": [
+          {
+            "source_id": "1362692315844366208",
+            "sep_arcsec": 4.681,
+            "g_mag": 19.07,
+            "delta_g": 9.59
+          }
+        ],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.055,
+          "ebpminrp_gspphot": 0.03,
+          "teff_gspphot": 6024.9,
+          "logg_gspphot": 4.287,
+          "mh_gspphot": -0.088
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.055,
+        "ebpminrp_gspphot": 0.03,
+        "teff_gspphot": 6024.9,
+        "logg_gspphot": 4.287,
+        "mh_gspphot": -0.088
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 8.553,
+          "h_mag": 8.293,
+          "ks_mag": 8.223
+        },
+        "allwise": {
+          "w1_mag": 8.195,
+          "w2_mag": 8.228
+        },
+        "nir_excess_mag": -0.131,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1362692311548464256_joint_fit.png",
-    "corner_figure": "figures/1362692311548464256_joint_corner.png"
+    "corner_figure": "figures/1362692311548464256_joint_corner.png",
+    "sky_figure": "figures/1362692311548464256_sky_dossier.png"
   },
   {
     "case_id": "SF-0019",
@@ -3891,8 +4899,59 @@
         "p_diluted_fphot_lt_060": 0.134
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.5276,
+        "f_phot_median": 0.7434,
+        "f_phot_single_ms_at_q": 0.1598,
+        "f_phot_triple_max_at_q": 0.7747,
+        "p_above_single_ms": 0.9308,
+        "p_above_triple_max": 0.4916,
+        "mg_primary_used": 2.883
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.134,
+          "ebpminrp_gspphot": 0.072,
+          "teff_gspphot": 5853.2,
+          "logg_gspphot": 3.763,
+          "mh_gspphot": -0.392
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.134,
+        "ebpminrp_gspphot": 0.072,
+        "teff_gspphot": 5853.2,
+        "logg_gspphot": 3.763,
+        "mh_gspphot": -0.392
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.782,
+          "h_mag": 12.45,
+          "ks_mag": 12.395
+        },
+        "allwise": {
+          "w1_mag": 12.373,
+          "w2_mag": 12.399
+        },
+        "nir_excess_mag": -0.074,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1088876468413417984_joint_fit.png",
-    "corner_figure": "figures/1088876468413417984_joint_corner.png"
+    "corner_figure": "figures/1088876468413417984_joint_corner.png",
+    "sky_figure": "figures/1088876468413417984_sky_dossier.png"
   },
   {
     "case_id": "SF-0020",
@@ -4096,8 +5155,59 @@
         "p_diluted_fphot_lt_060": 0.2417
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "LOW_MASS",
+        "shahaf_class": "Substellar / Low-Mass Regime",
+        "q_median": 0.1824,
+        "f_phot_median": 0.7414,
+        "f_phot_single_ms_at_q": 0.9973,
+        "f_phot_triple_max_at_q": 0.9992,
+        "p_above_single_ms": 0.0696,
+        "p_above_triple_max": 0.0684,
+        "mg_primary_used": 2.688
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.105,
+          "ebpminrp_gspphot": 0.057,
+          "teff_gspphot": 6357.1,
+          "logg_gspphot": 3.967,
+          "mh_gspphot": -0.347
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.105,
+        "ebpminrp_gspphot": 0.057,
+        "teff_gspphot": 6357.1,
+        "logg_gspphot": 3.967,
+        "mh_gspphot": -0.347
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 9.617,
+          "h_mag": 9.379,
+          "ks_mag": 9.329
+        },
+        "allwise": {
+          "w1_mag": 9.313,
+          "w2_mag": 9.331
+        },
+        "nir_excess_mag": -0.113,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1991597092737686016_joint_fit.png",
-    "corner_figure": "figures/1991597092737686016_joint_corner.png"
+    "corner_figure": "figures/1991597092737686016_joint_corner.png",
+    "sky_figure": "figures/1991597092737686016_sky_dossier.png"
   },
   {
     "case_id": "SF-0021",
@@ -4301,8 +5411,59 @@
         "p_diluted_fphot_lt_060": 0.0017
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_II",
+        "shahaf_class": "Class II (Excludes Single MS; Inner Binary Possible)",
+        "q_median": 1.1589,
+        "f_phot_median": 0.853,
+        "f_phot_single_ms_at_q": 0.302,
+        "f_phot_triple_max_at_q": 0.7868,
+        "p_above_single_ms": 0.992,
+        "p_above_triple_max": 0.6596,
+        "mg_primary_used": 3.802
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 12.584,
+          "h_mag": 12.312,
+          "ks_mag": 12.224
+        },
+        "allwise": {
+          "w1_mag": 12.217,
+          "w2_mag": 12.237
+        },
+        "nir_excess_mag": -0.08,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1263491490568880896_joint_fit.png",
-    "corner_figure": "figures/1263491490568880896_joint_corner.png"
+    "corner_figure": "figures/1263491490568880896_joint_corner.png",
+    "sky_figure": "figures/1263491490568880896_sky_dossier.png"
   },
   {
     "case_id": "SF-0022",
@@ -4506,8 +5667,59 @@
         "p_diluted_fphot_lt_060": 0.1503
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "CLASS_I",
+        "shahaf_class": "Class I (Compatible with Single MS Companion)",
+        "q_median": 0.2669,
+        "f_phot_median": 0.8226,
+        "f_phot_single_ms_at_q": 0.9949,
+        "f_phot_triple_max_at_q": 0.9986,
+        "p_above_single_ms": 0.1472,
+        "p_above_triple_max": 0.1368,
+        "mg_primary_used": 1.904
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 9.462,
+          "h_mag": 9.303,
+          "ks_mag": 9.225
+        },
+        "allwise": {
+          "w1_mag": 9.166,
+          "w2_mag": 9.169
+        },
+        "nir_excess_mag": -0.234,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/515698789120355328_joint_fit.png",
-    "corner_figure": "figures/515698789120355328_joint_corner.png"
+    "corner_figure": "figures/515698789120355328_joint_corner.png",
+    "sky_figure": "figures/515698789120355328_sky_dossier.png"
   },
   {
     "case_id": "SF-0023",
@@ -4711,8 +5923,59 @@
         "p_diluted_fphot_lt_060": 0.0203
       }
     },
+    "v4_anti_impostor": {
+      "shahaf": {
+        "shahaf_code": "LOW_MASS",
+        "shahaf_class": "Substellar / Low-Mass Regime",
+        "q_median": 0.3818,
+        "f_phot_median": 0.8623,
+        "f_phot_single_ms_at_q": 0.9616,
+        "f_phot_triple_max_at_q": 0.989,
+        "p_above_single_ms": 0.19,
+        "p_above_triple_max": 0.12,
+        "mg_primary_used": 4.846
+      },
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.102,
+          "ebpminrp_gspphot": 0.054,
+          "teff_gspphot": 5545.0,
+          "logg_gspphot": 4.407,
+          "mh_gspphot": -0.018
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.102,
+        "ebpminrp_gspphot": 0.054,
+        "teff_gspphot": 5545.0,
+        "logg_gspphot": 4.407,
+        "mh_gspphot": -0.018
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 10.003,
+          "h_mag": 9.64,
+          "ks_mag": 9.557
+        },
+        "allwise": {
+          "w1_mag": 9.493,
+          "w2_mag": 9.53
+        },
+        "nir_excess_mag": -0.092,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      }
+    },
     "fit_figure": "figures/1375772827723138944_joint_fit.png",
-    "corner_figure": "figures/1375772827723138944_joint_corner.png"
+    "corner_figure": "figures/1375772827723138944_joint_corner.png",
+    "sky_figure": "figures/1375772827723138944_sky_dossier.png"
   },
   {
     "case_id": "SF-0024",
@@ -4721,9 +5984,9 @@
     "source_id": "2012238465045216896",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_exoplanet",
-    "category_label": "Astrometry-Only Exoplanet Candidate",
-    "summary": "Nearby 25.4 pc (83 ly) star showing a 1.4-M_Jup astrometric wobble (r = 0.874, dBIC = 77.5) absent from DR4 NSS and RvsTwoBodyOrbit. Note: G 241-62B belongs to a wide common-proper-motion pair, so long-term binary curvature must be ruled out.",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 25.4 pc (83 ly) star with a real astrometric curvature signal (r = 0.874, \u0394BIC_H0 = 77.5), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = -18.6; 4D REML period drifts to P \u2248 4459 d, R\u0302 = 1.24). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 355.034115,
     "dec_deg": 60.686803,
     "g_mag": 12.21,
@@ -4752,42 +6015,42 @@
     },
     "joint_mcmc": {
       "source_id": "2012238465045216896",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 80,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.332,
       "host_mass_err_used_msun": 0.04,
-      "max_rhat": 1.173,
-      "min_ess": 120.0,
+      "max_rhat": 1.2407,
+      "min_ess": 375.0,
       "converged": false,
       "ast_corr_r": 0.874,
       "period_days": {
-        "median": 2284.569,
-        "err_plus": 274.1483,
-        "err_minus": 274.1483,
-        "p16": 2010.4207,
-        "p84": 2558.7173
+        "median": 4459.4512,
+        "err_plus": 179.5621,
+        "err_minus": 287.2662,
+        "p16": 4172.185,
+        "p84": 4639.0133
       },
       "eccentricity": {
-        "median": 0.567,
-        "err_plus": 0.085,
-        "err_minus": 0.085,
-        "p16": 0.482,
-        "p84": 0.652
+        "median": 0.9017,
+        "err_plus": 0.0392,
+        "err_minus": 0.0894,
+        "p16": 0.8123,
+        "p84": 0.9409
       },
       "a0_mas": {
-        "median": 0.3752,
-        "err_plus": 0.03,
-        "err_minus": 0.03,
-        "p16": 0.3452,
-        "p84": 0.4052
+        "median": 8.9805,
+        "err_plus": 7.1861,
+        "err_minus": 4.6115,
+        "p16": 4.369,
+        "p84": 16.1666
       },
       "inclination_deg": {
-        "median": 76.7,
-        "err_plus": 4.602,
-        "err_minus": 4.602,
-        "p16": 72.098,
-        "p84": 81.302
+        "median": 83.1069,
+        "err_plus": 4.1463,
+        "err_minus": 7.4121,
+        "p16": 75.6948,
+        "p84": 87.2531
       },
       "omega_deg": {
         "median": 0.0,
@@ -4811,11 +6074,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 0.05,
-        "err_plus": 0.006,
-        "err_minus": 0.006,
-        "p16": 0.044,
-        "p84": 0.056
+        "median": 1.2379,
+        "err_plus": 1.4455,
+        "err_minus": 0.738,
+        "p16": 0.4999,
+        "p84": 2.6834
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -4841,23 +6104,68 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0014,
-        "err_plus": 0.0003,
-        "err_minus": 0.0003,
-        "p16": 0.0011,
-        "p84": 0.0017
+        "median": 0.0219,
+        "err_plus": 0.0174,
+        "err_minus": 0.0117,
+        "p16": 0.0102,
+        "p84": 0.0393
       },
       "m2_dyn_mjup": {
-        "median": 1.42,
-        "err_plus": 0.2556,
-        "err_minus": 0.2556,
-        "p16": 1.1644,
-        "p84": 1.6756
+        "median": 22.9421,
+        "err_plus": 18.2116,
+        "err_minus": 12.2337,
+        "p16": 10.7085,
+        "p84": 41.1538
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CAUTION",
+        "passed": true,
+        "n_neighbors_5arcsec": 1,
+        "closest_sep_arcsec": 2.785,
+        "closest_delta_g": -1.06,
+        "neighbors": [
+          {
+            "source_id": "2012238465046622848",
+            "sep_arcsec": 2.785,
+            "g_mag": 11.15,
+            "delta_g": -1.06
+          }
+        ],
+        "reasons": [
+          "Bright neighbor at 2.79\" with dG=-1.06 mag"
+        ],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": null,
+        "allwise": null,
+        "nir_excess_mag": null,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": -18.59,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/2012238465045216896_joint_fit.png",
-    "corner_figure": "figures/2012238465045216896_joint_corner.png"
+    "corner_figure": "figures/2012238465045216896_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0025",
@@ -4866,9 +6174,9 @@
     "source_id": "177905860457347072",
     "campaign": "Blind Wave 1",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_exoplanet",
-    "category_label": "Astrometry-Only Exoplanet Candidate",
-    "summary": "Nearby 29.8 pc (97 ly) star showing a 11.1-M_Jup astrometric wobble (r = 0.999, dBIC = 221.4) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 2290 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 29.8 pc (97 ly) star with a real astrometric curvature signal (r = 0.999, \u0394BIC_H0 = 221.4), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = -14.1; 4D REML period drifts to P \u2248 3947 d, R\u0302 = 1.28). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 67.577103,
     "dec_deg": 36.026081,
     "g_mag": 11.75,
@@ -4897,42 +6205,42 @@
     },
     "joint_mcmc": {
       "source_id": "177905860457347072",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 40,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.429,
       "host_mass_err_used_msun": 0.051,
-      "max_rhat": 1.198,
-      "min_ess": 120.0,
+      "max_rhat": 1.2807,
+      "min_ess": 265.6,
       "converged": false,
       "ast_corr_r": 0.999,
       "period_days": {
-        "median": 2289.529,
-        "err_plus": 274.7435,
-        "err_minus": 274.7435,
-        "p16": 2014.7855,
-        "p84": 2564.2725
+        "median": 3947.3915,
+        "err_plus": 142.988,
+        "err_minus": 316.0539,
+        "p16": 3631.3376,
+        "p84": 4090.3795
       },
       "eccentricity": {
-        "median": 0.85,
-        "err_plus": 0.1275,
-        "err_minus": 0.1275,
-        "p16": 0.7225,
-        "p84": 0.9775
+        "median": 0.8943,
+        "err_plus": 0.0407,
+        "err_minus": 0.0941,
+        "p16": 0.8002,
+        "p84": 0.935
       },
       "a0_mas": {
-        "median": 2.1454,
-        "err_plus": 0.1716,
-        "err_minus": 0.1716,
-        "p16": 1.9738,
-        "p84": 2.317
+        "median": 10.9796,
+        "err_plus": 10.6338,
+        "err_minus": 4.8128,
+        "p16": 6.1668,
+        "p84": 21.6134
       },
       "inclination_deg": {
-        "median": 86.4,
-        "err_plus": 5.184,
-        "err_minus": 5.184,
-        "p16": 81.216,
-        "p84": 91.584
+        "median": 88.4103,
+        "err_plus": 7.4681,
+        "err_minus": 12.0859,
+        "p16": 76.3244,
+        "p84": 95.8785
       },
       "omega_deg": {
         "median": 0.0,
@@ -4956,11 +6264,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 0.58,
-        "err_plus": 0.0696,
-        "err_minus": 0.0696,
-        "p16": 0.5104,
-        "p84": 0.6496
+        "median": 2.0333,
+        "err_plus": 2.3431,
+        "err_minus": 1.0814,
+        "p16": 0.9519,
+        "p84": 4.3764
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -4986,23 +6294,62 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0106,
-        "err_plus": 0.0019,
-        "err_minus": 0.0019,
-        "p16": 0.0087,
-        "p84": 0.0125
+        "median": 0.041,
+        "err_plus": 0.0416,
+        "err_minus": 0.0186,
+        "p16": 0.0224,
+        "p84": 0.0826
       },
       "m2_dyn_mjup": {
-        "median": 11.13,
-        "err_plus": 2.0034,
-        "err_minus": 2.0034,
-        "p16": 9.1266,
-        "p84": 13.1334
+        "median": 42.9361,
+        "err_plus": 43.5691,
+        "err_minus": 19.5173,
+        "p16": 23.4188,
+        "p84": 86.5052
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": null,
+        "allwise": {
+          "w1_mag": 8.291,
+          "w2_mag": 8.201
+        },
+        "nir_excess_mag": null,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": -14.09,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/177905860457347072_joint_fit.png",
-    "corner_figure": "figures/177905860457347072_joint_corner.png"
+    "corner_figure": "figures/177905860457347072_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0026",
@@ -5011,9 +6358,9 @@
     "source_id": "1350704340567388800",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 237.3 pc (774 ly) star showing a 45.6-M_Jup astrometric wobble (r = 0.932, dBIC = 267.1) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 1775 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 237.3 pc (774 ly) star with a real astrometric curvature signal (r = 0.932, \u0394BIC_H0 = 267.1), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = +20.1; 4D REML period drifts to P \u2248 4456 d, R\u0302 = 1.20). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 269.869314,
     "dec_deg": 46.54601,
     "g_mag": 13.01,
@@ -5042,42 +6389,42 @@
     },
     "joint_mcmc": {
       "source_id": "1350704340567388800",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 71,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.805,
       "host_mass_err_used_msun": 0.097,
-      "max_rhat": 1.193,
-      "min_ess": 120.0,
+      "max_rhat": 1.1966,
+      "min_ess": 390.7,
       "converged": false,
       "ast_corr_r": 0.932,
       "period_days": {
-        "median": 1774.966,
-        "err_plus": 212.9959,
-        "err_minus": 212.9959,
-        "p16": 1561.9701,
-        "p84": 1987.9619
+        "median": 4456.2237,
+        "err_plus": 189.2853,
+        "err_minus": 304.2161,
+        "p16": 4152.0076,
+        "p84": 4645.509
       },
       "eccentricity": {
-        "median": 0.605,
-        "err_plus": 0.0907,
-        "err_minus": 0.0907,
-        "p16": 0.5143,
-        "p84": 0.6957
+        "median": 0.9017,
+        "err_plus": 0.0367,
+        "err_minus": 0.085,
+        "p16": 0.8166,
+        "p84": 0.9383
       },
       "a0_mas": {
-        "median": 0.6032,
-        "err_plus": 0.0483,
-        "err_minus": 0.0483,
-        "p16": 0.5549,
-        "p84": 0.6515
+        "median": 60.0014,
+        "err_plus": 27.1131,
+        "err_minus": 23.734,
+        "p16": 36.2674,
+        "p84": 87.1145
       },
       "inclination_deg": {
-        "median": 145.1,
-        "err_plus": 8.706,
-        "err_minus": 8.706,
-        "p16": 136.394,
-        "p84": 153.806
+        "median": 93.43,
+        "err_plus": 1.7702,
+        "err_minus": 0.9301,
+        "p16": 92.4998,
+        "p84": 95.2001
       },
       "omega_deg": {
         "median": 0.0,
@@ -5101,11 +6448,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 0.63,
-        "err_plus": 0.0756,
-        "err_minus": 0.0756,
-        "p16": 0.5544,
-        "p84": 0.7056
+        "median": 81.3002,
+        "err_plus": 59.3865,
+        "err_minus": 43.3698,
+        "p16": 37.9304,
+        "p84": 140.6867
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5131,23 +6478,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0435,
-        "err_plus": 0.0078,
-        "err_minus": 0.0078,
-        "p16": 0.0357,
-        "p84": 0.0513
+        "median": 21.7724,
+        "err_plus": 39.5025,
+        "err_minus": 16.1579,
+        "p16": 5.6145,
+        "p84": 61.2749
       },
       "m2_dyn_mjup": {
-        "median": 45.58,
-        "err_plus": 8.2044,
-        "err_minus": 8.2044,
-        "p16": 37.3756,
-        "p84": 53.7844
+        "median": 22803.3234,
+        "err_plus": 41372.9021,
+        "err_minus": 16922.9505,
+        "p16": 5880.3728,
+        "p84": 64176.2255
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.007,
+          "ebpminrp_gspphot": 0.004,
+          "teff_gspphot": 4790.1,
+          "logg_gspphot": 4.524,
+          "mh_gspphot": -0.224
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.007,
+        "ebpminrp_gspphot": 0.004,
+        "teff_gspphot": 4790.1,
+        "logg_gspphot": 4.524,
+        "mh_gspphot": -0.224
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.524,
+          "h_mag": 11.035,
+          "ks_mag": 10.982
+        },
+        "allwise": {
+          "w1_mag": 10.908,
+          "w2_mag": 10.969
+        },
+        "nir_excess_mag": -0.017,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": 20.09,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/1350704340567388800_joint_fit.png",
-    "corner_figure": "figures/1350704340567388800_joint_corner.png"
+    "corner_figure": "figures/1350704340567388800_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0027",
@@ -5156,9 +6546,9 @@
     "source_id": "2014598669832338560",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 206.1 pc (672 ly) star showing a 50.5-M_Jup astrometric wobble (r = 0.889, dBIC = 355.0) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 2292 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 206.1 pc (672 ly) star with a real astrometric curvature signal (r = 0.889, \u0394BIC_H0 = 355.0), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = +37.2; 4D REML period drifts to P \u2248 4459 d, R\u0302 = 1.28). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 343.015355,
     "dec_deg": 60.434134,
     "g_mag": 13.36,
@@ -5187,42 +6577,42 @@
     },
     "joint_mcmc": {
       "source_id": "2014598669832338560",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 90,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.74,
       "host_mass_err_used_msun": 0.089,
-      "max_rhat": 1.139,
-      "min_ess": 120.0,
+      "max_rhat": 1.278,
+      "min_ess": 437.9,
       "converged": false,
       "ast_corr_r": 0.889,
       "period_days": {
-        "median": 2291.982,
-        "err_plus": 275.0378,
-        "err_minus": 275.0378,
-        "p16": 2016.9442,
-        "p84": 2567.0198
+        "median": 4459.3216,
+        "err_plus": 177.7662,
+        "err_minus": 356.9685,
+        "p16": 4102.3531,
+        "p84": 4637.0879
       },
       "eccentricity": {
-        "median": 0.132,
-        "err_plus": 0.0198,
-        "err_minus": 0.0198,
-        "p16": 0.1122,
-        "p84": 0.1518
+        "median": 0.8934,
+        "err_plus": 0.0433,
+        "err_minus": 0.0881,
+        "p16": 0.8053,
+        "p84": 0.9366
       },
       "a0_mas": {
-        "median": 0.9754,
-        "err_plus": 0.078,
-        "err_minus": 0.078,
-        "p16": 0.8974,
-        "p84": 1.0534
+        "median": 42.5947,
+        "err_plus": 26.4169,
+        "err_minus": 18.2682,
+        "p16": 24.3264,
+        "p84": 69.0116
       },
       "inclination_deg": {
-        "median": 109.1,
-        "err_plus": 6.546,
-        "err_minus": 6.546,
-        "p16": 102.554,
-        "p84": 115.646
+        "median": 96.0802,
+        "err_plus": 3.3603,
+        "err_minus": 1.9008,
+        "p16": 94.1793,
+        "p84": 99.4405
       },
       "omega_deg": {
         "median": 0.0,
@@ -5246,11 +6636,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 0.91,
-        "err_plus": 0.1092,
-        "err_minus": 0.1092,
-        "p16": 0.8008,
-        "p84": 1.0192
+        "median": 49.6569,
+        "err_plus": 44.546,
+        "err_minus": 27.1405,
+        "p16": 22.5164,
+        "p84": 94.2029
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5276,23 +6666,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0482,
-        "err_plus": 0.0087,
-        "err_minus": 0.0087,
-        "p16": 0.0395,
-        "p84": 0.0569
+        "median": 5.868,
+        "err_plus": 14.6733,
+        "err_minus": 4.1313,
+        "p16": 1.7367,
+        "p84": 20.5413
       },
       "m2_dyn_mjup": {
-        "median": 50.48,
-        "err_plus": 9.0864,
-        "err_minus": 9.0864,
-        "p16": 41.3936,
-        "p84": 59.5664
+        "median": 6145.8033,
+        "err_plus": 15368.101,
+        "err_minus": 4326.8789,
+        "p16": 1818.9245,
+        "p84": 21513.9043
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.643,
+          "h_mag": 11.045,
+          "ks_mag": 10.933
+        },
+        "allwise": {
+          "w1_mag": 10.845,
+          "w2_mag": 10.855
+        },
+        "nir_excess_mag": 0.09,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": 37.2,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/2014598669832338560_joint_fit.png",
-    "corner_figure": "figures/2014598669832338560_joint_corner.png"
+    "corner_figure": "figures/2014598669832338560_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0028",
@@ -5301,9 +6734,9 @@
     "source_id": "2081002540726572416",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 365.3 pc (1,191 ly) star showing a 68.3-M_Jup astrometric wobble (r = 0.990, dBIC = 378.0) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 1893 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 365.3 pc (1,191 ly) star with a real astrometric curvature signal (r = 0.990, \u0394BIC_H0 = 378.0), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = -12.3; 4D REML period drifts to P \u2248 4480 d, R\u0302 = 1.27). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 302.788406,
     "dec_deg": 43.401849,
     "g_mag": 12.78,
@@ -5332,42 +6765,42 @@
     },
     "joint_mcmc": {
       "source_id": "2081002540726572416",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 91,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.947,
       "host_mass_err_used_msun": 0.114,
-      "max_rhat": 1.284,
-      "min_ess": 120.0,
+      "max_rhat": 1.2667,
+      "min_ess": 372.2,
       "converged": false,
       "ast_corr_r": 0.99,
       "period_days": {
-        "median": 1892.671,
-        "err_plus": 227.1205,
-        "err_minus": 227.1205,
-        "p16": 1665.5505,
-        "p84": 2119.7915
+        "median": 4480.4149,
+        "err_plus": 169.226,
+        "err_minus": 355.2401,
+        "p16": 4125.1747,
+        "p84": 4649.6408
       },
       "eccentricity": {
-        "median": 0.617,
-        "err_plus": 0.0925,
-        "err_minus": 0.0925,
-        "p16": 0.5245,
-        "p84": 0.7095
+        "median": 0.9049,
+        "err_plus": 0.0347,
+        "err_minus": 0.0961,
+        "p16": 0.8089,
+        "p84": 0.9397
       },
       "a0_mas": {
-        "median": 0.5308,
-        "err_plus": 0.0425,
-        "err_minus": 0.0425,
-        "p16": 0.4883,
-        "p84": 0.5733
+        "median": 11.9194,
+        "err_plus": 8.0624,
+        "err_minus": 5.6911,
+        "p16": 6.2283,
+        "p84": 19.9817
       },
       "inclination_deg": {
-        "median": 80.7,
-        "err_plus": 4.842,
-        "err_minus": 4.842,
-        "p16": 75.858,
-        "p84": 85.542
+        "median": 79.8485,
+        "err_plus": 5.6608,
+        "err_minus": 12.0685,
+        "p16": 67.78,
+        "p84": 85.5092
       },
       "omega_deg": {
         "median": 0.0,
@@ -5391,11 +6824,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 1.4,
-        "err_plus": 0.168,
-        "err_minus": 0.168,
-        "p16": 1.232,
-        "p84": 1.568
+        "median": 23.5536,
+        "err_plus": 25.3186,
+        "err_minus": 14.0951,
+        "p16": 9.4584,
+        "p84": 48.8722
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5421,23 +6854,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0652,
-        "err_plus": 0.0117,
-        "err_minus": 0.0117,
-        "p16": 0.0535,
-        "p84": 0.0769
+        "median": 1.4875,
+        "err_plus": 2.3215,
+        "err_minus": 0.8959,
+        "p16": 0.5916,
+        "p84": 3.809
       },
       "m2_dyn_mjup": {
-        "median": 68.32,
-        "err_plus": 12.2976,
-        "err_minus": 12.2976,
-        "p16": 56.0224,
-        "p84": 80.6176
+        "median": 1557.9278,
+        "err_plus": 2431.4543,
+        "err_minus": 938.3596,
+        "p16": 619.5682,
+        "p84": 3989.3821
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.226,
+          "ebpminrp_gspphot": 0.121,
+          "teff_gspphot": 5651.0,
+          "logg_gspphot": 4.375,
+          "mh_gspphot": -0.188
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.226,
+        "ebpminrp_gspphot": 0.121,
+        "teff_gspphot": 5651.0,
+        "logg_gspphot": 4.375,
+        "mh_gspphot": -0.188
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.546,
+          "h_mag": 11.118,
+          "ks_mag": 11.033
+        },
+        "allwise": {
+          "w1_mag": 10.94,
+          "w2_mag": 11.016
+        },
+        "nir_excess_mag": -0.041,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": -12.33,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/2081002540726572416_joint_fit.png",
-    "corner_figure": "figures/2081002540726572416_joint_corner.png"
+    "corner_figure": "figures/2081002540726572416_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0029",
@@ -5446,9 +6922,9 @@
     "source_id": "1812140371128409856",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 201.8 pc (658 ly) star showing a 70.2-M_Jup astrometric wobble (r = 0.998, dBIC = 443.8) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 2252 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 201.8 pc (658 ly) star with a real astrometric curvature signal (r = 0.998, \u0394BIC_H0 = 443.8), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = -12.6; 4D REML period drifts to P \u2248 4006 d, R\u0302 = 1.17). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 309.277461,
     "dec_deg": 17.05243,
     "g_mag": 12.53,
@@ -5477,42 +6953,42 @@
     },
     "joint_mcmc": {
       "source_id": "1812140371128409856",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 95,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.786,
       "host_mass_err_used_msun": 0.094,
-      "max_rhat": 1.153,
-      "min_ess": 120.0,
+      "max_rhat": 1.1717,
+      "min_ess": 448.5,
       "converged": false,
       "ast_corr_r": 0.998,
       "period_days": {
-        "median": 2251.709,
-        "err_plus": 270.2051,
-        "err_minus": 270.2051,
-        "p16": 1981.5039,
-        "p84": 2521.9141
+        "median": 4005.763,
+        "err_plus": 133.1199,
+        "err_minus": 248.9519,
+        "p16": 3756.8111,
+        "p84": 4138.8829
       },
       "eccentricity": {
-        "median": 0.402,
-        "err_plus": 0.0603,
-        "err_minus": 0.0603,
-        "p16": 0.3417,
-        "p84": 0.4623
+        "median": 0.899,
+        "err_plus": 0.0374,
+        "err_minus": 0.0878,
+        "p16": 0.8112,
+        "p84": 0.9364
       },
       "a0_mas": {
-        "median": 1.2379,
-        "err_plus": 0.099,
-        "err_minus": 0.099,
-        "p16": 1.1389,
-        "p84": 1.3369
+        "median": 31.0615,
+        "err_plus": 15.152,
+        "err_minus": 12.7914,
+        "p16": 18.2701,
+        "p84": 46.2134
       },
       "inclination_deg": {
-        "median": 117.9,
-        "err_plus": 7.074,
-        "err_minus": 7.074,
-        "p16": 110.826,
-        "p84": 124.974
+        "median": 100.043,
+        "err_plus": 5.8686,
+        "err_minus": 3.0008,
+        "p16": 97.0422,
+        "p84": 105.9116
       },
       "omega_deg": {
         "median": 0.0,
@@ -5536,11 +7012,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 1.17,
-        "err_plus": 0.1404,
-        "err_minus": 0.1404,
-        "p16": 1.0296,
-        "p84": 1.3104
+        "median": 38.7713,
+        "err_plus": 30.8019,
+        "err_minus": 21.7469,
+        "p16": 17.0244,
+        "p84": 69.5732
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5566,23 +7042,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.067,
-        "err_plus": 0.0121,
-        "err_minus": 0.0121,
-        "p16": 0.0549,
-        "p84": 0.0791
+        "median": 3.2978,
+        "err_plus": 4.7757,
+        "err_minus": 2.0945,
+        "p16": 1.2032,
+        "p84": 8.0735
       },
       "m2_dyn_mjup": {
-        "median": 70.18,
-        "err_plus": 12.6324,
-        "err_minus": 12.6324,
-        "p16": 57.5476,
-        "p84": 82.8124
+        "median": 3453.8957,
+        "err_plus": 5001.8235,
+        "err_minus": 2193.7215,
+        "p16": 1260.1742,
+        "p84": 8455.7192
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": null,
+          "ebpminrp_gspphot": null,
+          "teff_gspphot": null,
+          "logg_gspphot": null,
+          "mh_gspphot": null
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": null,
+        "ebpminrp_gspphot": null,
+        "teff_gspphot": null,
+        "logg_gspphot": null,
+        "mh_gspphot": null
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 10.974,
+          "h_mag": 10.474,
+          "ks_mag": 10.371
+        },
+        "allwise": {
+          "w1_mag": 10.323,
+          "w2_mag": 10.341
+        },
+        "nir_excess_mag": 0.06,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": -12.59,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/1812140371128409856_joint_fit.png",
-    "corner_figure": "figures/1812140371128409856_joint_corner.png"
+    "corner_figure": "figures/1812140371128409856_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0030",
@@ -5591,9 +7110,9 @@
     "source_id": "1749222879811685760",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 373.2 pc (1,217 ly) star showing a 73.6-M_Jup astrometric wobble (r = 0.968, dBIC = 120.1) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 1728 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 373.2 pc (1,217 ly) star with a real astrometric curvature signal (r = 0.968, \u0394BIC_H0 = 120.1), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = -11.6; 4D REML period drifts to P \u2248 4453 d, R\u0302 = 1.20). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 309.326676,
     "dec_deg": 8.253411,
     "g_mag": 12.14,
@@ -5622,42 +7141,42 @@
     },
     "joint_mcmc": {
       "source_id": "1749222879811685760",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 74,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 1.06,
       "host_mass_err_used_msun": 0.127,
-      "max_rhat": 1.329,
-      "min_ess": 120.0,
+      "max_rhat": 1.1958,
+      "min_ess": 395.0,
       "converged": false,
       "ast_corr_r": 0.968,
       "period_days": {
-        "median": 1727.751,
-        "err_plus": 207.3301,
-        "err_minus": 207.3301,
-        "p16": 1520.4209,
-        "p84": 1935.0811
+        "median": 4453.3647,
+        "err_plus": 145.6128,
+        "err_minus": 243.4304,
+        "p16": 4209.9343,
+        "p84": 4598.9775
       },
       "eccentricity": {
-        "median": 0.741,
-        "err_plus": 0.1111,
-        "err_minus": 0.1111,
-        "p16": 0.6299,
-        "p84": 0.8521
+        "median": 0.9001,
+        "err_plus": 0.0383,
+        "err_minus": 0.089,
+        "p16": 0.8111,
+        "p84": 0.9384
       },
       "a0_mas": {
-        "median": 0.4883,
-        "err_plus": 0.0391,
-        "err_minus": 0.0391,
-        "p16": 0.4492,
-        "p84": 0.5274
+        "median": 10.6173,
+        "err_plus": 10.5021,
+        "err_minus": 5.5773,
+        "p16": 5.04,
+        "p84": 21.1194
       },
       "inclination_deg": {
-        "median": 90.2,
-        "err_plus": 5.412,
-        "err_minus": 5.412,
-        "p16": 84.788,
-        "p84": 95.612
+        "median": 90.4641,
+        "err_plus": 12.6746,
+        "err_minus": 10.2196,
+        "p16": 80.2445,
+        "p84": 103.1388
       },
       "omega_deg": {
         "median": 0.0,
@@ -5681,11 +7200,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 1.71,
-        "err_plus": 0.2052,
-        "err_minus": 0.2052,
-        "p16": 1.5048,
-        "p84": 1.9152
+        "median": 22.3739,
+        "err_plus": 28.4884,
+        "err_minus": 13.9933,
+        "p16": 8.3806,
+        "p84": 50.8623
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5711,23 +7230,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0703,
-        "err_plus": 0.0127,
-        "err_minus": 0.0127,
-        "p16": 0.0576,
-        "p84": 0.083
+        "median": 1.3636,
+        "err_plus": 3.447,
+        "err_minus": 0.8802,
+        "p16": 0.4833,
+        "p84": 4.8106
       },
       "m2_dyn_mjup": {
-        "median": 73.63,
-        "err_plus": 13.2534,
-        "err_minus": 13.2534,
-        "p16": 60.3766,
-        "p84": 86.8834
+        "median": 1428.1157,
+        "err_plus": 3610.2607,
+        "err_minus": 921.8828,
+        "p16": 506.2328,
+        "p84": 5038.3764
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.211,
+          "ebpminrp_gspphot": 0.114,
+          "teff_gspphot": 5976.1,
+          "logg_gspphot": 4.131,
+          "mh_gspphot": -0.56
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.211,
+        "ebpminrp_gspphot": 0.114,
+        "teff_gspphot": 5976.1,
+        "logg_gspphot": 4.131,
+        "mh_gspphot": -0.56
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.036,
+          "h_mag": 10.705,
+          "ks_mag": 10.601
+        },
+        "allwise": {
+          "w1_mag": 10.559,
+          "w2_mag": 10.578
+        },
+        "nir_excess_mag": -0.025,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": -11.59,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/1749222879811685760_joint_fit.png",
-    "corner_figure": "figures/1749222879811685760_joint_corner.png"
+    "corner_figure": "figures/1749222879811685760_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0031",
@@ -5736,9 +7298,9 @@
     "source_id": "1540388203941795712",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 232.7 pc (759 ly) star showing a 78.9-M_Jup astrometric wobble (r = 0.998, dBIC = 522.3) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 2207 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 232.7 pc (759 ly) star with a real astrometric curvature signal (r = 0.998, \u0394BIC_H0 = 522.3), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = +8.9; 4D REML period drifts to P \u2248 4310 d, R\u0302 = 1.29). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 191.304613,
     "dec_deg": 43.139781,
     "g_mag": 12.69,
@@ -5767,42 +7329,42 @@
     },
     "joint_mcmc": {
       "source_id": "1540388203941795712",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 132,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.843,
       "host_mass_err_used_msun": 0.101,
-      "max_rhat": 1.052,
-      "min_ess": 120.0,
-      "converged": true,
+      "max_rhat": 1.2887,
+      "min_ess": 390.1,
+      "converged": false,
       "ast_corr_r": 0.998,
       "period_days": {
-        "median": 2206.882,
-        "err_plus": 264.8258,
-        "err_minus": 264.8258,
-        "p16": 1942.0562,
-        "p84": 2471.7078
+        "median": 4309.8412,
+        "err_plus": 222.3735,
+        "err_minus": 328.1161,
+        "p16": 3981.7251,
+        "p84": 4532.2147
       },
       "eccentricity": {
-        "median": 0.614,
-        "err_plus": 0.0921,
-        "err_minus": 0.0921,
-        "p16": 0.5219,
-        "p84": 0.7061
+        "median": 0.8975,
+        "err_plus": 0.0401,
+        "err_minus": 0.1134,
+        "p16": 0.7841,
+        "p84": 0.9376
       },
       "a0_mas": {
-        "median": 1.1645,
-        "err_plus": 0.0932,
-        "err_minus": 0.0932,
-        "p16": 1.0713,
-        "p84": 1.2577
+        "median": 27.382,
+        "err_plus": 20.0906,
+        "err_minus": 22.4943,
+        "p16": 4.8878,
+        "p84": 47.4727
       },
       "inclination_deg": {
-        "median": 89.8,
-        "err_plus": 5.388,
-        "err_minus": 5.388,
-        "p16": 84.412,
-        "p84": 95.188
+        "median": 90.1678,
+        "err_plus": 2.1934,
+        "err_minus": 1.0593,
+        "p16": 89.1085,
+        "p84": 92.3612
       },
       "omega_deg": {
         "median": 0.0,
@@ -5826,11 +7388,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 1.69,
-        "err_plus": 0.2028,
-        "err_minus": 0.2028,
-        "p16": 1.4872,
-        "p84": 1.8928
+        "median": 36.5314,
+        "err_plus": 36.9382,
+        "err_minus": 30.8059,
+        "p16": 5.7254,
+        "p84": 73.4696
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -5856,23 +7418,66 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0753,
-        "err_plus": 0.0136,
-        "err_minus": 0.0136,
-        "p16": 0.0617,
-        "p84": 0.0889
+        "median": 3.0323,
+        "err_plus": 7.6548,
+        "err_minus": 2.8001,
+        "p16": 0.2322,
+        "p84": 10.6871
       },
       "m2_dyn_mjup": {
-        "median": 78.87,
-        "err_plus": 14.1966,
-        "err_minus": 14.1966,
-        "p16": 64.6734,
-        "p84": 93.0666
+        "median": 3175.887,
+        "err_plus": 8017.2355,
+        "err_minus": 2932.6456,
+        "p16": 243.2414,
+        "p84": 11193.1224
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.041,
+          "ebpminrp_gspphot": 0.022,
+          "teff_gspphot": 4976.0,
+          "logg_gspphot": 4.551,
+          "mh_gspphot": -0.044
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.041,
+        "ebpminrp_gspphot": 0.022,
+        "teff_gspphot": 4976.0,
+        "logg_gspphot": 4.551,
+        "mh_gspphot": -0.044
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.266,
+          "h_mag": 10.846,
+          "ks_mag": 10.743
+        },
+        "allwise": {
+          "w1_mag": 10.711,
+          "w2_mag": 10.76
+        },
+        "nir_excess_mag": -0.02,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": 8.86,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/1540388203941795712_joint_fit.png",
-    "corner_figure": "figures/1540388203941795712_joint_corner.png"
+    "corner_figure": "figures/1540388203941795712_joint_corner.png",
+    "sky_figure": null
   },
   {
     "case_id": "SF-0032",
@@ -5881,9 +7486,9 @@
     "source_id": "1321150842402667776",
     "campaign": "Blind Wave 2",
     "in_dr4_rvs_two_body": false,
-    "category_key": "blind_brown_dwarf",
-    "category_label": "Astrometry-Only Brown Dwarf Candidate",
-    "summary": "Nearby 327.6 pc (1,068 ly) star showing a 80.2-M_Jup astrometric wobble (r = 0.997, dBIC = 783.6) absent from DR4 NSS and RvsTwoBodyOrbit. Astrometry-only fit (P = 1751 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "category_key": "ast_accelerator",
+    "category_label": "Long-Period Astrometric Accelerator (Unclosed Arc)",
+    "summary": "Nearby 327.6 pc (1,068 ly) star with a real astrometric curvature signal (r = 0.997, \u0394BIC_H0 = 783.6), demoted from closed-orbit substellar claims to Long-Period Astrometric Accelerator (\u0394BIC vs polynomial accel = +132.7; 4D REML period drifts to P \u2248 4010 d, R\u0302 = 1.21). Ground-based RV or AO imaging is needed to constrain the outer companion.",
     "ra_deg": 238.279474,
     "dec_deg": 30.739088,
     "g_mag": 13.09,
@@ -5912,42 +7517,42 @@
     },
     "joint_mcmc": {
       "source_id": "1321150842402667776",
-      "sampler": "astrometry_only_emcee",
+      "sampler": "astrometry_only_reml_jitter_emcee_v4",
       "n_ast_transits": 103,
       "n_rv_epochs": 0,
       "host_mass_used_msun": 0.94,
       "host_mass_err_used_msun": 0.113,
-      "max_rhat": 1.826,
-      "min_ess": 120.0,
+      "max_rhat": 1.2118,
+      "min_ess": 619.7,
       "converged": false,
       "ast_corr_r": 0.997,
       "period_days": {
-        "median": 1750.663,
-        "err_plus": 210.0796,
-        "err_minus": 210.0796,
-        "p16": 1540.5834,
-        "p84": 1960.7426
+        "median": 4010.1844,
+        "err_plus": 499.1705,
+        "err_minus": 760.3695,
+        "p16": 3249.8148,
+        "p84": 4509.3549
       },
       "eccentricity": {
-        "median": 0.523,
-        "err_plus": 0.0785,
-        "err_minus": 0.0785,
-        "p16": 0.4445,
-        "p84": 0.6015
+        "median": 0.676,
+        "err_plus": 0.0255,
+        "err_minus": 0.0381,
+        "p16": 0.6379,
+        "p84": 0.7016
       },
       "a0_mas": {
-        "median": 0.6952,
-        "err_plus": 0.0556,
-        "err_minus": 0.0556,
-        "p16": 0.6396,
-        "p84": 0.7508
+        "median": 1.6116,
+        "err_plus": 0.1916,
+        "err_minus": 0.286,
+        "p16": 1.3256,
+        "p84": 1.8031
       },
       "inclination_deg": {
-        "median": 91.3,
-        "err_plus": 5.478,
-        "err_minus": 5.478,
-        "p16": 85.822,
-        "p84": 96.778
+        "median": 91.4417,
+        "err_plus": 1.5904,
+        "err_minus": 1.4339,
+        "p16": 90.0078,
+        "p84": 93.0321
       },
       "omega_deg": {
         "median": 0.0,
@@ -5971,11 +7576,11 @@
         "p84": 0.0
       },
       "k1_ast_kms": {
-        "median": 1.66,
-        "err_plus": 0.1992,
-        "err_minus": 0.1992,
-        "p16": 1.4608,
-        "p84": 1.8592
+        "median": 1.9389,
+        "err_plus": 0.0989,
+        "err_minus": 0.1057,
+        "p16": 1.8332,
+        "p84": 2.0378
       },
       "ast_jitter_mas": {
         "median": 0.0,
@@ -6001,22 +7606,65 @@
       "unconstrained_a0_over_a1": null,
       "ast_rv_tension": false,
       "m2_dyn_msun": {
-        "median": 0.0765,
-        "err_plus": 0.0138,
-        "err_minus": 0.0138,
-        "p16": 0.0627,
-        "p84": 0.0903
+        "median": 0.1029,
+        "err_plus": 0.0081,
+        "err_minus": 0.0088,
+        "p16": 0.0941,
+        "p84": 0.111
       },
       "m2_dyn_mjup": {
-        "median": 80.17,
-        "err_plus": 14.4306,
-        "err_minus": 14.4306,
-        "p16": 65.7394,
-        "p84": 94.6006
+        "median": 107.7744,
+        "err_plus": 8.4941,
+        "err_minus": 9.2611,
+        "p16": 98.5133,
+        "p84": 116.2684
       },
       "posterior_probabilities": null
     },
+    "v4_anti_impostor": {
+      "shahaf": null,
+      "neighbors": {
+        "status": "CLEAN",
+        "passed": true,
+        "n_neighbors_5arcsec": 0,
+        "closest_sep_arcsec": null,
+        "closest_delta_g": null,
+        "neighbors": [],
+        "reasons": [],
+        "gspphot": {
+          "ag_gspphot": 0.104,
+          "ebpminrp_gspphot": 0.055,
+          "teff_gspphot": 5350.5,
+          "logg_gspphot": 4.559,
+          "mh_gspphot": -0.016
+        }
+      },
+      "gspphot": {
+        "ag_gspphot": 0.104,
+        "ebpminrp_gspphot": 0.055,
+        "teff_gspphot": 5350.5,
+        "logg_gspphot": 4.559,
+        "mh_gspphot": -0.016
+      },
+      "sed_and_spectra": {
+        "twomass": {
+          "j_mag": 11.841,
+          "h_mag": 11.455,
+          "ks_mag": 11.385
+        },
+        "allwise": {
+          "w1_mag": 11.329,
+          "w2_mag": 11.378
+        },
+        "nir_excess_mag": -0.1,
+        "nir_excess_flag": false,
+        "archival_spectra": []
+      },
+      "delta_bic_h1_vs_accel": 132.74,
+      "is_closed_orbit": false
+    },
     "fit_figure": "figures/1321150842402667776_joint_fit.png",
-    "corner_figure": "figures/1321150842402667776_joint_corner.png"
+    "corner_figure": "figures/1321150842402667776_joint_corner.png",
+    "sky_figure": null
   }
 ]

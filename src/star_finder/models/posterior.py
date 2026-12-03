@@ -153,20 +153,21 @@ def run_mcmc_posterior(
     pi_al = np.asarray(epochs.parallax_factor_al, dtype=np.float64)
 
     x5 = design_matrix_5param(t_yr, psi, pi_al)
-    inv_s2 = 1.0 / (sigma * sigma)
     eye9 = 1e-11 * np.eye(9)
 
     baseline_yr = max(float(np.ptp(t_yr)), 0.5)
     min_ln_p = math.log(30.0 / JULIAN_YEAR_DAYS)
     max_ln_p = math.log(max(baseline_yr * 2.5, 10.0))
-    max_ecc = 0.90
+    max_ecc = 0.95
 
     def _fit_conditional_linear(
-        p_yr: float, ecc: float, tp_yr: float, irls_iters: int = 4
+        p_yr: float, ecc: float, tp_yr: float, ast_jit: float, irls_iters: int = 3
     ) -> tuple[np.ndarray, np.ndarray, float, float]:
-        """Return (theta9, cov_ti_4x4, ll_student_t, logdet_gram9) via fast Student-t IRLS."""
+        """Return (theta9, cov_ti_4x4, ll_student_t, logdet_gram9) via fast Student-t IRLS with jitter."""
         K = kepler_thiele_innes_columns(t_yr, psi, p_yr, ecc, tp_yr)
         X = np.hstack([x5, K])
+        s_eff = np.sqrt(sigma * sigma + ast_jit * ast_jit)
+        inv_s2 = 1.0 / (s_eff * s_eff)
         w = np.ones_like(y)
         theta = np.zeros(9, dtype=np.float64)
         gram = np.eye(9, dtype=np.float64)
@@ -180,7 +181,7 @@ def run_mcmc_posterior(
             z2 = (resid * resid) * inv_s2
             w = (nu + 1.0) / (nu + z2)
         resid = y - X @ theta
-        ll_t = log_likelihood_student_t(resid, sigma, nu=nu)
+        ll_t = log_likelihood_student_t(resid, s_eff, nu=nu)
         sign, logdet = np.linalg.slogdet(gram)
         if sign <= 0.0:
             return theta, np.eye(4) * 1e-6, -np.inf, 0.0
@@ -188,22 +189,25 @@ def run_mcmc_posterior(
         return theta, cov9[5:9, 5:9], ll_t, float(logdet)
 
     def log_prob(eta: np.ndarray) -> float:
-        ln_p, se_c, se_s = float(eta[0]), float(eta[1]), float(eta[2])
+        ln_p, se_c, se_s, ln_jit = float(eta[0]), float(eta[1]), float(eta[2]), float(eta[3])
         if not (min_ln_p <= ln_p <= max_ln_p):
             return -np.inf
         ecc = se_c * se_c + se_s * se_s
         if ecc >= max_ecc:
             return -np.inf
+        if not (-6.5 <= ln_jit <= 1.5):
+            return -np.inf
         p_yr = math.exp(ln_p)
+        ast_jit = math.exp(ln_jit)
         phase = (math.atan2(se_s, se_c) % (2.0 * math.pi)) / (2.0 * math.pi)
         tp_yr = phase * p_yr
-        _, _, ll_t, logdet = _fit_conditional_linear(p_yr, ecc, tp_yr, irls_iters=4)
+        _, _, ll_t, logdet = _fit_conditional_linear(p_yr, ecc, tp_yr, ast_jit, irls_iters=3)
         if not math.isfinite(ll_t):
             return -np.inf
-        # Laplace-marginalized log-posterior integrating out the 9 linear parameters
-        return float(ll_t - 0.5 * logdet)
+        lp_jit = -0.5 * (ast_jit / 0.50) ** 2
+        return float(ll_t - 0.5 * logdet + lp_jit)
 
-    # Initialize tight Gaussian ball around MAP nonlinear solution
+    # Initialize Gaussian ball around MAP nonlinear solution + small astrometric jitter
     p_yr0 = max(math.exp(min_ln_p) * 1.02, min(math.exp(max_ln_p) * 0.98, init_component.period_days / JULIAN_YEAR_DAYS))
     e0 = min(max(init_component.eccentricity, 0.02), max_ecc - 0.05)
     phi0 = 2.0 * math.pi * ((init_component.tp_yr / p_yr0) % 1.0)
@@ -212,13 +216,14 @@ def run_mcmc_posterior(
             math.log(p_yr0),
             math.sqrt(e0) * math.cos(phi0),
             math.sqrt(e0) * math.sin(phi0),
+            math.log(0.02),
         ],
         dtype=np.float64,
     )
-    scales = np.array([0.005, 0.025, 0.025], dtype=np.float64)
+    scales = np.array([0.008, 0.035, 0.035, 0.45], dtype=np.float64)
 
     rng = np.random.default_rng(seed)
-    ndim = 3
+    ndim = 4
     p0 = np.empty((n_walkers, ndim), dtype=np.float64)
     for w_idx in range(n_walkers):
         for _ in range(50):
@@ -257,7 +262,8 @@ def run_mcmc_posterior(
         p_yr_i = p_days_arr[i] / JULIAN_YEAR_DAYS
         e_i = float(ecc_arr[i])
         ph_i = (math.atan2(flat[i, 2], flat[i, 1]) % (2.0 * math.pi)) / (2.0 * math.pi)
-        theta9, cov_ti, _, _ = _fit_conditional_linear(p_yr_i, e_i, ph_i * p_yr_i, irls_iters=3)
+        jit_i = math.exp(float(flat[i, 3]))
+        theta9, cov_ti, _, _ = _fit_conditional_linear(p_yr_i, e_i, ph_i * p_yr_i, jit_i, irls_iters=3)
         # Ensure positive semi-definite symmetric covariance for multivariate normal draw
         cov_sym = 0.5 * (cov_ti + cov_ti.T) + 1e-12 * np.eye(4)
         ti_draw = rng.multivariate_normal(theta9[5:9], cov_sym)

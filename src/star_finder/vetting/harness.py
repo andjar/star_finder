@@ -21,6 +21,7 @@ class HarnessConfig:
     try_two_planet: bool = True
     min_delta_bic_student: float = 20.0
     min_delta_bic_vs_scan: float = 15.0
+    min_delta_bic_vs_accel: float = 15.0
     min_jackknife_delta_ll: float = 10.0
     max_fap: float = 0.015
     min_holdout_delta_ll: float = 1.0
@@ -90,7 +91,17 @@ class VettingHarness:
                 final_class = CandidateClass.REJECTED
             tier = "REJECTED"
         else:
-            final_class = candidate_class
+            # Closed-orbit anti-impostor check: if H1 fails to beat polynomial acceleration
+            # (H_acc7 / H_acc9) by min_delta_bic_vs_accel, demote to LONG_PERIOD_ACCELERATOR!
+            bic_acc_best = min(comparison.h_acc7.bic_student_t, comparison.h_acc9.bic_student_t)
+            dbic_vs_acc = bic_acc_best - comparison.h1_kepler.bic_student_t
+            if (
+                candidate_class in (CandidateClass.EXOPLANET_CANDIDATE, CandidateClass.BROWN_DWARF_CANDIDATE)
+                and dbic_vs_acc < cfg.min_delta_bic_vs_accel
+            ):
+                final_class = CandidateClass.LONG_PERIOD_ACCELERATOR
+            else:
+                final_class = candidate_class
             if comparison.delta_bic_h1_vs_h0 >= 60.0 and (g2.metrics.get("empirical_fap", 1.0) <= 0.01):
                 tier = "GOLD"
             elif comparison.delta_bic_h1_vs_h0 >= 35.0:

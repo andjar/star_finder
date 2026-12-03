@@ -38,12 +38,14 @@ def test_site_build_links_assets_and_disclosures() -> None:
         assert (out_dir / c["fit_figure"]).exists(), f"Missing fit figure: {c['fit_figure']}"
         assert (out_dir / c["corner_figure"]).exists(), f"Missing corner figure: {c['corner_figure']}"
 
-    # Verify calibrated v3 physical bounds & benchmarks
+    # Verify calibrated v3/v4 physical bounds, Shahaf triage, sky dossiers & benchmarks
     for c in cases:
         if c.get("evidence_tier") == "dual_ast_rvs":
             jm = c["joint_mcmc"]
             assert jm["dilution_a0_over_a1"]["median"] <= 1.0, f"Unphysical f_phot > 1 on {c['source_id']}"
             assert jm.get("posterior_probabilities") is not None, f"Missing posterior_probabilities on {c['source_id']}"
+            assert c.get("sky_figure") and (out_dir / c["sky_figure"]).exists(), f"Missing 2D sky dossier figure on {c['source_id']}"
+            assert (c.get("v4_anti_impostor") or {}).get("shahaf") is not None, f"Missing Shahaf triage on {c['source_id']}"
     assert (out_dir / "figures" / "dr4_official_orbit_benchmark.png").exists()
     assert (out_dir / "figures" / "injection_recovery_calibration.png").exists()
 

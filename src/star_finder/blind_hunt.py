@@ -172,10 +172,11 @@ def run_blind_astrometry_hunt(
         try_two_planet=False,
         min_delta_bic_student=45.0,
         min_delta_bic_vs_scan=25.0,
+        min_delta_bic_vs_accel=15.0,
         min_jackknife_delta_ll=15.0,
         max_fap=0.008,
         min_holdout_delta_ll=2.0,
-        max_cmd_overluminosity_mag=0.65,
+        max_cmd_overluminosity_mag=0.32,
     )
 
     ep_cols = [

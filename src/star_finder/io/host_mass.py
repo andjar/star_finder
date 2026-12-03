@@ -36,36 +36,59 @@ def estimate_host_mass_from_gaia(
     parallax_mas: float,
     bp_rp: float,
     parallax_error_mas: float = 0.05,
+    ag_gspphot: float | None = None,
+    ebpminrp_gspphot: float | None = None,
+    logg_gspphot: float | None = None,
+    mass_flame: float | None = None,
 ) -> HostMassEstimate:
-    """Estimate primary star mass (M_sun) and 1-sigma uncertainty from Gaia DR4 photometry & parallax.
+    """Estimate primary star mass (M_sun) and 1-sigma uncertainty from Gaia photometry,
+    optional GSP-Phot extinction/logg, and optional FLAME mass.
 
-    Returns conservative mass uncertainties (~8% on main sequence, ~25% for red giants where
-    isochrone degeneracy is wider without spectroscopy).
+    De-reddens M_G and BP-RP when ag_gspphot / ebpminrp_gspphot are supplied, detects
+    subgiants (logg < 4.0) and red giants, and propagates conservative systematic floors.
     """
-    mg = absolute_g_mag(phot_g_mean_mag, parallax_mas)
-    mg_ms = expected_main_sequence_mg(bp_rp)
+    ag = max(0.0, float(ag_gspphot)) if ag_gspphot is not None else 0.0
+    ebr = max(0.0, float(ebpminrp_gspphot)) if ebpminrp_gspphot is not None else 0.0
+    mg = absolute_g_mag(phot_g_mean_mag, parallax_mas) - ag
+    bprp_0 = bp_rp - ebr
+    mg_ms = expected_main_sequence_mg(bprp_0)
     delta_mg = mg_ms - mg  # > 0 means brighter than MS
 
-    # Evolutionary classification on Gaia CMD
-    if mg > 10.0 and bp_rp < 1.2:
-        # White dwarf cooling sequence
-        return HostMassEstimate(mass_msun=0.60, mass_err_msun=0.10, m_g=mg, evolutionary_stage="WHITE_DWARF")
+    # If Gaia FLAME spectroscopic/isochrone mass is explicitly provided and physical, prefer it
+    if mass_flame is not None and 0.15 <= float(mass_flame) <= 8.0:
+        mf = float(mass_flame)
+        stage = "GIANT" if (mg < 2.5 and bprp_0 > 0.95) else ("SUBGIANT" if (logg_gspphot is not None and logg_gspphot < 4.0) else "MAIN_SEQUENCE")
+        return HostMassEstimate(
+            mass_msun=round(mf, 4),
+            mass_err_msun=round(max(0.10 * mf, 0.03), 4),
+            m_g=round(mg, 3),
+            evolutionary_stage=stage,
+        )
 
-    if mg < 2.5 and bp_rp > 0.95:
-        # Red giant branch (typical field giant mass ~1.0-1.5 M_sun; Gaia BH2/BH3-like hosts)
-        return HostMassEstimate(mass_msun=1.15, mass_err_msun=0.30, m_g=mg, evolutionary_stage="GIANT")
+    # Evolutionary classification on de-reddened Gaia CMD
+    if mg > 10.0 and bprp_0 < 1.2:
+        return HostMassEstimate(mass_msun=0.60, mass_err_msun=0.10, m_g=round(mg, 3), evolutionary_stage="WHITE_DWARF")
 
-    # Main-sequence mass via M_G interpolation (robust against small color reddening for nearby stars)
+    if mg < 2.5 and bprp_0 > 0.95:
+        return HostMassEstimate(mass_msun=1.15, mass_err_msun=0.30, m_g=round(mg, 3), evolutionary_stage="GIANT")
+
+    # Main-sequence mass via de-reddened M_G,0 interpolation
     mass = float(np.interp(mg, _MS_MG_GRID, _MS_MASS_GRID))
-    # Propagate parallax error into M_G error + 7% intrinsic M-L scatter
     rel_plx_err = parallax_error_mas / max(parallax_mas, 1e-6)
     dm_g = (5.0 / math.log(10.0)) * rel_plx_err
     m_plus = float(np.interp(mg - dm_g, _MS_MG_GRID, _MS_MASS_GRID))
     m_minus = float(np.interp(mg + dm_g, _MS_MG_GRID, _MS_MASS_GRID))
     plx_mass_err = 0.5 * abs(m_plus - m_minus)
 
-    stage = "MAIN_SEQUENCE" if abs(delta_mg) <= 1.2 else "SUBDWARF_OR_OUTLIER"
-    rel_floor = 0.08 if stage == "MAIN_SEQUENCE" else 0.18
+    if logg_gspphot is not None and logg_gspphot < 4.0 and mg < 4.5:
+        stage = "SUBGIANT"
+        rel_floor = 0.15
+    elif abs(delta_mg) <= 1.2:
+        stage = "MAIN_SEQUENCE"
+        rel_floor = 0.08 if ag_gspphot is not None else 0.11
+    else:
+        stage = "SUBDWARF_OR_OUTLIER"
+        rel_floor = 0.18
     mass_err = float(math.hypot(plx_mass_err, rel_floor * mass))
     return HostMassEstimate(
         mass_msun=round(mass, 4),

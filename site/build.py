@@ -39,6 +39,7 @@ CAT_COLORS = {
     "vlm_binary": "#0f766e",
     "edge_on_binary": "#475569",
     "provisional": "#64748b",
+    "ast_accelerator": "#b45309",
     "blind_exoplanet": "#0f766e",
     "blind_brown_dwarf": "#b45309",
 }
@@ -476,7 +477,7 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
       var c = el.getAttribute('data-cat');
       var match = (curCat === 'all') || (c === curCat) ||
                   (curCat === 'substellar' && (c === 'brown_dwarf' || c === 'vlm_binary' || c === 'edge_on_binary')) ||
-                  (curCat === 'ast_only' && (c === 'blind_exoplanet' || c === 'blind_brown_dwarf'));
+                  (curCat === 'ast_only' && (c === 'ast_accelerator' || c === 'blind_exoplanet' || c === 'blind_brown_dwarf'));
       el.style.display = match ? '' : 'none';
       if (match) shown++;
     });
@@ -514,7 +515,7 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
     n_uv = sum(1 for c in cases if c["category_key"] == "uv_wd")
     n_sub = sum(1 for c in cases if c["category_key"] in ("brown_dwarf", "vlm_binary", "edge_on_binary"))
     n_prov = sum(1 for c in cases if c["category_key"] == "provisional")
-    n_ast = sum(1 for c in cases if c["category_key"] in ("blind_exoplanet", "blind_brown_dwarf"))
+    n_ast = sum(1 for c in cases if c["category_key"] in ("ast_accelerator", "blind_exoplanet", "blind_brown_dwarf"))
 
     body = f"""
 <div style="padding-top:1.8rem;">
@@ -535,7 +536,7 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
     <button class="filter-btn" data-filter-cat onclick="setCat('uv_wd', this)">UV-Excess WD ({n_uv})</button>
     <button class="filter-btn" data-filter-cat onclick="setCat('substellar', this)">Dual Substellar / VLM ({n_sub})</button>
     <button class="filter-btn" data-filter-cat onclick="setCat('provisional', this)">Provisional ({n_prov})</button>
-    <button class="filter-btn" data-filter-cat onclick="setCat('ast_only', this)">Astrometry-Only ({n_ast})</button>
+    <button class="filter-btn" data-filter-cat onclick="setCat('ast_only', this)">Astrometric Accelerators ({n_ast})</button>
   </div>
 
   <div class="filter-bar" style="margin-top:-0.5rem;">
@@ -634,6 +635,51 @@ def build_case_page(c: dict[str, Any], summary: dict[str, Any]) -> str:
         ("MCMC convergence (split-R̂ & ESS)", "PASS" if rhat_pass else "NOTE", f"R̂ = {jm['max_rhat']:.3f} (ESS = {jm['min_ess']:.0f})", f"R̂ ≤ {rhat_cut:.2f}", "Strictly converged chain" if rhat_pass else "Provisional fit: chain did not yet reach R̂ ≤ 1.06"),
         ("Independent NASA TESS photometry", "PASS" if tess_v == "flat" else "INFO", "Detrended flat" if tess_v == "flat" else "Not yet audited / no LC", "No inner eclipse", c["tess"]["note"]),
     ]
+
+    v4_ai = c.get("v4_anti_impostor") or {}
+    sh = v4_ai.get("shahaf") or {}
+    nb = v4_ai.get("neighbors") or {}
+    gsp = v4_ai.get("gspphot") or {}
+    sed = v4_ai.get("sed_and_spectra") or {}
+    if sh.get("shahaf_class"):
+        sh_cls = sh["shahaf_class"]
+        p_iii = float(sh.get("p_class_iii") or 0.0) * 100.0
+        sh_stat = "PASS" if sh_cls == "CLASS_III_COMPACT_ONLY" else ("NOTE" if sh_cls == "CLASS_II_TRIPLE_POSSIBLE" else "INFO")
+        checks.append((
+            "Shahaf (2019) triple-star exclusion",
+            sh_stat,
+            f"{sh_cls.replace('_', ' ')} (P_III={p_iii:.0f}%)",
+            "P_III ≥ 50%",
+            f"f_obs={sh.get('f_phot_obs_median', 0):.2f} vs equal-mass MS triple f_min={sh.get('f_triple_ms_max', 0):.2f}",
+        ))
+    if nb.get("neighbor_veto_flag"):
+        nflag = nb["neighbor_veto_flag"]
+        checks.append((
+            'Gaia 5" optical neighbor blending',
+            "PASS" if nflag == "CLEAN" else "NOTE",
+            f"{nflag} ({nb.get('n_neighbors_5arcsec', 0)} neighbors)",
+            "CLEAN (ΔG > 4)",
+            f"Max flux contamination = {float(nb.get('max_flux_contamination') or 0)*100:.2f}%" + (f" · A_G={gsp['ag_gspphot']:.2f} mag" if gsp.get("ag_gspphot") is not None else ""),
+        ))
+    if sed.get("nir_excess_mag") is not None or sed.get("archival_spectra"):
+        nir = sed.get("nir_excess_mag")
+        specs = sed.get("archival_spectra") or []
+        checks.append((
+            "2MASS/WISE NIR excess & archival spectra",
+            "PASS" if (nir is None or nir <= 0.30) else "NOTE",
+            f"Δ(G-Ks)0 = {nir:+.2f} mag" if nir is not None else "No 2MASS match",
+            "≤ +0.30 mag",
+            (f"Archival spectra: {', '.join(specs)}" if specs else "No APOGEE/LAMOST/GALAH spectra; 2MASS/WISE SED clean"),
+        ))
+    if is_ast_only and v4_ai.get("delta_bic_h1_vs_accel") is not None:
+        db_acc = float(v4_ai["delta_bic_h1_vs_accel"])
+        checks.append((
+            "Closed-orbit gate (H1 vs 7/9-param accel)",
+            "PASS" if db_acc >= 15.0 else "NOTE",
+            f"ΔBIC_acc = {db_acc:+.1f}",
+            "≥ +15.0",
+            "Demoted to Long-Period Astrometric Accelerator when ΔBIC_acc < 15 or R̂ > 1.10",
+        ))
 
     check_rows_html = []
     for name, status, val, cut, note in checks:
@@ -801,6 +847,8 @@ window.switchFig = function(id, btn) {
     {cat_pill(c['category_key'], c['category_label'])}
     <span class="pill mono">{esc(c['case_id'])}</span>
     {'<span class="pill pill-amber">Astrometry-Only Tier</span>' if is_ast_only else '<span class="pill pill-pass">Dual Astrometry + RVS</span>'}
+    {'<span class="pill pill-pass">Shahaf Class III (Triple-Proof)</span>' if sh.get('shahaf_class') == 'CLASS_III_COMPACT_ONLY' else ''}
+    {'<span class="pill pill-amber">Shahaf Class II (Triple Possible)</span>' if sh.get('shahaf_class') == 'CLASS_II_TRIPLE_POSSIBLE' else ''}
     {'<span class="pill pill-pass">TESS flat</span>' if tess_v == 'flat' else ''}
     {'<span class="pill pill-violet">GALEX UV excess</span>' if c['galex_uv_excess'] else ''}
     {'<span class="pill pill-blue">Blind Track B</span>' if c['campaign'] in ('Blind Wave 1', 'Blind Wave 2') else ''}
@@ -830,11 +878,20 @@ window.switchFig = function(id, btn) {
 
     <div class="card">
       <div class="tab-bar">
-        <button class="tab-btn active" type="button" onclick="switchFig('tab-fit', this)">{'Astrometric Orbit Fit' if is_ast_only else 'Joint 3D Orbit Fit'}</button>
+        {f'<button class="tab-btn active" type="button" onclick="switchFig(\'tab-sky2d\', this)">2D Sky Orbit &amp; Shahaf</button>' if c.get('sky_figure') else ''}
+        <button class="tab-btn {'' if c.get('sky_figure') else 'active'}" type="button" onclick="switchFig('tab-fit', this)">{'Astrometric Orbit Fit' if is_ast_only else 'Joint 3D Orbit Fit'}</button>
         <button class="tab-btn" type="button" onclick="switchFig('tab-corner', this)">MCMC Corner Plot</button>
         <button class="tab-btn" type="button" onclick="switchFig('tab-sky', this)">Optical Sky Plate (DSS2)</button>
       </div>
-      <div id="tab-fit" class="tab-panel active">
+      {f'''<div id="tab-sky2d" class="tab-panel active">
+        <div class="fig-box">
+          <img src="../../{esc(c['sky_figure'])}" alt="2D sky-plane orbit and Shahaf triple exclusion for Gaia DR4 {esc(sid)}">
+        </div>
+        <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--muted);">
+          4-panel publication dossier: (a) 2D sky-plane photocenter orbit with Gaia 1D AL scan segments; (b) phase-folded RVS velocities; (c) Shahaf (2019) MS-triple exclusion diagram; (d) de-reddened Gaia CMD &amp; anti-impostor vetting card.
+        </p>
+      </div>''' if c.get('sky_figure') else ''}
+      <div id="tab-fit" class="tab-panel {'' if c.get('sky_figure') else 'active'}">
         <div class="fig-box">
           <img src="../../{esc(c['fit_figure'])}" alt="Orbit fit for Gaia DR4 {esc(sid)}">
         </div>
@@ -965,6 +1022,31 @@ def build_methodology(summary: dict[str, Any]) -> str:
     ba = vb.get("benchmark_a") or {}
     ba_rows_data = vb.get("benchmark_a_sample_rows") or []
     bb = vb.get("benchmark_b") or {}
+    wedges = summary.get("v4_wedges") or {}
+    w1 = wedges.get("wedge1_rv_locked") or {}
+    w2 = wedges.get("wedge2_nss_residual") or {}
+    w1_rows = "".join(
+        f"<tr><td><strong>{esc(d['pl_name'])}</strong></td><td class='mono'>{esc(d['source_id'])}</td>"
+        f"<td class='mono'>{d['period_days']:.1f} d</td><td class='mono'>{d['m2_sini_mjup']:.2f} M<sub>J</sub></td>"
+        f"<td class='mono'>{d['inclination_deg']:.1f}° (+{d['inclination_plus']:.1f}/-{d['inclination_minus']:.1f})</td>"
+        f"<td class='mono'><strong>{d['m2_true_mjup']:.2f} M<sub>J</sub></strong></td>"
+        f"<td class='mono'>{d['delta_bic_vs_h0']:+.1f}</td><td class='mono'>{d['empirical_fap']:.4f}</td>"
+        f"<td class='mono'>{d['max_rhat']:.3f}</td><td><span class='pill pill-pass'>{esc(d.get('neighbor_veto', 'CLEAN'))}</span></td></tr>"
+        for d in (w1.get("detections") or [])
+    )
+    w1_figs = "".join(
+        f"""<div class="card"><h4 style="margin:0 0 0.4rem;">{esc(d['pl_name'])} (Gaia DR4 {esc(d['source_id'])})</h4>
+        <div class="fig-box"><img src="../{esc(d['sky_figure'])}" alt="2D sky orbit for {esc(d['pl_name'])}" loading="lazy"></div>
+        <p style="margin:0.45rem 0 0;font-size:0.82rem;color:var(--muted);">P = {d['period_days']:.1f} d · i = {d['inclination_deg']:.1f}° · M<sub>2,true</sub> = {d['m2_true_mjup']:.2f} M<sub>J</sub> (M sin i = {d['m2_sini_mjup']:.2f} M<sub>J</sub>) · ΔBIC = {d['delta_bic_vs_h0']:+.1f} · FAP = {d['empirical_fap']:.4f}</p></div>"""
+        for d in (w1.get("detections") or [])[:4] if d.get("sky_figure")
+    )
+    w2_rows = "".join(
+        f"<tr><td class='mono'>{esc(d['source_id'])}</td><td class='mono'>G={d['g_mag']:.2f} · {d['dist_pc']:.1f} pc</td>"
+        f"<td class='mono'>{d['orbit1_period_days']:.1f} d</td><td class='mono'><strong>{d['orbit2_period_days']:.1f} d</strong></td>"
+        f"<td class='mono'>{d['orbit2_a0_mas']:.3f} mas</td><td class='mono'><strong>{d['orbit2_m2_min_mjup']:.1f} M<sub>J</sub></strong></td>"
+        f"<td class='mono'>{d['delta_bic_h2_vs_h1']:+.1f}</td><td class='mono'>{d['empirical_fap']:.4f}</td></tr>"
+        for d in (w2.get("detections") or [])
+    )
 
     bench_a_rows = "".join(
         f"<tr><td class='mono'>{esc(r['source_id'])}</td><td class='mono'>{r['g_mag']:.2f}</td>"
@@ -1049,7 +1131,36 @@ def build_methodology(summary: dict[str, Any]) -> str:
     </div>
   </details>
 
-  <h2 id="exclusions">3. Exhaustive DR4 Audit &amp; Excluded Systems</h2>
+  <h2 id="wedges">3. Competitive Discovery Wedges (v4.0)</h2>
+  <p style="color:var(--muted);">
+    Beyond single-star blind sweeps, v4.0 deploys two targeted statistical wedges on raw Gaia DR4 epoch astrometry that exploit
+    high-leverage priors absent from Gaia's blind single-orbit pipeline:
+  </p>
+  <h3>Wedge 1 — RV-Locked 3D Astrometric Masses for Published RV-Only Exoplanets</h3>
+  <p style="color:var(--muted);font-size:0.92rem;">
+    Screened <strong>{w1.get('n_screened', 0)}</strong> published RV-only <span class="mono">M sin i</span> exoplanets/BDs absent from DR4
+    <span class="mono">NssTwoBodyOrbit</span>/<span class="mono">Supp</span> and <span class="mono">GaiaExoplanetCandidates</span>
+    (skipping {w1.get('n_skipped_already_in_dr4_nss', 0)} already in DR4 NSS), locking <span class="mono">(P, e, T_p, ω, K1)</span>
+    to fit only <span class="mono">(i, Ω, σ_jit)</span> with 120-trial scan-law permutation FAP: <strong>{w1.get('n_detected', 0)}</strong> statistically significant 3D detections.
+  </p>
+  {f'''<div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Planet</th><th>Gaia DR4 ID</th><th>P</th><th>M sin i</th><th>Inclination i</th><th>True M<sub>2</sub></th><th>ΔBIC</th><th>FAP</th><th>R̂</th><th>5" Veto</th></tr></thead>
+    <tbody>{w1_rows}</tbody>
+  </table></div>
+  <div class="grid-2" style="margin-top:0.9rem;">{w1_figs}</div>''' if w1_rows else '<p class="muted">No Wedge 1 detections exported yet.</p>'}
+
+  <h3 style="margin-top:1.4rem;">Wedge 2 — Multi-Companion Residual Hunting Inside High-TUWE DR4 NssTwoBodyOrbit Stars</h3>
+  <p style="color:var(--muted);font-size:0.92rem;">
+    Screened <strong>{w2.get('n_screened', 0)}</strong> high-RUWE/TUWE Gaia DR4 <span class="mono">NssTwoBodyOrbit</span> stars absent from
+    <span class="mono">NssMultipleOrbits</span> by subtracting the published orbit and fitting a simultaneous 2-Keplerian model:
+    <strong>{w2.get('n_detected', 0)}</strong> statistically significant 2nd-companion candidate(s).
+  </p>
+  {f'''<div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Gaia DR4 ID</th><th>Host</th><th>Published DR4 P<sub>1</sub></th><th>New P<sub>2</sub></th><th>a<sub>0,2</sub></th><th>M<sub>2,min</sub></th><th>ΔBIC (H2 vs H1)</th><th>FAP</th></tr></thead>
+    <tbody>{w2_rows}</tbody>
+  </table></div>''' if w2_rows else '<p class="muted">No Wedge 2 detections exported yet.</p>'}
+
+  <h2 id="exclusions">4. Exhaustive DR4 Audit &amp; Excluded Systems</h2>
   <p style="color:var(--muted);">
     Every target on this site was audited via paginated S3 listings (zero <span class="mono">max_keys=10</span> cap), full-column PyArrow reads
     (zero row-group pruning and zero pandas <span class="mono">iterrows()</span> float64 corruption), and mandatory per-target positive controls
@@ -1064,7 +1175,7 @@ def build_methodology(summary: dict[str, Any]) -> str:
     </table>
   </div>
 
-  <h2>4. AI-Assisted Development Disclosure (Google Neon)</h2>
+  <h2>5. AI-Assisted Development Disclosure (Google Neon)</h2>
   <div class="callout">
     <p style="margin:0;font-size:0.94rem;">
       In the spirit of full scientific transparency, this independent spare-time project explicitly declares the use of
