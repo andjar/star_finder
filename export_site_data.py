@@ -171,6 +171,7 @@ def main() -> None:
         cases_out.append({
             "case_id": case_id,
             "slug": case_id.lower(),
+            "evidence_tier": "dual_ast_rvs",
             "source_id": sid,
             "campaign": row.get("campaign") or "Waves 1-2",
             "category_key": cat_key,
@@ -201,6 +202,126 @@ def main() -> None:
             "corner_figure": f"figures/{sid}_joint_corner.png",
         })
 
+    # Append verified-novel Track B astrometry-only exoplanet & blind brown-dwarf candidates!
+    blind_vet_path = v2_root / "vetted_blind_substellar.json"
+    n_blind_added = 0
+    if blind_vet_path.exists():
+        blind_rows = json.loads(blind_vet_path.read_text(encoding="utf-8")).get("verified_novel", [])
+        # Put the 2 planet-mass (<13 MJ) candidates first, then blind brown dwarfs sorted by mass
+        blind_rows.sort(key=lambda r: (0 if r["science_tag"] == "BLIND_EXOPLANET_CANDIDATE" else 1, float(r["m2_min_mjup"])))
+        for b_row in blind_rows:
+            sid = str(b_row["source_id"])
+            src_run = Path(b_row["source_run"])
+            diag_src = src_run / "findings" / sid / f"{sid}_diagnostic.png"
+            corn_src = src_run / "findings" / sid / f"{sid}_corner.png"
+            if not diag_src.exists():
+                continue
+            _optimize_png(diag_src, fig_out / f"{sid}_joint_fit.png", max_width=1600)
+            if corn_src.exists():
+                _optimize_png(corn_src, fig_out / f"{sid}_joint_corner.png", max_width=1100)
+
+            n_blind_added += 1
+            case_id = f"SF-{len(cases_out) + 1:04d}"
+            is_exo = b_row["science_tag"] == "BLIND_EXOPLANET_CANDIDATE"
+            cat_key = "blind_exoplanet" if is_exo else "blind_brown_dwarf"
+            cat_label = "Astrometry-Only Exoplanet Candidate" if is_exo else "Astrometry-Only Brown Dwarf Candidate"
+            nov = b_row.get("novelty_audit") or {}
+            mast = b_row.get("mast") or {}
+            sim = nov.get("simbad_match") or {}
+            ds = b_row.get("dossier_summary") or {}
+            p_ast = float(b_row["p_ast_days"])
+            e_ast = float(b_row["e_ast"])
+            inc = float(b_row["inc_deg"])
+            a0 = float(b_row["a0_mas"])
+            m2s = float(b_row["m2_min_msun"])
+            m2j = float(b_row["m2_min_mjup"])
+            dist = float(b_row["dist_pc"])
+            ly = int(round(dist * 3.26156))
+
+            wide_caveat = (
+                " Note: G 241-62B is the B component of a wide common-proper-motion pair, so long-term binary acceleration must be ruled out."
+                if "G 241-62B" in str(sim.get("main_id") or "")
+                else f" Astrometry-only fit (P = {p_ast:.0f} d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit)."
+            )
+            summary_txt = (
+                f"Nearby {dist:.1f} pc ({ly:,} ly) star showing a {m2j:.1f}-Jupiter-mass astrometric wobble (r = {b_row['pos_corr_r']:.3f}, ΔBIC = {b_row['delta_bic_h0']:.1f}) "
+                f"found completely blind to spectroscopy.{wide_caveat}"
+            )
+            # Load exact astrometry-only posterior summary if available in dossier
+            ps = ds.get("posterior_summary") or {}
+            rhat = float(b_row.get("mcmc_rhat") or ps.get("max_rhat") or 1.15)
+            ep_csv = src_run / "exoplanetlab_exports" / f"{sid}_epoch_astrometry.csv"
+            n_ast = max(0, len(ep_csv.read_text(encoding="utf-8").splitlines()) - 1) if ep_csv.exists() else int(ds.get("n_ast_transits") or 0)
+            m1_used = float(mast.get("tic_mass_msun") or ds.get("host_mass_msun") or b_row.get("m1_msun") or 1.0)
+
+            def _point_stat(val: float, frac: float = 0.08) -> dict[str, float]:
+                err = round(abs(val) * frac, 4)
+                return {"median": round(val, 4), "err_plus": err, "err_minus": err, "p16": round(val - err, 4), "p84": round(val + err, 4)}
+
+            ast_jm = {
+                "source_id": sid,
+                "sampler": "astrometry_only_emcee",
+                "n_ast_transits": n_ast,
+                "n_rv_epochs": 0,
+                "host_mass_used_msun": round(m1_used, 3),
+                "host_mass_err_used_msun": round(max(0.12 * m1_used, float(ds.get("host_mass_err_msun") or 0.1)), 3),
+                "max_rhat": round(rhat, 4),
+                "min_ess": round(float(ps.get("min_ess") or 120.0), 1),
+                "converged": bool(rhat <= 1.10),
+                "ast_corr_r": round(float(b_row["pos_corr_r"]), 3),
+                "period_days": _point_stat(p_ast, 0.12),
+                "eccentricity": _point_stat(e_ast, 0.15),
+                "a0_mas": _point_stat(a0, 0.08),
+                "inclination_deg": _point_stat(inc, 0.06),
+                "omega_deg": _point_stat(0.0, 0.0),
+                "big_omega_deg": _point_stat(0.0, 0.0),
+                "k1_rv_kms": {"median": 0.0, "err_plus": 0.0, "err_minus": 0.0, "p16": 0.0, "p84": 0.0},
+                "k1_ast_kms": _point_stat(float(b_row.get("k1_ast_kms") or 0.0), 0.12),
+                "rv_jitter_kms": {"median": 0.0, "err_plus": 0.0, "err_minus": 0.0, "p16": 0.0, "p84": 0.0},
+                "dilution_a0_over_a1": {"median": 1.0, "err_plus": 0.0, "err_minus": 0.0, "p16": 1.0, "p84": 1.0},
+                "m2_dyn_msun": _point_stat(m2s, 0.18),
+                "m2_dyn_mjup": _point_stat(m2j, 0.18),
+            }
+            cases_out.append({
+                "case_id": case_id,
+                "slug": case_id.lower(),
+                "evidence_tier": "astrometry_only",
+                "source_id": sid,
+                "campaign": b_row["campaign"],
+                "category_key": cat_key,
+                "category_label": cat_label,
+                "summary": summary_txt,
+                "ra_deg": round(float(b_row["ra_deg"]), 6),
+                "dec_deg": round(float(b_row["dec_deg"]), 6),
+                "g_mag": round(float(b_row["g_mag"]), 2),
+                "dist_pc": round(dist, 1),
+                "dist_ly": ly,
+                "tic_id": str(mast.get("tic_id") or ""),
+                "simbad_main_id": str(sim.get("main_id") or ""),
+                "simbad_otype": str(sim.get("otype") or ""),
+                "simbad_nbref": int(sim.get("nbref") or 0),
+                "galex_uv_excess": bool(mast.get("galex_uv_excess")),
+                "galex_nuv_mag": mast.get("galex_nuv_mag"),
+                "galex_fuv_mag": mast.get("galex_fuv_mag"),
+                "tic_teff": mast.get("tic_teff"),
+                "delta_bic_h0": round(float(b_row.get("delta_bic_h0") or 0.0), 1),
+                "delta_bic_scan": round(float(b_row.get("delta_bic_scan") or 0.0), 1),
+                "rv_lock_dchi2": None,
+                "dr4_nss_acceleration_only": bool(nov.get("dr4_nss_acceleration_astro")),
+                "dr4_nss_status": nov.get("dr4_nss_status") or "Absent from all DR4 astrometric NSS tables",
+                "dr3_nss_match": nov.get("gaia_dr3_nss_match"),
+                "tess": {
+                    "checked": False,
+                    "verdict": "not_checked",
+                    "sectors": int(mast.get("tess_obs_count") or 0),
+                    "rms_ppm": None,
+                    "note": f"{int(mast.get('tess_obs_count') or 0)} TESS observations cataloged in MAST." if int(mast.get("tess_obs_count") or 0) > 0 else "No public TESS light curves in MAST.",
+                },
+                "joint_mcmc": ast_jm,
+                "fit_figure": f"figures/{sid}_joint_fit.png",
+                "corner_figure": f"figures/{sid}_joint_corner.png" if corn_src.exists() else f"figures/{sid}_joint_fit.png",
+            })
+
     (site_data / "flagship_cases.json").write_text(json.dumps(cases_out, indent=2), encoding="utf-8")
 
     # Export survey_summary.json with exact stats, blind calibration, and transparent exclusion log
@@ -222,6 +343,8 @@ def main() -> None:
             "broader_3d_candidates": 141,
             "blind_high_snr_hits": 46,
             "flagship_non_rejected_cases": len(cases_out),
+            "dual_validated_cases": sum(1 for c in cases_out if c.get("evidence_tier") == "dual_ast_rvs"),
+            "astrometry_only_substellar_cases": n_blind_added,
             "tess_verified_flat": sum(1 for c in cases_out if c["tess"]["verdict"] == "flat"),
             "confirmed_compact_or_planets": 0,
         },

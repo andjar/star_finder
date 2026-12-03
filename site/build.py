@@ -38,6 +38,8 @@ CAT_COLORS = {
     "brown_dwarf": "#d98a00",
     "vlm_binary": "#0f766e",
     "edge_on_binary": "#475569",
+    "blind_exoplanet": "#0f766e",
+    "blind_brown_dwarf": "#b45309",
 }
 
 
@@ -69,6 +71,8 @@ def cat_pill(cat_key: str, cat_label: str) -> str:
         "brown_dwarf": "pill-amber",
         "vlm_binary": "pill-amber",
         "edge_on_binary": "pill",
+        "blind_exoplanet": "pill-pass",
+        "blind_brown_dwarf": "pill-amber",
     }
     return f'<span class="pill {cls_map.get(cat_key, "pill")}">{esc(cat_label)}</span>'
 
@@ -220,12 +224,13 @@ def skymap_svg(cases: list[dict[str, Any]], rel_root: str) -> str:
 
     return f"""<div class="skymap-wrap">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
-    <div><strong>Where the 23 non-rejected cases lie on the sky (ICRS RA / Dec)</strong></div>
+    <div><strong>Where the {len(cases)} non-rejected cases lie on the sky (ICRS RA / Dec)</strong></div>
     <div class="pill-row">
       <span class="pill pill-fail">Dark Compact</span>
       <span class="pill pill-blue">Massive Dark WD</span>
       <span class="pill pill-violet">UV-Excess WD</span>
       <span class="pill pill-amber">Brown Dwarf / VLM</span>
+      <span class="pill pill-pass">Astrometry-Only Exoplanet</span>
     </div>
   </div>
   <svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Sky map of 23 verified-novel Gaia DR4 systems">
@@ -279,11 +284,12 @@ def build_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> str:
 <section class="hero">
   <div>
     <div class="eyebrow">AN OPEN GAIA DR4 RESEARCH RECORD</div>
-    <h1>Simultaneous 3D orbits for 23 uncataloged dark companions in Gaia DR4</h1>
+    <h1>3D orbits for {st['flagship_non_rejected_cases']} uncataloged dark companions &amp; substellar candidates in Gaia DR4</h1>
     <p class="lead">
-      Every object here was discovered by streaming raw ESA Gaia DR4 epoch astrometry and RVS radial velocities across
-      <strong>{st['total_region_sweeps']} sky-region sweeps</strong>, vetted against DR4 orbital catalogs, all 17 Gaia DR3
-      NSS tables, SIMBAD, and NASA TESS, and fit jointly with a 9-parameter Bayesian MCMC.
+      Every object here was discovered by streaming raw ESA Gaia DR4 epoch data across
+      <strong>{st['total_region_sweeps']} sky-region sweeps</strong> ({st['dual_validated_cases']} dual-validated Astrometry+RVS simultaneous MCMC orbits plus
+      {st['astrometry_only_substellar_cases']} astrometry-only exoplanet &amp; blind brown-dwarf candidates), vetted against DR4 orbital catalogs,
+      all 17 Gaia DR3 NSS tables, SIMBAD, and NASA TESS.
     </p>
     <div class="btn-row">
       <a class="btn btn-primary" href="cases/index.html">Browse all {st['flagship_non_rejected_cases']} non-rejected cases →</a>
@@ -301,7 +307,7 @@ def build_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> str:
   </div>
   <div class="stat-card">
     <div class="stat-num">{st['flagship_non_rejected_cases']}</div>
-    <div class="stat-label">Verified-novel, dark-consistent non-rejected cases</div>
+    <div class="stat-label">Verified-novel cases ({st['dual_validated_cases']} joint Ast+RVS · {st['astrometry_only_substellar_cases']} astrometry-only)</div>
   </div>
   <div class="stat-card">
     <div class="stat-num">{st['tess_verified_flat']}</div>
@@ -372,26 +378,47 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
     cards: list[str] = []
     rows: list[str] = []
     for c in cases:
+        is_ast_only = c.get("evidence_tier") == "astrometry_only"
         jm = c["joint_mcmc"]
         dil = jm["dilution_a0_over_a1"]["median"]
         m2s = jm["m2_dyn_msun"]["median"]
         p_d = jm["period_days"]["median"]
         tess_flat = 1 if c["tess"]["verdict"] == "flat" else 0
-        dark_dist = abs(dil - 1.0)
+        dark_dist = 99.0 if is_ast_only else abs(dil - 1.0)
         name_txt = f" · {c['simbad_main_id']}" if c["simbad_main_id"] else ""
         badges = [cat_pill(c["category_key"], c["category_label"]), f'<span class="pill mono">{esc(c["case_id"])}</span>']
+        if is_ast_only:
+            badges.append('<span class="pill pill-amber">Astrometry-Only</span>')
         if tess_flat:
             badges.append('<span class="pill pill-pass">TESS flat</span>')
         if c["galex_uv_excess"]:
             badges.append('<span class="pill pill-violet">GALEX UV</span>')
-        if c["campaign"] == "Blind Wave 2":
+        if c["campaign"] in ("Blind Wave 1", "Blind Wave 2") and not is_ast_only:
             badges.append('<span class="pill pill-blue">Blind Track B</span>')
         if c["dr4_nss_acceleration_only"]:
             badges.append('<span class="pill">DR4 Accel only</span>')
         else:
             badges.append('<span class="pill pill-pass">DR4 Clean</span>')
 
-        dil_pct = max(4.0, min(98.0, (dil / 2.0) * 100.0))
+        if is_ast_only:
+            r_pct = max(5.0, min(100.0, jm["ast_corr_r"] * 100.0))
+            bar_html = (
+                f'<div style="font-size:0.78rem;color:var(--muted);">'
+                f'Astrometry-only 1:1 sky wobble <span class="mono">r = {jm["ast_corr_r"]:.3f}</span> (no Gaia RVS detection)'
+                f'<div class="progress-track"><div class="progress-fill" style="width:{r_pct:.1f}%;background:var(--amber);"></div></div></div>'
+            )
+            dil_cell = "— (ast-only)"
+            m2_lbl = "M<sub>2,min</sub> (dark)"
+        else:
+            dil_pct = max(4.0, min(98.0, (dil / 2.0) * 100.0))
+            bar_html = (
+                f'<div style="font-size:0.78rem;color:var(--muted);">'
+                f'Photocenter darkness <span class="mono">a0/a1 = {dil:.2f}</span> (target ~1.00; &lt;0.50 = diluted)'
+                f'<div class="progress-track"><div class="progress-fill" style="width:{dil_pct:.1f}%;"></div></div></div>'
+            )
+            dil_cell = f"{dil:.2f}"
+            m2_lbl = "M<sub>2,dyn</sub>"
+
         cards.append(f"""<a class="card card-link case-item" href="{c['slug']}/index.html"
    data-cat="{esc(c['category_key'])}"
    data-mass="{m2s:.4f}"
@@ -403,15 +430,12 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
   <h3 style="margin:0;">Gaia DR4 {esc(c['source_id'])}{esc(name_txt)}</h3>
   <p style="margin:0;font-size:0.88rem;color:var(--muted);">{esc(c['summary'])}</p>
   <div class="kv-mini">
-    <div><span>M<sub>2,dyn</sub></span><strong>{esc(fmt_mass_short(jm))}</strong></div>
+    <div><span>{m2_lbl}</span><strong>{esc(fmt_mass_short(jm))}</strong></div>
     <div><span>Period / Ecc</span><strong>{p_d:.1f} d · e={jm['eccentricity']['median']:.2f}</strong></div>
     <div><span>Inclination</span><strong>{jm['inclination_deg']['median']:.1f}°</strong></div>
     <div><span>Mag / Dist</span><strong>G={c['g_mag']:.2f} · {c['dist_ly']:,} ly</strong></div>
   </div>
-  <div style="font-size:0.78rem;color:var(--muted);">
-    Photocenter darkness <span class="mono">a0/a1 = {dil:.2f}</span> (target ~1.00; &lt;0.50 = diluted)
-    <div class="progress-track"><div class="progress-fill" style="width:{dil_pct:.1f}%;"></div></div>
-  </div>
+  {bar_html}
 </a>""")
 
         rows.append(f"""<tr>
@@ -424,7 +448,7 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
   <td>{jm['eccentricity']['median']:.2f}</td>
   <td>{jm['inclination_deg']['median']:.1f}°</td>
   <td><strong>{esc(fmt_mass_short(jm))}</strong></td>
-  <td class="mono">{dil:.2f}</td>
+  <td class="mono">{dil_cell}</td>
   <td class="mono">{jm['max_rhat']:.3f}</td>
   <td>{esc(c['category_label'])}</td>
 </tr>""")
@@ -438,8 +462,10 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
     var items = Array.prototype.slice.call(grid.querySelectorAll('.case-item'));
     var shown = 0;
     items.forEach(function(el) {
-      var match = (curCat === 'all') || (el.getAttribute('data-cat') === curCat) ||
-                  (curCat === 'substellar' && (el.getAttribute('data-cat') === 'brown_dwarf' || el.getAttribute('data-cat') === 'vlm_binary' || el.getAttribute('data-cat') === 'edge_on_binary'));
+      var c = el.getAttribute('data-cat');
+      var match = (curCat === 'all') || (c === curCat) ||
+                  (curCat === 'substellar' && (c === 'brown_dwarf' || c === 'vlm_binary' || c === 'edge_on_binary')) ||
+                  (curCat === 'ast_only' && (c === 'blind_exoplanet' || c === 'blind_brown_dwarf'));
       el.style.display = match ? '' : 'none';
       if (match) shown++;
     });
@@ -488,7 +514,8 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
     <button class="filter-btn" data-filter-cat onclick="setCat('dark_compact', this)">Dark Compact (7)</button>
     <button class="filter-btn" data-filter-cat onclick="setCat('massive_dark_wd', this)">Massive Dark WD (7)</button>
     <button class="filter-btn" data-filter-cat onclick="setCat('uv_wd', this)">UV-Excess WD (5)</button>
-    <button class="filter-btn" data-filter-cat onclick="setCat('substellar', this)">Brown Dwarf &amp; Binary (4)</button>
+    <button class="filter-btn" data-filter-cat onclick="setCat('substellar', this)">Dual 3D BD &amp; Binary (4)</button>
+    <button class="filter-btn" data-filter-cat onclick="setCat('ast_only', this)">Astrometry-Only Substellar &amp; Exoplanet ({summary['stats'].get('astrometry_only_substellar_cases', 9)})</button>
   </div>
 
   <div class="filter-bar" style="margin-top:-0.5rem;">
@@ -534,6 +561,7 @@ def build_cases_index(cases: list[dict[str, Any]], summary: dict[str, Any]) -> s
 
 
 def build_case_page(c: dict[str, Any], summary: dict[str, Any]) -> str:
+    is_ast_only = c.get("evidence_tier") == "astrometry_only"
     jm = c["joint_mcmc"]
     sid = c["source_id"]
     dil = jm["dilution_a0_over_a1"]["median"]
@@ -556,16 +584,23 @@ def build_case_page(c: dict[str, Any], summary: dict[str, Any]) -> str:
     # Vetting check rows
     rhat_pass = jm["max_rhat"] <= 1.10
     tess_v = c["tess"]["verdict"]
+    if is_ast_only:
+        rv_check = ("Gaia RVS spectroscopic velocity", "INFO", f"Pred. K1 ≈ {jm['k1_ast_kms']['median']:.2f} km/s", "Astrometry-Only", "Sub-km/s or faint-host RV is below Gaia RVS precision; ground-based RV needed")
+        dil_check = ("Photocenter darkness (a0 / a1)", "INFO", "Unmeasured (ast-only)", "Needs RV", "Mass assumes a dark substellar companion (a0 ≈ a1); luminous dilution not ruled out by RVS")
+    else:
+        rv_check = ("Simultaneous RVS coupling (K1 > 0)", "PASS", f"K1 = {jm['k1_rv_kms']['median']:.2f} km/s", "N_RV ≥ 10", f"{jm['n_rv_epochs']} clean RVS epochs; 180° node flip broken")
+        dil_check = ("Photocenter darkness (a0 / a1)", "PASS" if dil >= 0.65 else "NOTE", f"a0/a1 = {dil:.2f} (+{jm['dilution_a0_over_a1']['err_plus']:.2f}/-{jm['dilution_a0_over_a1']['err_minus']:.2f})", "≥ 0.55", "Consistent with dark companion (not strongly flux-diluted)")
+
     checks = [
         ("Blind astrometric signal (ΔBIC vs single star)", "PASS" if c["delta_bic_h0"] >= 30 else "NOTE", f"ΔBIC = {c['delta_bic_h0']:.1f}", "≥ 30", "Beats 5-parameter single-star null"),
         ("Scan-law harmonic rejection (ΔBIC vs 183d)", "PASS" if c["delta_bic_scan"] >= 20 else "NOTE", f"ΔBIC_scan = {c['delta_bic_scan']:.1f}", "≥ 20", "Not a Gaia scanning-law alias"),
-        ("Astrometric 1:1 sky-wobble correlation", "PASS" if jm["ast_corr_r"] >= 0.90 else "NOTE", f"r = {jm['ast_corr_r']:.2f}", "≥ 0.90", f"Across {jm['n_ast_transits']} Gaia transits"),
-        ("Simultaneous RVS coupling (K1 > 0)", "PASS", f"K1 = {jm['k1_rv_kms']['median']:.2f} km/s", "N_RV ≥ 10", f"{jm['n_rv_epochs']} clean RVS epochs; 180° node flip broken"),
+        ("Astrometric 1:1 sky-wobble correlation", "PASS" if jm["ast_corr_r"] >= 0.85 else "NOTE", f"r = {jm['ast_corr_r']:.3f}", "≥ 0.85", f"Across {jm['n_ast_transits']} Gaia transits"),
+        rv_check,
         ("ESA Gaia DR4 orbital catalog exclusion", "PASS", "0 orbital matches", "Absent", c["dr4_nss_status"]),
         ("Gaia DR3 I/357 astrometric orbit exclusion", "PASS", c["dr3_nss_match"] or "No match", "No orbit", "All 17 DR3 NSS tables checked via Harvard VizieR"),
         ("Harvard CfA SIMBAD binary check", "PASS", f"{c['simbad_main_id']} ({c['simbad_otype']})" if c["simbad_main_id"] else "Not listed", "Not SB*/EB*/**", f"{c['simbad_nbref']} literature refs"),
-        ("Photocenter darkness (a0 / a1)", "PASS" if dil >= 0.65 else "NOTE", f"a0/a1 = {dil:.2f} (+{jm['dilution_a0_over_a1']['err_plus']:.2f}/-{jm['dilution_a0_over_a1']['err_minus']:.2f})", "≥ 0.55", "Consistent with dark companion (not strongly flux-diluted)"),
-        ("MCMC convergence (split-R̂ & ESS)", "PASS" if rhat_pass else "NOTE", f"R̂ = {jm['max_rhat']:.3f} (ESS = {jm['min_ess']:.0f})", "R̂ ≤ 1.10", "Circular-wrapped differential-evolution emcee" if rhat_pass else "Slow mixing along circular/super-baseline tail"),
+        dil_check,
+        ("MCMC convergence (split-R̂ & ESS)", "PASS" if rhat_pass else "NOTE", f"R̂ = {jm['max_rhat']:.3f} (ESS = {jm['min_ess']:.0f})", "R̂ ≤ 1.10", "Converged MCMC chain" if rhat_pass else "Wide-period / baseline-edge degeneracy (P approaches 66-month DR4 span)"),
         ("Independent NASA TESS photometry", "PASS" if tess_v == "flat" else "INFO", "Detrended flat" if tess_v == "flat" else "Not yet audited / no LC", "No inner eclipse", c["tess"]["note"]),
     ]
 
@@ -578,7 +613,22 @@ def build_case_page(c: dict[str, Any], summary: dict[str, Any]) -> str:
         )
 
     # Class-specific "What would change our mind" and follow-up plan
-    if c["category_key"] in ("dark_compact", "massive_dark_wd"):
+    if is_ast_only:
+        wide_extra = (
+            " Because G 241-62B is the secondary member of a wide common-proper-motion binary, orbital acceleration from the distant primary star must be modeled first."
+            if "G 241-62B" in c["simbad_main_id"]
+            else ""
+        )
+        change_mind = (
+            f"Because this candidate is astrometry-only with an inferred period (P ≈ {jm['period_days']['median']:.0f} d) near the 66-month Gaia DR4 time baseline, "
+            "part of the curvature could reflect a much wider stellar companion or a diluted equal-mass binary rather than a closed substellar orbit." + wide_extra
+        )
+        followup = [
+            f"<strong>1. Precision ground-based RV (G = {c['g_mag']:.2f}):</strong> Measure radial velocity at ~10–50 m/s precision (e.g. CARMENES, NEID, HARPS, MAROON-X) to test for the predicted K1 ≈ {jm['k1_ast_kms']['median']:.2f} km/s signal and rule out a wide stellar binary.",
+            f"<strong>2. High-contrast adaptive-optics imaging ({c['dist_pc']:.1f} pc):</strong> Search for a resolved faint M-dwarf or white-dwarf companion within 0.1–2 arcseconds.",
+            "<strong>3. Future Gaia DR5 astrometry:</strong> Doubling the time baseline from 5.5 to 10+ years will decisively close long-period (1,700–2,300 d) astrometric orbits.",
+        ]
+    elif c["category_key"] in ("dark_compact", "massive_dark_wd"):
         change_mind = (
             "High-resolution optical or near-infrared spectroscopy showing double-lined (SB2/SB3) stellar absorption features "
             "would reveal that the unseen mass is a tight inner pair of lower-mass main-sequence stars (a hierarchical triple) "
@@ -656,6 +706,43 @@ window.switchFig = function(id, btn) {
 };
 </script>"""
 
+    tile4 = (
+        f'<div class="stat-card"><div class="stat-num">{jm["ast_corr_r"]:.3f}</div><div class="stat-label">Astrometry 1:1 correlation r (astrometry-only)</div></div>'
+        if is_ast_only
+        else f'<div class="stat-card"><div class="stat-num">{dil:.2f}</div><div class="stat-label">Photocenter ratio a<sub>0</sub>/a<sub>1</sub> (~1.0 = dark)</div></div>'
+    )
+    vet_card1 = (
+        f"""<div class="card">
+      <div style="display:flex;justify-content:space-between;"><strong>Real astrometric wobble?</strong><span class="pill pill-pass">3 / 3 passed</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);">Beats single-star null (ΔBIC = {c['delta_bic_h0']:.1f}), beats 183d scan-law harmonic (ΔBIC = {c['delta_bic_scan']:.1f}), and aligns with 1:1 sky motion at r = {jm['ast_corr_r']:.3f}.</p>
+    </div>"""
+        if is_ast_only
+        else f"""<div class="card">
+      <div style="display:flex;justify-content:space-between;"><strong>Real orbit, not a glitch?</strong><span class="pill pill-pass">4 / 4 passed</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);">Beats single-star null (ΔBIC = {c['delta_bic_h0']:.1f}), beats 183d scan-law harmonic (ΔBIC = {c['delta_bic_scan']:.1f}), astrometry r = {jm['ast_corr_r']:.2f}, and locks cleanly on {jm['n_rv_epochs']} RVS spectra.</p>
+    </div>"""
+    )
+    vet_card3 = (
+        f"""<div class="card">
+      <div style="display:flex;justify-content:space-between;"><strong>Evidence Tier</strong><span class="pill pill-amber">Astrometry-Only</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:65%;background:var(--amber);"></div></div>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);">Predicted K1 ≈ {jm['k1_ast_kms']['median']:.2f} km/s is below Gaia RVS precision. Photocenter ratio a<sub>0</sub>/a<sub>1</sub> is unmeasured and long P ({jm['period_days']['median']:.0f} d) approaches the 66-month DR4 baseline.</p>
+    </div>"""
+        if is_ast_only
+        else f"""<div class="card">
+      <div style="display:flex;justify-content:space-between;"><strong>Dark vs luminous binary?</strong><span class="pill {'pill-pass' if dil >= 0.65 else 'pill-amber'}">a<sub>0</sub>/a<sub>1</sub> = {dil:.2f}</span></div>
+      <div class="gauge-wrap">
+        <div class="gauge-bar"></div>
+        <div class="gauge-mark" style="left:25%;" title="0.50 diluted cutoff"></div>
+        <div class="gauge-mark" style="left:50%;" title="1.00 pure dark companion"></div>
+        <div class="gauge-dot" style="left:{dil_pos:.1f}%;" title="Measured a0/a1 = {dil:.2f}"></div>
+      </div>
+      <div class="gauge-labels"><span>0.0</span><span>0.50 (diluted)</span><span>1.00 (dark)</span><span>2.0</span></div>
+    </div>"""
+    )
+
     name_heading = f" ({c['simbad_main_id']})" if c["simbad_main_id"] else ""
     body = f"""
 <div style="padding-top:1.2rem;">
@@ -665,9 +752,10 @@ window.switchFig = function(id, btn) {
   <div class="pill-row" style="margin-bottom:0.45rem;">
     {cat_pill(c['category_key'], c['category_label'])}
     <span class="pill mono">{esc(c['case_id'])}</span>
+    {'<span class="pill pill-amber">Astrometry-Only Tier</span>' if is_ast_only else '<span class="pill pill-pass">Dual Astrometry + RVS</span>'}
     {'<span class="pill pill-pass">TESS flat</span>' if tess_v == 'flat' else ''}
     {'<span class="pill pill-violet">GALEX UV excess</span>' if c['galex_uv_excess'] else ''}
-    {'<span class="pill pill-blue">Blind Track B</span>' if c['campaign'] == 'Blind Wave 2' else ''}
+    {'<span class="pill pill-blue">Blind Track B</span>' if c['campaign'] in ('Blind Wave 1', 'Blind Wave 2') else ''}
   </div>
   <h1>Gaia DR4 {esc(sid)}{esc(name_heading)}</h1>
   <p class="lead">{esc(c['summary'])}</p>
@@ -678,6 +766,7 @@ window.switchFig = function(id, btn) {
       <table class="spec-table">
         <tr><th>Case ID</th><td class="mono">{esc(c['case_id'])}</td></tr>
         <tr><th>Gaia DR4 ID</th><td class="mono">{esc(sid)}</td></tr>
+        <tr><th>Evidence Tier</th><td>{'<span class="pill pill-amber">Astrometry-Only (Wide-Orbit Caveat)</span>' if is_ast_only else '<span class="pill pill-pass">Dual-Validated (Astrometry + RVS)</span>'}</td></tr>
         <tr><th>TIC ID</th><td class="mono">{f'<a href="{esc(mast_url)}" target="_blank" rel="noopener">TIC {esc(c["tic_id"])} ↗</a>' if c['tic_id'] else '—'}</td></tr>
         <tr><th>SIMBAD</th><td><a href="{esc(simbad_url)}" target="_blank" rel="noopener">{esc(c['simbad_main_id'] + ' (' + c['simbad_otype'] + ', ' + str(c['simbad_nbref']) + ' refs)') if c['simbad_main_id'] else 'Unlisted in SIMBAD (cone search ↗)'}</a></td></tr>
         <tr><th>Coordinates</th><td class="mono"><a href="{esc(aladin_url)}" target="_blank" rel="noopener">{c['ra_deg']:.5f}°, {c['dec_deg']:+.5f}° (Aladin ↗)</a></td></tr>
@@ -686,30 +775,30 @@ window.switchFig = function(id, btn) {
         <tr><th>Gaia DR3 I/357</th><td>{esc(c['dr3_nss_match'] or 'Absent from all 17 DR3 NSS tables')}</td></tr>
         <tr><th>Magnitude / Dist</th><td>G = {c['g_mag']:.2f} · {c['dist_pc']:.1f} pc (~{c['dist_ly']:,} ly)</td></tr>
         <tr><th>Host Star M<sub>1</sub></th><td>{jm['host_mass_used_msun']:.2f} ± {jm['host_mass_err_used_msun']:.2f} M<sub>sun</sub>{f" · Teff {c['tic_teff']:.0f} K" if c.get('tic_teff') else ''}</td></tr>
-        <tr><th>Data Epochs</th><td>{jm['n_ast_transits']} Gaia AL transits · {jm['n_rv_epochs']} clean RVS spectra</td></tr>
+        <tr><th>Data Epochs</th><td>{jm['n_ast_transits']} Gaia AL transits{' · Astrometry-only (no RVS orbit)' if is_ast_only else f' · {jm["n_rv_epochs"]} clean RVS spectra'}</td></tr>
       </table>
     </div>
 
     <div class="card">
       <div class="tab-bar">
-        <button class="tab-btn active" type="button" onclick="switchFig('tab-fit', this)">Joint 3D Orbit Fit</button>
+        <button class="tab-btn active" type="button" onclick="switchFig('tab-fit', this)">{'Astrometric Orbit Fit' if is_ast_only else 'Joint 3D Orbit Fit'}</button>
         <button class="tab-btn" type="button" onclick="switchFig('tab-corner', this)">MCMC Corner Plot</button>
         <button class="tab-btn" type="button" onclick="switchFig('tab-sky', this)">Optical Sky Plate (DSS2)</button>
       </div>
       <div id="tab-fit" class="tab-panel active">
         <div class="fig-box">
-          <img src="../../{esc(c['fit_figure'])}" alt="Simultaneous joint astrometry and RVS fit for Gaia DR4 {esc(sid)}">
+          <img src="../../{esc(c['fit_figure'])}" alt="Orbit fit for Gaia DR4 {esc(sid)}">
         </div>
         <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--muted);">
-          (a) Observed vs predicted Gaia along-scan sky wobble (r = {jm['ast_corr_r']:.2f}); (b) phase-folded RVS velocities with 1σ joint MCMC credible band; (c) astrometric residual collapse vs single-star null.
+          {'Astrometry-only along-scan sky wobble fit (r = ' + f"{jm['ast_corr_r']:.3f}" + ') and residual distribution vs single-star null.' if is_ast_only else f"(a) Observed vs predicted Gaia along-scan sky wobble (r = {jm['ast_corr_r']:.2f}); (b) phase-folded RVS velocities with 1σ joint MCMC credible band; (c) astrometric residual collapse vs single-star null."}
         </p>
       </div>
       <div id="tab-corner" class="tab-panel">
         <div class="fig-box">
-          <img src="../../{esc(c['corner_figure'])}" alt="Simultaneous joint MCMC corner plot for Gaia DR4 {esc(sid)}" loading="lazy">
+          <img src="../../{esc(c['corner_figure'])}" alt="MCMC corner plot for Gaia DR4 {esc(sid)}" loading="lazy">
         </div>
         <p style="margin:0.45rem 0 0;font-size:0.83rem;color:var(--muted);">
-          6-parameter joint posterior projections (split-R̂ = {jm['max_rhat']:.3f}, min ESS = {jm['min_ess']:.0f}).
+          Posterior projections (split-R̂ = {jm['max_rhat']:.3f}, min ESS = {jm['min_ess']:.0f}).
         </p>
       </div>
       <div id="tab-sky" class="tab-panel">
@@ -728,7 +817,7 @@ window.switchFig = function(id, btn) {
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-num">{esc(fmt_mass_short(jm))}</div>
-      <div class="stat-label">Dilution-free dynamical mass M<sub>2,dyn</sub></div>
+      <div class="stat-label">{'Min. companion mass M<sub>2,min</sub> (dark assumption)' if is_ast_only else 'Dilution-free dynamical mass M<sub>2,dyn</sub>'}</div>
     </div>
     <div class="stat-card">
       <div class="stat-num">{jm['period_days']['median']:.1f} d</div>
@@ -738,34 +827,18 @@ window.switchFig = function(id, btn) {
       <div class="stat-num">{jm['inclination_deg']['median']:.1f}°</div>
       <div class="stat-label">3D orbital inclination (±{0.5*(jm['inclination_deg']['err_plus']+jm['inclination_deg']['err_minus']):.1f}°)</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">{dil:.2f}</div>
-      <div class="stat-label">Photocenter ratio a<sub>0</sub>/a<sub>1</sub> (~1.0 = dark)</div>
-    </div>
+    {tile4}
   </div>
 
   <h2 id="vetting">Could it be something else?</h2>
   <div class="grid-3">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;"><strong>Real orbit, not a glitch?</strong><span class="pill pill-pass">4 / 4 passed</span></div>
-      <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
-      <p style="margin:0;font-size:0.86rem;color:var(--muted);">Beats single-star null (ΔBIC = {c['delta_bic_h0']:.1f}), beats 183d scan-law harmonic (ΔBIC = {c['delta_bic_scan']:.1f}), astrometry r = {jm['ast_corr_r']:.2f}, and locks cleanly on {jm['n_rv_epochs']} RVS spectra.</p>
-    </div>
+    {vet_card1}
     <div class="card">
       <div style="display:flex;justify-content:space-between;"><strong>Genuinely uncataloged?</strong><span class="pill pill-pass">3 / 3 passed</span></div>
       <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
       <p style="margin:0;font-size:0.86rem;color:var(--muted);">Absent from all Gaia DR4 orbital catalogs, absent from all 17 Gaia DR3 I/357 astrometric orbital tables, and not a known SIMBAD binary.</p>
     </div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;"><strong>Dark vs luminous binary?</strong><span class="pill {'pill-pass' if dil >= 0.65 else 'pill-amber'}">a<sub>0</sub>/a<sub>1</sub> = {dil:.2f}</span></div>
-      <div class="gauge-wrap">
-        <div class="gauge-bar"></div>
-        <div class="gauge-mark" style="left:25%;" title="0.50 diluted cutoff"></div>
-        <div class="gauge-mark" style="left:50%;" title="1.00 pure dark companion"></div>
-        <div class="gauge-dot" style="left:{dil_pos:.1f}%;" title="Measured a0/a1 = {dil:.2f}"></div>
-      </div>
-      <div class="gauge-labels"><span>0.0</span><span>0.50 (diluted)</span><span>1.00 (dark)</span><span>2.0</span></div>
-    </div>
+    {vet_card3}
   </div>
 
   <div class="callout callout-amber">
@@ -1074,7 +1147,7 @@ def build_object_guide(cases: list[dict[str, Any]], summary: dict[str, Any]) -> 
         True giant exoplanets tug their host stars at only <span class="mono">~0.05–0.5 km/s</span> — too small for Gaia's RVS spectrograph (~1–2 km/s precision) to detect. Instead, Gaia detects them through tiny sub-milliarcsecond sky wobbles on nearby stars (<span class="mono">d ≲ 50 pc</span>), which is what our <strong>Track B Blind Astrometry</strong> search targets. Track B blindly recovered the known 13 M<sub>Jup</sub> companion <strong>HD 8673 b</strong> (even though it is missing from Gaia DR4's official exoplanet table) and flagged nearby M-dwarf wide-orbit accelerators like <span class="mono">LSPM J0430+3601</span>.
       </p>
       <p style="margin:0;font-size:0.86rem;"><strong>Key caveat:</strong> Long-period astrometric curvature (~2000 d) on nearby stars can mimic wide stellar pairs and requires dedicated high-precision RV or imaging confirmation.</p>
-      <p style="margin:0;font-size:0.84rem;"><strong>See benchmarks:</strong> <a href="../methodology/index.html">Track B blind calibration table →</a></p>
+      <p style="margin:0;font-size:0.84rem;"><strong>Examples:</strong> {_example_links(('blind_exoplanet',), 2)} · <a href="../methodology/index.html">Blind calibration →</a></p>
     </div>
 
     <div class="card">

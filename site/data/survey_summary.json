@@ -15,7 +15,9 @@
     "blind_stars_screened": 3286,
     "broader_3d_candidates": 141,
     "blind_high_snr_hits": 46,
-    "flagship_non_rejected_cases": 23,
+    "flagship_non_rejected_cases": 32,
+    "dual_validated_cases": 23,
+    "astrometry_only_substellar_cases": 9,
     "tess_verified_flat": 6,
     "confirmed_compact_or_planets": 0
   },

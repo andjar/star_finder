@@ -23,7 +23,9 @@ import build as site_build
 def test_site_build_links_assets_and_disclosures() -> None:
     out_dir = site_build.build_site()
     cases = json.loads((ROOT / "site" / "data" / "flagship_cases.json").read_text(encoding="utf-8"))
-    assert len(cases) == 23
+    assert len(cases) == 32
+    assert sum(1 for c in cases if c.get("evidence_tier") == "dual_ast_rvs") == 23
+    assert sum(1 for c in cases if c.get("evidence_tier") == "astrometry_only") == 9
 
     # Required top-level pages
     for rel in ("index.html", "cases/index.html", "guide/index.html", "methodology/index.html", "static/style.css", ".nojekyll"):

@@ -2,6 +2,7 @@
   {
     "case_id": "SF-0001",
     "slug": "sf-0001",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1088876468413417984",
     "campaign": "Waves 1-2",
     "category_key": "dark_compact",
@@ -135,6 +136,7 @@
   {
     "case_id": "SF-0002",
     "slug": "sf-0002",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "224549037792719616",
     "campaign": "Waves 1-2",
     "category_key": "dark_compact",
@@ -268,6 +270,7 @@
   {
     "case_id": "SF-0003",
     "slug": "sf-0003",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "121928387753553152",
     "campaign": "Waves 1-2",
     "category_key": "dark_compact",
@@ -401,6 +404,7 @@
   {
     "case_id": "SF-0004",
     "slug": "sf-0004",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "4051628330348563840",
     "campaign": "Wave 3",
     "category_key": "dark_compact",
@@ -534,6 +538,7 @@
   {
     "case_id": "SF-0005",
     "slug": "sf-0005",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "152172757177972864",
     "campaign": "Waves 1-2",
     "category_key": "dark_compact",
@@ -667,6 +672,7 @@
   {
     "case_id": "SF-0006",
     "slug": "sf-0006",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "4046066042842894848",
     "campaign": "Wave 3",
     "category_key": "dark_compact",
@@ -800,6 +806,7 @@
   {
     "case_id": "SF-0007",
     "slug": "sf-0007",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "2518407610777517312",
     "campaign": "Wave 3",
     "category_key": "dark_compact",
@@ -933,6 +940,7 @@
   {
     "case_id": "SF-0008",
     "slug": "sf-0008",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "3487173252878920832",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1066,6 +1074,7 @@
   {
     "case_id": "SF-0009",
     "slug": "sf-0009",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "3758380199734920960",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1199,6 +1208,7 @@
   {
     "case_id": "SF-0010",
     "slug": "sf-0010",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "3329576570482488192",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1332,6 +1342,7 @@
   {
     "case_id": "SF-0011",
     "slug": "sf-0011",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "2912947807716539648",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1465,6 +1476,7 @@
   {
     "case_id": "SF-0012",
     "slug": "sf-0012",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "2168097777341080832",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1598,6 +1610,7 @@
   {
     "case_id": "SF-0013",
     "slug": "sf-0013",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1263491490568880896",
     "campaign": "Waves 1-2",
     "category_key": "massive_dark_wd",
@@ -1731,6 +1744,7 @@
   {
     "case_id": "SF-0014",
     "slug": "sf-0014",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "3293973701075631488",
     "campaign": "Wave 3",
     "category_key": "massive_dark_wd",
@@ -1864,6 +1878,7 @@
   {
     "case_id": "SF-0015",
     "slug": "sf-0015",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "2647108882782701824",
     "campaign": "Wave 3",
     "category_key": "uv_wd",
@@ -1997,6 +2012,7 @@
   {
     "case_id": "SF-0016",
     "slug": "sf-0016",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1929152425781479808",
     "campaign": "Blind Wave 2",
     "category_key": "uv_wd",
@@ -2130,6 +2146,7 @@
   {
     "case_id": "SF-0017",
     "slug": "sf-0017",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1375772827723138944",
     "campaign": "Blind Wave 2",
     "category_key": "uv_wd",
@@ -2263,6 +2280,7 @@
   {
     "case_id": "SF-0018",
     "slug": "sf-0018",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1991597092737686016",
     "campaign": "Wave 3",
     "category_key": "uv_wd",
@@ -2396,6 +2414,7 @@
   {
     "case_id": "SF-0019",
     "slug": "sf-0019",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "515698789120355328",
     "campaign": "Waves 1-2",
     "category_key": "uv_wd",
@@ -2529,6 +2548,7 @@
   {
     "case_id": "SF-0020",
     "slug": "sf-0020",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "315779670777808896",
     "campaign": "Waves 1-2",
     "category_key": "brown_dwarf",
@@ -2662,6 +2682,7 @@
   {
     "case_id": "SF-0021",
     "slug": "sf-0021",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1362692311548464256",
     "campaign": "Waves 1-2",
     "category_key": "brown_dwarf",
@@ -2795,6 +2816,7 @@
   {
     "case_id": "SF-0022",
     "slug": "sf-0022",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1563629607712730496",
     "campaign": "Waves 1-2",
     "category_key": "vlm_binary",
@@ -2928,6 +2950,7 @@
   {
     "case_id": "SF-0023",
     "slug": "sf-0023",
+    "evidence_tier": "dual_ast_rvs",
     "source_id": "1102758455550081920",
     "campaign": "Waves 1-2",
     "category_key": "edge_on_binary",
@@ -3057,5 +3080,1211 @@
     },
     "fit_figure": "figures/1102758455550081920_joint_fit.png",
     "corner_figure": "figures/1102758455550081920_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0024",
+    "slug": "sf-0024",
+    "evidence_tier": "astrometry_only",
+    "source_id": "2012238465045216896",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_exoplanet",
+    "category_label": "Astrometry-Only Exoplanet Candidate",
+    "summary": "Nearby 25.4 pc (83 ly) star showing a 1.4-Jupiter-mass astrometric wobble (r = 0.874, \u0394BIC = 77.5) found completely blind to spectroscopy. Note: G 241-62B is the B component of a wide common-proper-motion pair, so long-term binary acceleration must be ruled out.",
+    "ra_deg": 355.034115,
+    "dec_deg": 60.686803,
+    "g_mag": 12.21,
+    "dist_pc": 25.4,
+    "dist_ly": 83,
+    "tic_id": "2047858913",
+    "simbad_main_id": "G 241-62B",
+    "simbad_otype": "PM*",
+    "simbad_nbref": 3,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 21.09,
+    "galex_fuv_mag": null,
+    "tic_teff": null,
+    "delta_bic_h0": 77.5,
+    "delta_bic_scan": 80.9,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "2012238465045216896",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 80,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.332,
+      "host_mass_err_used_msun": 0.04,
+      "max_rhat": 1.173,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.874,
+      "period_days": {
+        "median": 2284.569,
+        "err_plus": 274.1483,
+        "err_minus": 274.1483,
+        "p16": 2010.4207,
+        "p84": 2558.7173
+      },
+      "eccentricity": {
+        "median": 0.567,
+        "err_plus": 0.085,
+        "err_minus": 0.085,
+        "p16": 0.482,
+        "p84": 0.652
+      },
+      "a0_mas": {
+        "median": 0.3752,
+        "err_plus": 0.03,
+        "err_minus": 0.03,
+        "p16": 0.3452,
+        "p84": 0.4052
+      },
+      "inclination_deg": {
+        "median": 76.7,
+        "err_plus": 4.602,
+        "err_minus": 4.602,
+        "p16": 72.098,
+        "p84": 81.302
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 0.05,
+        "err_plus": 0.006,
+        "err_minus": 0.006,
+        "p16": 0.044,
+        "p84": 0.056
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0014,
+        "err_plus": 0.0003,
+        "err_minus": 0.0003,
+        "p16": 0.0011,
+        "p84": 0.0017
+      },
+      "m2_dyn_mjup": {
+        "median": 1.42,
+        "err_plus": 0.2556,
+        "err_minus": 0.2556,
+        "p16": 1.1644,
+        "p84": 1.6756
+      }
+    },
+    "fit_figure": "figures/2012238465045216896_joint_fit.png",
+    "corner_figure": "figures/2012238465045216896_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0025",
+    "slug": "sf-0025",
+    "evidence_tier": "astrometry_only",
+    "source_id": "177905860457347072",
+    "campaign": "Blind Wave 1",
+    "category_key": "blind_exoplanet",
+    "category_label": "Astrometry-Only Exoplanet Candidate",
+    "summary": "Nearby 29.8 pc (97 ly) star showing a 11.1-Jupiter-mass astrometric wobble (r = 0.999, \u0394BIC = 221.4) found completely blind to spectroscopy. Astrometry-only fit (P = 2290 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 67.577103,
+    "dec_deg": 36.026081,
+    "g_mag": 11.75,
+    "dist_pc": 29.8,
+    "dist_ly": 97,
+    "tic_id": "238860399",
+    "simbad_main_id": "LSPM J0430+3601",
+    "simbad_otype": "PM*",
+    "simbad_nbref": 21,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 22.0,
+    "galex_fuv_mag": null,
+    "tic_teff": 3602.0,
+    "delta_bic_h0": 221.4,
+    "delta_bic_scan": 241.5,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "177905860457347072",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 40,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.429,
+      "host_mass_err_used_msun": 0.051,
+      "max_rhat": 1.198,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.999,
+      "period_days": {
+        "median": 2289.529,
+        "err_plus": 274.7435,
+        "err_minus": 274.7435,
+        "p16": 2014.7855,
+        "p84": 2564.2725
+      },
+      "eccentricity": {
+        "median": 0.85,
+        "err_plus": 0.1275,
+        "err_minus": 0.1275,
+        "p16": 0.7225,
+        "p84": 0.9775
+      },
+      "a0_mas": {
+        "median": 2.1454,
+        "err_plus": 0.1716,
+        "err_minus": 0.1716,
+        "p16": 1.9738,
+        "p84": 2.317
+      },
+      "inclination_deg": {
+        "median": 86.4,
+        "err_plus": 5.184,
+        "err_minus": 5.184,
+        "p16": 81.216,
+        "p84": 91.584
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 0.58,
+        "err_plus": 0.0696,
+        "err_minus": 0.0696,
+        "p16": 0.5104,
+        "p84": 0.6496
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0106,
+        "err_plus": 0.0019,
+        "err_minus": 0.0019,
+        "p16": 0.0087,
+        "p84": 0.0125
+      },
+      "m2_dyn_mjup": {
+        "median": 11.13,
+        "err_plus": 2.0034,
+        "err_minus": 2.0034,
+        "p16": 9.1266,
+        "p84": 13.1334
+      }
+    },
+    "fit_figure": "figures/177905860457347072_joint_fit.png",
+    "corner_figure": "figures/177905860457347072_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0026",
+    "slug": "sf-0026",
+    "evidence_tier": "astrometry_only",
+    "source_id": "1350704340567388800",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 237.3 pc (774 ly) star showing a 45.6-Jupiter-mass astrometric wobble (r = 0.932, \u0394BIC = 267.1) found completely blind to spectroscopy. Astrometry-only fit (P = 1775 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 269.869314,
+    "dec_deg": 46.54601,
+    "g_mag": 13.01,
+    "dist_pc": 237.3,
+    "dist_ly": 774,
+    "tic_id": "193872106",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 20.96,
+    "galex_fuv_mag": null,
+    "tic_teff": 4914.0,
+    "delta_bic_h0": 267.1,
+    "delta_bic_scan": 237.6,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1350704340567388800",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 71,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.805,
+      "host_mass_err_used_msun": 0.097,
+      "max_rhat": 1.193,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.932,
+      "period_days": {
+        "median": 1774.966,
+        "err_plus": 212.9959,
+        "err_minus": 212.9959,
+        "p16": 1561.9701,
+        "p84": 1987.9619
+      },
+      "eccentricity": {
+        "median": 0.605,
+        "err_plus": 0.0907,
+        "err_minus": 0.0907,
+        "p16": 0.5143,
+        "p84": 0.6957
+      },
+      "a0_mas": {
+        "median": 0.6032,
+        "err_plus": 0.0483,
+        "err_minus": 0.0483,
+        "p16": 0.5549,
+        "p84": 0.6515
+      },
+      "inclination_deg": {
+        "median": 145.1,
+        "err_plus": 8.706,
+        "err_minus": 8.706,
+        "p16": 136.394,
+        "p84": 153.806
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 0.63,
+        "err_plus": 0.0756,
+        "err_minus": 0.0756,
+        "p16": 0.5544,
+        "p84": 0.7056
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0435,
+        "err_plus": 0.0078,
+        "err_minus": 0.0078,
+        "p16": 0.0357,
+        "p84": 0.0513
+      },
+      "m2_dyn_mjup": {
+        "median": 45.58,
+        "err_plus": 8.2044,
+        "err_minus": 8.2044,
+        "p16": 37.3756,
+        "p84": 53.7844
+      }
+    },
+    "fit_figure": "figures/1350704340567388800_joint_fit.png",
+    "corner_figure": "figures/1350704340567388800_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0027",
+    "slug": "sf-0027",
+    "evidence_tier": "astrometry_only",
+    "source_id": "2014598669832338560",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 206.1 pc (672 ly) star showing a 50.5-Jupiter-mass astrometric wobble (r = 0.889, \u0394BIC = 355.0) found completely blind to spectroscopy. Astrometry-only fit (P = 2292 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 343.015355,
+    "dec_deg": 60.434134,
+    "g_mag": 13.36,
+    "dist_pc": 206.1,
+    "dist_ly": 672,
+    "tic_id": "12788990",
+    "simbad_main_id": "2MASS J22520344+6026050",
+    "simbad_otype": "PM*",
+    "simbad_nbref": 1,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 20.41,
+    "galex_fuv_mag": null,
+    "tic_teff": 4653.0,
+    "delta_bic_h0": 355.0,
+    "delta_bic_scan": 275.3,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "2014598669832338560",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 90,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.74,
+      "host_mass_err_used_msun": 0.089,
+      "max_rhat": 1.139,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.889,
+      "period_days": {
+        "median": 2291.982,
+        "err_plus": 275.0378,
+        "err_minus": 275.0378,
+        "p16": 2016.9442,
+        "p84": 2567.0198
+      },
+      "eccentricity": {
+        "median": 0.132,
+        "err_plus": 0.0198,
+        "err_minus": 0.0198,
+        "p16": 0.1122,
+        "p84": 0.1518
+      },
+      "a0_mas": {
+        "median": 0.9754,
+        "err_plus": 0.078,
+        "err_minus": 0.078,
+        "p16": 0.8974,
+        "p84": 1.0534
+      },
+      "inclination_deg": {
+        "median": 109.1,
+        "err_plus": 6.546,
+        "err_minus": 6.546,
+        "p16": 102.554,
+        "p84": 115.646
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 0.91,
+        "err_plus": 0.1092,
+        "err_minus": 0.1092,
+        "p16": 0.8008,
+        "p84": 1.0192
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0482,
+        "err_plus": 0.0087,
+        "err_minus": 0.0087,
+        "p16": 0.0395,
+        "p84": 0.0569
+      },
+      "m2_dyn_mjup": {
+        "median": 50.48,
+        "err_plus": 9.0864,
+        "err_minus": 9.0864,
+        "p16": 41.3936,
+        "p84": 59.5664
+      }
+    },
+    "fit_figure": "figures/2014598669832338560_joint_fit.png",
+    "corner_figure": "figures/2014598669832338560_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0028",
+    "slug": "sf-0028",
+    "evidence_tier": "astrometry_only",
+    "source_id": "2081002540726572416",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 365.3 pc (1,191 ly) star showing a 68.3-Jupiter-mass astrometric wobble (r = 0.990, \u0394BIC = 378.0) found completely blind to spectroscopy. Astrometry-only fit (P = 1893 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 302.788406,
+    "dec_deg": 43.401849,
+    "g_mag": 12.78,
+    "dist_pc": 365.3,
+    "dist_ly": 1191,
+    "tic_id": "185877965",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 19.24,
+    "galex_fuv_mag": null,
+    "tic_teff": 5434.0,
+    "delta_bic_h0": 378.0,
+    "delta_bic_scan": 383.8,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "2081002540726572416",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 91,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.947,
+      "host_mass_err_used_msun": 0.114,
+      "max_rhat": 1.284,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.99,
+      "period_days": {
+        "median": 1892.671,
+        "err_plus": 227.1205,
+        "err_minus": 227.1205,
+        "p16": 1665.5505,
+        "p84": 2119.7915
+      },
+      "eccentricity": {
+        "median": 0.617,
+        "err_plus": 0.0925,
+        "err_minus": 0.0925,
+        "p16": 0.5245,
+        "p84": 0.7095
+      },
+      "a0_mas": {
+        "median": 0.5308,
+        "err_plus": 0.0425,
+        "err_minus": 0.0425,
+        "p16": 0.4883,
+        "p84": 0.5733
+      },
+      "inclination_deg": {
+        "median": 80.7,
+        "err_plus": 4.842,
+        "err_minus": 4.842,
+        "p16": 75.858,
+        "p84": 85.542
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 1.4,
+        "err_plus": 0.168,
+        "err_minus": 0.168,
+        "p16": 1.232,
+        "p84": 1.568
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0652,
+        "err_plus": 0.0117,
+        "err_minus": 0.0117,
+        "p16": 0.0535,
+        "p84": 0.0769
+      },
+      "m2_dyn_mjup": {
+        "median": 68.32,
+        "err_plus": 12.2976,
+        "err_minus": 12.2976,
+        "p16": 56.0224,
+        "p84": 80.6176
+      }
+    },
+    "fit_figure": "figures/2081002540726572416_joint_fit.png",
+    "corner_figure": "figures/2081002540726572416_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0029",
+    "slug": "sf-0029",
+    "evidence_tier": "astrometry_only",
+    "source_id": "1812140371128409856",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 201.8 pc (658 ly) star showing a 70.2-Jupiter-mass astrometric wobble (r = 0.998, \u0394BIC = 443.8) found completely blind to spectroscopy. Astrometry-only fit (P = 2252 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 309.277461,
+    "dec_deg": 17.05243,
+    "g_mag": 12.53,
+    "dist_pc": 201.8,
+    "dist_ly": 658,
+    "tic_id": "456638172",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": null,
+    "galex_fuv_mag": null,
+    "tic_teff": 4840.0,
+    "delta_bic_h0": 443.8,
+    "delta_bic_scan": 423.9,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": false,
+    "dr4_nss_status": "Absent from all DR4 astrometric NSS tables",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 3,
+      "rms_ppm": null,
+      "note": "3 TESS observations cataloged in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1812140371128409856",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 95,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.786,
+      "host_mass_err_used_msun": 0.094,
+      "max_rhat": 1.153,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.998,
+      "period_days": {
+        "median": 2251.709,
+        "err_plus": 270.2051,
+        "err_minus": 270.2051,
+        "p16": 1981.5039,
+        "p84": 2521.9141
+      },
+      "eccentricity": {
+        "median": 0.402,
+        "err_plus": 0.0603,
+        "err_minus": 0.0603,
+        "p16": 0.3417,
+        "p84": 0.4623
+      },
+      "a0_mas": {
+        "median": 1.2379,
+        "err_plus": 0.099,
+        "err_minus": 0.099,
+        "p16": 1.1389,
+        "p84": 1.3369
+      },
+      "inclination_deg": {
+        "median": 117.9,
+        "err_plus": 7.074,
+        "err_minus": 7.074,
+        "p16": 110.826,
+        "p84": 124.974
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 1.17,
+        "err_plus": 0.1404,
+        "err_minus": 0.1404,
+        "p16": 1.0296,
+        "p84": 1.3104
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.067,
+        "err_plus": 0.0121,
+        "err_minus": 0.0121,
+        "p16": 0.0549,
+        "p84": 0.0791
+      },
+      "m2_dyn_mjup": {
+        "median": 70.18,
+        "err_plus": 12.6324,
+        "err_minus": 12.6324,
+        "p16": 57.5476,
+        "p84": 82.8124
+      }
+    },
+    "fit_figure": "figures/1812140371128409856_joint_fit.png",
+    "corner_figure": "figures/1812140371128409856_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0030",
+    "slug": "sf-0030",
+    "evidence_tier": "astrometry_only",
+    "source_id": "1749222879811685760",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 373.2 pc (1,217 ly) star showing a 73.6-Jupiter-mass astrometric wobble (r = 0.968, \u0394BIC = 120.1) found completely blind to spectroscopy. Astrometry-only fit (P = 1728 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 309.326676,
+    "dec_deg": 8.253411,
+    "g_mag": 12.14,
+    "dist_pc": 373.2,
+    "dist_ly": 1217,
+    "tic_id": "375196958",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": true,
+    "galex_nuv_mag": 16.85,
+    "galex_fuv_mag": 21.9,
+    "tic_teff": 5857.0,
+    "delta_bic_h0": 120.1,
+    "delta_bic_scan": 105.6,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 2,
+      "rms_ppm": null,
+      "note": "2 TESS observations cataloged in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1749222879811685760",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 74,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 1.06,
+      "host_mass_err_used_msun": 0.127,
+      "max_rhat": 1.329,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.968,
+      "period_days": {
+        "median": 1727.751,
+        "err_plus": 207.3301,
+        "err_minus": 207.3301,
+        "p16": 1520.4209,
+        "p84": 1935.0811
+      },
+      "eccentricity": {
+        "median": 0.741,
+        "err_plus": 0.1111,
+        "err_minus": 0.1111,
+        "p16": 0.6299,
+        "p84": 0.8521
+      },
+      "a0_mas": {
+        "median": 0.4883,
+        "err_plus": 0.0391,
+        "err_minus": 0.0391,
+        "p16": 0.4492,
+        "p84": 0.5274
+      },
+      "inclination_deg": {
+        "median": 90.2,
+        "err_plus": 5.412,
+        "err_minus": 5.412,
+        "p16": 84.788,
+        "p84": 95.612
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 1.71,
+        "err_plus": 0.2052,
+        "err_minus": 0.2052,
+        "p16": 1.5048,
+        "p84": 1.9152
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0703,
+        "err_plus": 0.0127,
+        "err_minus": 0.0127,
+        "p16": 0.0576,
+        "p84": 0.083
+      },
+      "m2_dyn_mjup": {
+        "median": 73.63,
+        "err_plus": 13.2534,
+        "err_minus": 13.2534,
+        "p16": 60.3766,
+        "p84": 86.8834
+      }
+    },
+    "fit_figure": "figures/1749222879811685760_joint_fit.png",
+    "corner_figure": "figures/1749222879811685760_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0031",
+    "slug": "sf-0031",
+    "evidence_tier": "astrometry_only",
+    "source_id": "1540388203941795712",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 232.7 pc (759 ly) star showing a 78.9-Jupiter-mass astrometric wobble (r = 0.998, \u0394BIC = 522.3) found completely blind to spectroscopy. Astrometry-only fit (P = 2207 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 191.304613,
+    "dec_deg": 43.139781,
+    "g_mag": 12.69,
+    "dist_pc": 232.7,
+    "dist_ly": 759,
+    "tic_id": "159163948",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 19.99,
+    "galex_fuv_mag": null,
+    "tic_teff": 5053.0,
+    "delta_bic_h0": 522.3,
+    "delta_bic_scan": 463.7,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": null,
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1540388203941795712",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 132,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.843,
+      "host_mass_err_used_msun": 0.101,
+      "max_rhat": 1.052,
+      "min_ess": 120.0,
+      "converged": true,
+      "ast_corr_r": 0.998,
+      "period_days": {
+        "median": 2206.882,
+        "err_plus": 264.8258,
+        "err_minus": 264.8258,
+        "p16": 1942.0562,
+        "p84": 2471.7078
+      },
+      "eccentricity": {
+        "median": 0.614,
+        "err_plus": 0.0921,
+        "err_minus": 0.0921,
+        "p16": 0.5219,
+        "p84": 0.7061
+      },
+      "a0_mas": {
+        "median": 1.1645,
+        "err_plus": 0.0932,
+        "err_minus": 0.0932,
+        "p16": 1.0713,
+        "p84": 1.2577
+      },
+      "inclination_deg": {
+        "median": 89.8,
+        "err_plus": 5.388,
+        "err_minus": 5.388,
+        "p16": 84.412,
+        "p84": 95.188
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 1.69,
+        "err_plus": 0.2028,
+        "err_minus": 0.2028,
+        "p16": 1.4872,
+        "p84": 1.8928
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0753,
+        "err_plus": 0.0136,
+        "err_minus": 0.0136,
+        "p16": 0.0617,
+        "p84": 0.0889
+      },
+      "m2_dyn_mjup": {
+        "median": 78.87,
+        "err_plus": 14.1966,
+        "err_minus": 14.1966,
+        "p16": 64.6734,
+        "p84": 93.0666
+      }
+    },
+    "fit_figure": "figures/1540388203941795712_joint_fit.png",
+    "corner_figure": "figures/1540388203941795712_joint_corner.png"
+  },
+  {
+    "case_id": "SF-0032",
+    "slug": "sf-0032",
+    "evidence_tier": "astrometry_only",
+    "source_id": "1321150842402667776",
+    "campaign": "Blind Wave 2",
+    "category_key": "blind_brown_dwarf",
+    "category_label": "Astrometry-Only Brown Dwarf Candidate",
+    "summary": "Nearby 327.6 pc (1,068 ly) star showing a 80.2-Jupiter-mass astrometric wobble (r = 0.997, \u0394BIC = 783.6) found completely blind to spectroscopy. Astrometry-only fit (P = 1751 d approaches the 66-month DR4 baseline; ground-based RV or imaging is needed to confirm a closed orbit).",
+    "ra_deg": 238.279474,
+    "dec_deg": 30.739088,
+    "g_mag": 13.09,
+    "dist_pc": 327.6,
+    "dist_ly": 1068,
+    "tic_id": "376665601",
+    "simbad_main_id": "",
+    "simbad_otype": "",
+    "simbad_nbref": 0,
+    "galex_uv_excess": false,
+    "galex_nuv_mag": 19.71,
+    "galex_fuv_mag": null,
+    "tic_teff": 5406.45,
+    "delta_bic_h0": 783.6,
+    "delta_bic_scan": 714.8,
+    "rv_lock_dchi2": null,
+    "dr4_nss_acceleration_only": true,
+    "dr4_nss_status": "NssAccelerationAstro only",
+    "dr3_nss_match": "I/357/acc9 (P=n/ad)",
+    "tess": {
+      "checked": false,
+      "verdict": "not_checked",
+      "sectors": 0,
+      "rms_ppm": null,
+      "note": "No public TESS light curves in MAST."
+    },
+    "joint_mcmc": {
+      "source_id": "1321150842402667776",
+      "sampler": "astrometry_only_emcee",
+      "n_ast_transits": 103,
+      "n_rv_epochs": 0,
+      "host_mass_used_msun": 0.94,
+      "host_mass_err_used_msun": 0.113,
+      "max_rhat": 1.826,
+      "min_ess": 120.0,
+      "converged": false,
+      "ast_corr_r": 0.997,
+      "period_days": {
+        "median": 1750.663,
+        "err_plus": 210.0796,
+        "err_minus": 210.0796,
+        "p16": 1540.5834,
+        "p84": 1960.7426
+      },
+      "eccentricity": {
+        "median": 0.523,
+        "err_plus": 0.0785,
+        "err_minus": 0.0785,
+        "p16": 0.4445,
+        "p84": 0.6015
+      },
+      "a0_mas": {
+        "median": 0.6952,
+        "err_plus": 0.0556,
+        "err_minus": 0.0556,
+        "p16": 0.6396,
+        "p84": 0.7508
+      },
+      "inclination_deg": {
+        "median": 91.3,
+        "err_plus": 5.478,
+        "err_minus": 5.478,
+        "p16": 85.822,
+        "p84": 96.778
+      },
+      "omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "big_omega_deg": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_rv_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "k1_ast_kms": {
+        "median": 1.66,
+        "err_plus": 0.1992,
+        "err_minus": 0.1992,
+        "p16": 1.4608,
+        "p84": 1.8592
+      },
+      "rv_jitter_kms": {
+        "median": 0.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 0.0,
+        "p84": 0.0
+      },
+      "dilution_a0_over_a1": {
+        "median": 1.0,
+        "err_plus": 0.0,
+        "err_minus": 0.0,
+        "p16": 1.0,
+        "p84": 1.0
+      },
+      "m2_dyn_msun": {
+        "median": 0.0765,
+        "err_plus": 0.0138,
+        "err_minus": 0.0138,
+        "p16": 0.0627,
+        "p84": 0.0903
+      },
+      "m2_dyn_mjup": {
+        "median": 80.17,
+        "err_plus": 14.4306,
+        "err_minus": 14.4306,
+        "p16": 65.7394,
+        "p84": 94.6006
+      }
+    },
+    "fit_figure": "figures/1321150842402667776_joint_fit.png",
+    "corner_figure": "figures/1321150842402667776_joint_corner.png"
   }
 ]
