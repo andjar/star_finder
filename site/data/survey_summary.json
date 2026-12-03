@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "updated_date": "2026-12-03",
   "author": {
     "name": "Anders Hagen Jarmund",
@@ -17,49 +17,962 @@
     "blind_high_snr_hits": 46,
     "flagship_non_rejected_cases": 32,
     "dual_validated_cases": 23,
+    "dual_converged_cases": 20,
+    "dr4_rvs_sb1_cases": 21,
     "astrometry_only_substellar_cases": 9,
     "tess_verified_flat": 6,
     "confirmed_compact_or_planets": 0
+  },
+  "dr4_audit_summary": {
+    "n_targets": 32,
+    "NssTwoBodyOrbit": 0,
+    "NssTwoBodyOrbitSupp": 0,
+    "NssMultipleOrbits": 0,
+    "NssMultipleOrbitsSupp": 0,
+    "NssAccelerationAstro": 9,
+    "RvsTwoBodyOrbit": 21
+  },
+  "validation_benchmarks": {
+    "benchmark_a": {
+      "n_stars": 26,
+      "g_mag_range": [
+        10.12,
+        13.84
+      ],
+      "median_period_err_pct": 0.058,
+      "frac_period_within_2pct": 100.0,
+      "median_ecc_abs_err": 0.0075,
+      "median_inc_abs_err_deg": 0.21,
+      "median_k1_err_pct": 3.08,
+      "empirical_68_coverage_pct_vs_dpac": {
+        "p": 100.0,
+        "ecc": 84.6,
+        "inc": 88.5,
+        "a0": 96.2,
+        "k1": 76.9
+      }
+    },
+    "benchmark_a_sample_rows": [
+      {
+        "source_id": "117239795294950400",
+        "g_mag": 10.58,
+        "parallax_mas": 2.737,
+        "dpac": {
+          "period_days": 1101.2077,
+          "eccentricity": 0.6245,
+          "a0_mas": 2.0684,
+          "inclination_deg": 98.24,
+          "omega_deg": 333.49,
+          "big_omega_deg": 43.88,
+          "k1_kms": 12.082
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 1103.9222,
+            "err_plus": 4.4603,
+            "err_minus": 4.2321,
+            "p05": 1096.9655,
+            "p16": 1099.6901,
+            "p84": 1108.3825,
+            "p95": 1111.2288
+          },
+          "eccentricity": {
+            "median": 0.6337,
+            "err_plus": 0.0238,
+            "err_minus": 0.0243,
+            "p05": 0.5918,
+            "p16": 0.6094,
+            "p84": 0.6575,
+            "p95": 0.6736
+          },
+          "inclination_deg": {
+            "median": 97.9587,
+            "err_plus": 0.4557,
+            "err_minus": 0.4321,
+            "p05": 97.2148,
+            "p16": 97.5266,
+            "p84": 98.4145,
+            "p95": 98.6962
+          },
+          "a0_mas": {
+            "median": 2.1059,
+            "err_plus": 0.065,
+            "err_minus": 0.0646,
+            "p05": 2.0009,
+            "p16": 2.0412,
+            "p84": 2.1709,
+            "p95": 2.2176
+          },
+          "k1_rv_kms": {
+            "median": 12.2887,
+            "err_plus": 0.7847,
+            "err_minus": 0.7753,
+            "p05": 11.0875,
+            "p16": 11.5135,
+            "p84": 13.0734,
+            "p95": 13.6629
+          },
+          "f_phot": {
+            "median": 0.7909,
+            "err_plus": 0.0352,
+            "err_minus": 0.0349,
+            "p05": 0.7337,
+            "p16": 0.7561,
+            "p84": 0.8261,
+            "p95": 0.8492
+          },
+          "converged": false,
+          "max_rhat": 1.0639
+        },
+        "z_scores": {
+          "p": 0.641,
+          "ecc": 0.379,
+          "inc": -0.617,
+          "a0": 0.58,
+          "k1": 0.267
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "117266729033935360",
+        "g_mag": 11.59,
+        "parallax_mas": 2.463,
+        "dpac": {
+          "period_days": 557.5841,
+          "eccentricity": 0.3424,
+          "a0_mas": 1.2942,
+          "inclination_deg": 115.04,
+          "omega_deg": 129.21,
+          "big_omega_deg": 247.89,
+          "k1_kms": 9.891
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 557.2366,
+            "err_plus": 1.2656,
+            "err_minus": 1.148,
+            "p05": 555.2984,
+            "p16": 556.0886,
+            "p84": 558.5022,
+            "p95": 559.3964
+          },
+          "eccentricity": {
+            "median": 0.3345,
+            "err_plus": 0.0323,
+            "err_minus": 0.0301,
+            "p05": 0.2819,
+            "p16": 0.3044,
+            "p84": 0.3668,
+            "p95": 0.3886
+          },
+          "inclination_deg": {
+            "median": 115.2357,
+            "err_plus": 0.9046,
+            "err_minus": 0.8174,
+            "p05": 113.8372,
+            "p16": 114.4183,
+            "p84": 116.1403,
+            "p95": 116.6989
+          },
+          "a0_mas": {
+            "median": 1.2835,
+            "err_plus": 0.019,
+            "err_minus": 0.018,
+            "p05": 1.2522,
+            "p16": 1.2655,
+            "p84": 1.3025,
+            "p95": 1.3148
+          },
+          "k1_rv_kms": {
+            "median": 10.0764,
+            "err_plus": 0.2819,
+            "err_minus": 0.268,
+            "p05": 9.6413,
+            "p16": 9.8085,
+            "p84": 10.3584,
+            "p95": 10.5496
+          },
+          "f_phot": {
+            "median": 0.9727,
+            "err_plus": 0.0174,
+            "err_minus": 0.0252,
+            "p05": 0.9304,
+            "p16": 0.9475,
+            "p84": 0.9901,
+            "p95": 0.9972
+          },
+          "converged": false,
+          "max_rhat": 1.0673
+        },
+        "z_scores": {
+          "p": -0.275,
+          "ecc": -0.245,
+          "inc": 0.239,
+          "a0": -0.563,
+          "k1": 0.692
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "117267931624776320",
+        "g_mag": 11.18,
+        "parallax_mas": 1.838,
+        "dpac": {
+          "period_days": 1144.6287,
+          "eccentricity": 0.3204,
+          "a0_mas": 1.5163,
+          "inclination_deg": 22.64,
+          "omega_deg": 43.37,
+          "big_omega_deg": 97.89,
+          "k1_kms": 3.158
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 1146.0767,
+            "err_plus": 2.9711,
+            "err_minus": 2.759,
+            "p05": 1141.533,
+            "p16": 1143.3177,
+            "p84": 1149.0478,
+            "p95": 1150.922
+          },
+          "eccentricity": {
+            "median": 0.3181,
+            "err_plus": 0.015,
+            "err_minus": 0.0145,
+            "p05": 0.2947,
+            "p16": 0.3037,
+            "p84": 0.3332,
+            "p95": 0.3421
+          },
+          "inclination_deg": {
+            "median": 19.6586,
+            "err_plus": 1.8101,
+            "err_minus": 2.2127,
+            "p05": 16.0227,
+            "p16": 17.4459,
+            "p84": 21.4687,
+            "p95": 22.4201
+          },
+          "a0_mas": {
+            "median": 1.5032,
+            "err_plus": 0.0149,
+            "err_minus": 0.0154,
+            "p05": 1.4789,
+            "p16": 1.4879,
+            "p84": 1.5182,
+            "p95": 1.5283
+          },
+          "k1_rv_kms": {
+            "median": 3.0668,
+            "err_plus": 0.2372,
+            "err_minus": 0.2307,
+            "p05": 2.6577,
+            "p16": 2.8361,
+            "p84": 3.3039,
+            "p95": 3.4905
+          },
+          "f_phot": {
+            "median": 0.9106,
+            "err_plus": 0.0602,
+            "err_minus": 0.1005,
+            "p05": 0.7269,
+            "p16": 0.8101,
+            "p84": 0.9707,
+            "p95": 0.9908
+          },
+          "converged": false,
+          "max_rhat": 1.1151
+        },
+        "z_scores": {
+          "p": 0.525,
+          "ecc": -0.153,
+          "inc": -1.647,
+          "a0": -0.879,
+          "k1": -0.384
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": false,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "118635728385179136",
+        "g_mag": 13.24,
+        "parallax_mas": 2.001,
+        "dpac": {
+          "period_days": 700.4311,
+          "eccentricity": 0.0272,
+          "a0_mas": 1.2997,
+          "inclination_deg": 90.32,
+          "omega_deg": 24.96,
+          "big_omega_deg": 0.16,
+          "k1_kms": 10.879
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 701.2583,
+            "err_plus": 1.3126,
+            "err_minus": 1.208,
+            "p05": 699.1802,
+            "p16": 700.0503,
+            "p84": 702.5709,
+            "p95": 703.3182
+          },
+          "eccentricity": {
+            "median": 0.0284,
+            "err_plus": 0.0112,
+            "err_minus": 0.012,
+            "p05": 0.0109,
+            "p16": 0.0163,
+            "p84": 0.0395,
+            "p95": 0.0505
+          },
+          "inclination_deg": {
+            "median": 89.9544,
+            "err_plus": 0.8344,
+            "err_minus": 0.6593,
+            "p05": 88.8321,
+            "p16": 89.2951,
+            "p84": 90.7887,
+            "p95": 91.2463
+          },
+          "a0_mas": {
+            "median": 1.2965,
+            "err_plus": 0.0121,
+            "err_minus": 0.0121,
+            "p05": 1.2777,
+            "p16": 1.2844,
+            "p84": 1.3086,
+            "p95": 1.3138
+          },
+          "k1_rv_kms": {
+            "median": 11.2588,
+            "err_plus": 1.0482,
+            "err_minus": 0.6986,
+            "p05": 10.226,
+            "p16": 10.5602,
+            "p84": 12.307,
+            "p95": 13.1365
+          },
+          "f_phot": {
+            "median": 0.8916,
+            "err_plus": 0.063,
+            "err_minus": 0.0747,
+            "p05": 0.7654,
+            "p16": 0.8169,
+            "p84": 0.9547,
+            "p95": 0.9819
+          },
+          "converged": false,
+          "max_rhat": 1.3855
+        },
+        "z_scores": {
+          "p": 0.685,
+          "ecc": 0.1,
+          "inc": -0.438,
+          "a0": -0.264,
+          "k1": 0.544
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "118793302145662720",
+        "g_mag": 12.16,
+        "parallax_mas": 2.582,
+        "dpac": {
+          "period_days": 886.0593,
+          "eccentricity": 0.2756,
+          "a0_mas": 0.8683,
+          "inclination_deg": 77.04,
+          "omega_deg": 221.89,
+          "big_omega_deg": 94.14,
+          "k1_kms": 3.789
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 884.6096,
+            "err_plus": 5.1418,
+            "err_minus": 4.7785,
+            "p05": 876.7223,
+            "p16": 879.831,
+            "p84": 889.7513,
+            "p95": 893.3878
+          },
+          "eccentricity": {
+            "median": 0.2709,
+            "err_plus": 0.0366,
+            "err_minus": 0.0337,
+            "p05": 0.2147,
+            "p16": 0.2372,
+            "p84": 0.3076,
+            "p95": 0.3292
+          },
+          "inclination_deg": {
+            "median": 76.9322,
+            "err_plus": 0.8766,
+            "err_minus": 0.8378,
+            "p05": 75.4363,
+            "p16": 76.0944,
+            "p84": 77.8087,
+            "p95": 78.4323
+          },
+          "a0_mas": {
+            "median": 0.8515,
+            "err_plus": 0.0202,
+            "err_minus": 0.0182,
+            "p05": 0.8215,
+            "p16": 0.8332,
+            "p84": 0.8716,
+            "p95": 0.8846
+          },
+          "k1_rv_kms": {
+            "median": 4.3163,
+            "err_plus": 0.2191,
+            "err_minus": 0.1835,
+            "p05": 4.0373,
+            "p16": 4.1329,
+            "p84": 4.5354,
+            "p95": 4.7395
+          },
+          "f_phot": {
+            "median": 0.9577,
+            "err_plus": 0.0303,
+            "err_minus": 0.0514,
+            "p05": 0.8728,
+            "p16": 0.9062,
+            "p84": 0.9879,
+            "p95": 0.9968
+          },
+          "converged": false,
+          "max_rhat": 1.067
+        },
+        "z_scores": {
+          "p": -0.282,
+          "ecc": -0.128,
+          "inc": -0.123,
+          "a0": -0.832,
+          "k1": 2.874
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": false
+        }
+      },
+      {
+        "source_id": "119499115594804096",
+        "g_mag": 12.1,
+        "parallax_mas": 1.594,
+        "dpac": {
+          "period_days": 280.5444,
+          "eccentricity": 0.2674,
+          "a0_mas": 0.5347,
+          "inclination_deg": 106.68,
+          "omega_deg": 214.56,
+          "big_omega_deg": 269.26,
+          "k1_kms": 17.568
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 280.2119,
+            "err_plus": 0.6058,
+            "err_minus": 0.5322,
+            "p05": 279.3454,
+            "p16": 279.6797,
+            "p84": 280.8177,
+            "p95": 281.2291
+          },
+          "eccentricity": {
+            "median": 0.2489,
+            "err_plus": 0.0447,
+            "err_minus": 0.0385,
+            "p05": 0.1837,
+            "p16": 0.2104,
+            "p84": 0.2936,
+            "p95": 0.324
+          },
+          "inclination_deg": {
+            "median": 106.6567,
+            "err_plus": 1.7494,
+            "err_minus": 1.7207,
+            "p05": 103.7813,
+            "p16": 104.9361,
+            "p84": 108.4061,
+            "p95": 109.626
+          },
+          "a0_mas": {
+            "median": 0.5275,
+            "err_plus": 0.0148,
+            "err_minus": 0.0144,
+            "p05": 0.5025,
+            "p16": 0.5131,
+            "p84": 0.5424,
+            "p95": 0.5542
+          },
+          "k1_rv_kms": {
+            "median": 17.4572,
+            "err_plus": 0.9935,
+            "err_minus": 0.9431,
+            "p05": 15.7706,
+            "p16": 16.5141,
+            "p84": 18.4508,
+            "p95": 19.212
+          },
+          "f_phot": {
+            "median": 0.7279,
+            "err_plus": 0.0457,
+            "err_minus": 0.0403,
+            "p05": 0.6604,
+            "p16": 0.6876,
+            "p84": 0.7736,
+            "p95": 0.8103
+          },
+          "converged": false,
+          "max_rhat": 1.0618
+        },
+        "z_scores": {
+          "p": -0.549,
+          "ecc": -0.414,
+          "inc": -0.013,
+          "a0": -0.486,
+          "k1": -0.112
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "119597423102651136",
+        "g_mag": 12.13,
+        "parallax_mas": 1.648,
+        "dpac": {
+          "period_days": 925.6167,
+          "eccentricity": 0.5756,
+          "a0_mas": 1.2695,
+          "inclination_deg": 74.66,
+          "omega_deg": 7.05,
+          "big_omega_deg": 252.03,
+          "k1_kms": 10.273
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 928.6535,
+            "err_plus": 4.45,
+            "err_minus": 4.3032,
+            "p05": 921.5548,
+            "p16": 924.3503,
+            "p84": 933.1034,
+            "p95": 935.7502
+          },
+          "eccentricity": {
+            "median": 0.6317,
+            "err_plus": 0.0516,
+            "err_minus": 0.051,
+            "p05": 0.5464,
+            "p16": 0.5807,
+            "p84": 0.6834,
+            "p95": 0.7241
+          },
+          "inclination_deg": {
+            "median": 74.629,
+            "err_plus": 1.477,
+            "err_minus": 1.5983,
+            "p05": 72.1034,
+            "p16": 73.0307,
+            "p84": 76.1061,
+            "p95": 77.0311
+          },
+          "a0_mas": {
+            "median": 1.304,
+            "err_plus": 0.068,
+            "err_minus": 0.0641,
+            "p05": 1.198,
+            "p16": 1.2398,
+            "p84": 1.3719,
+            "p95": 1.4244
+          },
+          "k1_rv_kms": {
+            "median": 12.3469,
+            "err_plus": 2.2074,
+            "err_minus": 1.398,
+            "p05": 10.1792,
+            "p16": 10.9489,
+            "p84": 14.5543,
+            "p95": 16.7743
+          },
+          "f_phot": {
+            "median": 0.9321,
+            "err_plus": 0.0453,
+            "err_minus": 0.0722,
+            "p05": 0.8085,
+            "p16": 0.8599,
+            "p84": 0.9774,
+            "p95": 0.9919
+          },
+          "converged": false,
+          "max_rhat": 1.085
+        },
+        "z_scores": {
+          "p": 0.706,
+          "ecc": 1.1,
+          "inc": -0.021,
+          "a0": 0.538,
+          "k1": 1.483
+        },
+        "in_68": {
+          "p": true,
+          "ecc": false,
+          "inc": true,
+          "a0": true,
+          "k1": false
+        }
+      },
+      {
+        "source_id": "119870136345982208",
+        "g_mag": 11.12,
+        "parallax_mas": 1.733,
+        "dpac": {
+          "period_days": 858.9276,
+          "eccentricity": 0.1746,
+          "a0_mas": 0.724,
+          "inclination_deg": 82.74,
+          "omega_deg": 162.86,
+          "big_omega_deg": 260.18,
+          "k1_kms": 5.396
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 857.3875,
+            "err_plus": 4.144,
+            "err_minus": 4.1881,
+            "p05": 850.4204,
+            "p16": 853.1994,
+            "p84": 861.5315,
+            "p95": 864.655
+          },
+          "eccentricity": {
+            "median": 0.1525,
+            "err_plus": 0.0346,
+            "err_minus": 0.0362,
+            "p05": 0.0887,
+            "p16": 0.1163,
+            "p84": 0.1871,
+            "p95": 0.2106
+          },
+          "inclination_deg": {
+            "median": 82.6972,
+            "err_plus": 1.1928,
+            "err_minus": 1.1275,
+            "p05": 80.7951,
+            "p16": 81.5696,
+            "p84": 83.8899,
+            "p95": 84.7627
+          },
+          "a0_mas": {
+            "median": 0.7083,
+            "err_plus": 0.0218,
+            "err_minus": 0.0212,
+            "p05": 0.6732,
+            "p16": 0.6872,
+            "p84": 0.7302,
+            "p95": 0.744
+          },
+          "k1_rv_kms": {
+            "median": 5.5721,
+            "err_plus": 0.3122,
+            "err_minus": 0.253,
+            "p05": 5.1482,
+            "p16": 5.3192,
+            "p84": 5.8843,
+            "p95": 6.0989
+          },
+          "f_phot": {
+            "median": 0.9377,
+            "err_plus": 0.0414,
+            "err_minus": 0.0519,
+            "p05": 0.8511,
+            "p16": 0.8858,
+            "p84": 0.9791,
+            "p95": 0.9921
+          },
+          "converged": false,
+          "max_rhat": 1.0871
+        },
+        "z_scores": {
+          "p": -0.372,
+          "ecc": -0.639,
+          "inc": -0.036,
+          "a0": -0.72,
+          "k1": 0.696
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "120230570001674112",
+        "g_mag": 11.27,
+        "parallax_mas": 2.335,
+        "dpac": {
+          "period_days": 948.1122,
+          "eccentricity": 0.136,
+          "a0_mas": 1.2134,
+          "inclination_deg": 63.6,
+          "omega_deg": 13.73,
+          "big_omega_deg": 279.76,
+          "k1_kms": 5.482
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 947.9477,
+            "err_plus": 3.2812,
+            "err_minus": 3.1874,
+            "p05": 942.4347,
+            "p16": 944.7604,
+            "p84": 951.2289,
+            "p95": 953.5623
+          },
+          "eccentricity": {
+            "median": 0.1219,
+            "err_plus": 0.0198,
+            "err_minus": 0.0191,
+            "p05": 0.0888,
+            "p16": 0.1027,
+            "p84": 0.1417,
+            "p95": 0.1553
+          },
+          "inclination_deg": {
+            "median": 63.3769,
+            "err_plus": 0.9146,
+            "err_minus": 1.0122,
+            "p05": 61.6723,
+            "p16": 62.3647,
+            "p84": 64.2915,
+            "p95": 64.9633
+          },
+          "a0_mas": {
+            "median": 1.2014,
+            "err_plus": 0.017,
+            "err_minus": 0.0173,
+            "p05": 1.1709,
+            "p16": 1.1842,
+            "p84": 1.2184,
+            "p95": 1.2315
+          },
+          "k1_rv_kms": {
+            "median": 5.6929,
+            "err_plus": 0.3414,
+            "err_minus": 0.2497,
+            "p05": 5.3359,
+            "p16": 5.4432,
+            "p84": 6.0344,
+            "p95": 6.2673
+          },
+          "f_phot": {
+            "median": 0.9366,
+            "err_plus": 0.0421,
+            "err_minus": 0.0556,
+            "p05": 0.8457,
+            "p16": 0.881,
+            "p84": 0.9787,
+            "p95": 0.9924
+          },
+          "converged": false,
+          "max_rhat": 1.0757
+        },
+        "z_scores": {
+          "p": -0.05,
+          "ecc": -0.712,
+          "inc": -0.244,
+          "a0": -0.706,
+          "k1": 0.845
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": true,
+          "a0": true,
+          "k1": true
+        }
+      },
+      {
+        "source_id": "121750060711368704",
+        "g_mag": 11.23,
+        "parallax_mas": 5.598,
+        "dpac": {
+          "period_days": 1159.534,
+          "eccentricity": 0.2908,
+          "a0_mas": 4.5266,
+          "inclination_deg": 76.47,
+          "omega_deg": 151.07,
+          "big_omega_deg": 294.43,
+          "k1_kms": 8.569
+        },
+        "star_finder": {
+          "period_days": {
+            "median": 1158.9923,
+            "err_plus": 1.2448,
+            "err_minus": 1.0696,
+            "p05": 1157.1538,
+            "p16": 1157.9227,
+            "p84": 1160.237,
+            "p95": 1161.0719
+          },
+          "eccentricity": {
+            "median": 0.2933,
+            "err_plus": 0.0082,
+            "err_minus": 0.009,
+            "p05": 0.2785,
+            "p16": 0.2843,
+            "p84": 0.3015,
+            "p95": 0.3065
+          },
+          "inclination_deg": {
+            "median": 76.7291,
+            "err_plus": 0.2168,
+            "err_minus": 0.2251,
+            "p05": 76.3588,
+            "p16": 76.504,
+            "p84": 76.9459,
+            "p95": 77.0887
+          },
+          "a0_mas": {
+            "median": 4.5707,
+            "err_plus": 0.039,
+            "err_minus": 0.037,
+            "p05": 4.5077,
+            "p16": 4.5336,
+            "p84": 4.6097,
+            "p95": 4.637
+          },
+          "k1_rv_kms": {
+            "median": 8.6683,
+            "err_plus": 0.4267,
+            "err_minus": 0.3942,
+            "p05": 8.0327,
+            "p16": 8.2741,
+            "p84": 9.0951,
+            "p95": 9.3669
+          },
+          "f_phot": {
+            "median": 0.8995,
+            "err_plus": 0.0412,
+            "err_minus": 0.0385,
+            "p05": 0.835,
+            "p16": 0.8611,
+            "p84": 0.9407,
+            "p95": 0.9662
+          },
+          "converged": false,
+          "max_rhat": 1.0621
+        },
+        "z_scores": {
+          "p": -0.435,
+          "ecc": 0.278,
+          "inc": 1.151,
+          "a0": 1.192,
+          "k1": 0.252
+        },
+        "in_68": {
+          "p": true,
+          "ecc": true,
+          "inc": false,
+          "a0": false,
+          "k1": true
+        }
+      }
+    ],
+    "benchmark_b": {
+      "null_n": 100,
+      "null_false_positives": 0,
+      "null_fpr_pct": 0.0,
+      "null_fpr_95_upper_pct": 2.95,
+      "n_injections": 32,
+      "overall_68_ci_coverage_pct": 61.3,
+      "high_ecc_ge_045_68_ci_coverage_pct": 64.0,
+      "per_param_68_ci_coverage_pct": {
+        "p": 59.4,
+        "ecc": 71.9,
+        "inc": 53.1,
+        "k1": 50.0,
+        "m2": 71.9
+      },
+      "dark_compact_tpr": "8/8",
+      "substellar_bd_tpr": "7/8",
+      "luminous_dilution_rejection": "8/8"
+    }
   },
   "campaigns": [
     {
       "id": "SF-CAM-01",
       "name": "Joint 3D Pilot",
-      "track": "Track A (RVS + Astrometry)",
+      "track": "Track A (DR4 RvsTwoBodyOrbit SB1 + Astrometry)",
       "regions": "0-5 (6)",
-      "hits": "34 dual-validated 3D orbits",
+      "hits": "34 joint 3D orbits",
       "status": "Completed"
     },
     {
       "id": "SF-CAM-02",
       "name": "Rare Exotics Wave 1",
-      "track": "Track A (RVS + Astrometry)",
+      "track": "Track A (DR4 RvsTwoBodyOrbit SB1 + Astrometry)",
       "regions": "6-45 (40)",
-      "hits": "16 rare exotic candidates",
+      "hits": "16 exotic-lane candidates",
       "status": "Completed"
     },
     {
       "id": "SF-CAM-03",
       "name": "Rare Exotics Wave 2",
-      "track": "Track A (RVS + Astrometry)",
+      "track": "Track A (DR4 RvsTwoBodyOrbit SB1 + Astrometry)",
       "regions": "46-165 (120)",
-      "hits": "20 rare exotic candidates",
+      "hits": "20 exotic-lane candidates",
       "status": "Completed"
     },
     {
       "id": "SF-CAM-04",
       "name": "Rare Exotics Wave 3",
-      "track": "Track A (RVS + Astrometry)",
+      "track": "Track A (DR4 RvsTwoBodyOrbit SB1 + Astrometry)",
       "regions": "166-565 (400)",
-      "hits": "71 rare exotic candidates",
+      "hits": "71 exotic-lane candidates",
       "status": "Completed"
     },
     {
       "id": "SF-CAM-05",
-      "name": "Blind Astrometry Calibration",
+      "name": "Blind Astrometry Pilot",
       "track": "Track B (Blind Non-RVS)",
       "regions": "0-79 (80)",
-      "hits": "7 hits (Zeta Aur, HD 8673 b)",
+      "hits": "7 blind astrometric detections",
       "status": "Completed"
     },
     {
@@ -67,46 +980,8 @@
       "name": "Blind Astrometry Wave 2",
       "track": "Track B (Blind Non-RVS)",
       "regions": "80-329 (250)",
-      "hits": "39 hits (2 flagship UV WDs)",
+      "hits": "39 blind detections (2 dual UV WDs, 9 substellar)",
       "status": "Completed"
-    }
-  ],
-  "blind_calibration": [
-    {
-      "source_id": "200929706966014976",
-      "name": "Zeta Aurigae",
-      "p_days": 986.4,
-      "inc_deg": 88.5,
-      "m2": "1.94 Msun",
-      "r_ast": 0.997,
-      "note": "Matches canonical K4Ib+B5V eclipsing orbit (972.2 d, ~88 deg)."
-    },
-    {
-      "source_id": "317350357498173312",
-      "name": "HD 8673 b",
-      "p_days": 1817.6,
-      "inc_deg": 92.3,
-      "m2": "12.6 M_Jup",
-      "r_ast": 0.996,
-      "note": "Matches published 13.25 M_Jup companion; missed by DR4 GaiaExoplanetCandidates."
-    },
-    {
-      "source_id": "127114543583090176",
-      "name": "35 Ari",
-      "p_days": 543.8,
-      "inc_deg": 155.1,
-      "m2": "1.49 Msun",
-      "r_ast": 0.998,
-      "note": "Known B3V spectroscopic binary recovered blind."
-    },
-    {
-      "source_id": "135039063187620864",
-      "name": "15 Tri",
-      "p_days": 1003.0,
-      "inc_deg": 147.5,
-      "m2": "0.47 Msun",
-      "r_ast": 0.991,
-      "note": "Known M3III + hot UV companion recovered blind with GALEX excess."
     }
   ],
   "exclusions_summary": [
@@ -121,7 +996,7 @@
       "examples": "2019527883590218240, 2855636451310918784, 2044059014451089664, 2988427872213366656, 1644367399375346816"
     },
     {
-      "category": "Photocenter-diluted luminous binaries (a0/a1 < 0.50)",
+      "category": "Photocenter-diluted luminous binaries (f_phot < 0.50)",
       "count": 6,
       "examples": "1754431094594534784, 455164661051842560, 419167818594805376, 1612724146219139712, 1753652880881788928, 1033016020682107264"
     },

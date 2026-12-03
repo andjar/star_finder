@@ -38,6 +38,15 @@ def test_site_build_links_assets_and_disclosures() -> None:
         assert (out_dir / c["fit_figure"]).exists(), f"Missing fit figure: {c['fit_figure']}"
         assert (out_dir / c["corner_figure"]).exists(), f"Missing corner figure: {c['corner_figure']}"
 
+    # Verify calibrated v3 physical bounds & benchmarks
+    for c in cases:
+        if c.get("evidence_tier") == "dual_ast_rvs":
+            jm = c["joint_mcmc"]
+            assert jm["dilution_a0_over_a1"]["median"] <= 1.0, f"Unphysical f_phot > 1 on {c['source_id']}"
+            assert jm.get("posterior_probabilities") is not None, f"Missing posterior_probabilities on {c['source_id']}"
+    assert (out_dir / "figures" / "dr4_official_orbit_benchmark.png").exists()
+    assert (out_dir / "figures" / "injection_recovery_calibration.png").exists()
+
     # Verify all relative href/src links inside every generated HTML page resolve on disk
     html_files = list(out_dir.rglob("*.html"))
     assert len(html_files) == len(cases) + 4
@@ -45,6 +54,9 @@ def test_site_build_links_assets_and_disclosures() -> None:
         txt = hf.read_text(encoding="utf-8")
         # Privacy check: never leak institutional affiliation
         assert not re.search(r"\bNTNU\b", txt, flags=re.IGNORECASE), f"Unexpected institutional mention in {hf}"
+        # Tone / hygiene checks: zero hype claims or leftover placeholders
+        assert "verified-novel" not in txt.lower(), f"Hype wording 'verified-novel' leaked into {hf}"
+        assert "ZENODO_DOI_PLACEHOLDER" not in txt, f"Placeholder leaked into {hf}"
         # Every page footer declares Google Neon and Transit Trials site inspiration transparently
         assert "Google Neon" in txt, f"Missing Google Neon disclosure in {hf}"
         assert "https://derek.io/transit-trials/" in txt, f"Missing Transit Trials attribution in {hf}"

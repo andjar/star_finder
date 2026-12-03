@@ -394,7 +394,11 @@ def run_exotic_dr4_hunt(
 
         sp_df = _stream_matching_ids_from_parquet_keys(sec["spurious_keys"], keep_ids, ["source_id", "astro_scanangle_sig35"])
         sp_lookup = (
-            {int(r["source_id"]): float(r["astro_scanangle_sig35"]) for _, r in sp_df.iterrows() if pd.notna(r["astro_scanangle_sig35"])}
+            {
+                int(sid_v): float(sig_v)
+                for sid_v, sig_v in zip(sp_df["source_id"].astype("int64"), sp_df["astro_scanangle_sig35"])
+                if pd.notna(sig_v)
+            }
             if len(sp_df) > 0
             else {}
         )

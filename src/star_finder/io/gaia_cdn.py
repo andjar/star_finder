@@ -123,6 +123,64 @@ def list_s3_prefix(prefix: str, max_keys: int = 100) -> tuple[list[str], list[tu
     return dirs, files
 
 
+def list_s3_prefix_all(prefix: str) -> tuple[list[str], list[tuple[str, int]]]:
+    """Exhaustively paginate an S3 prefix until IsTruncated is false (zero truncation)."""
+    all_dirs: list[str] = []
+    all_files: list[tuple[str, int]] = []
+    marker: str | None = None
+    while True:
+        url = f"{S3_LIST_BASE}?delimiter=/&max-keys=1000&prefix={prefix}"
+        if marker:
+            url += f"&marker={marker}"
+        last_err: Exception | None = None
+        r = None
+        for attempt in range(7):
+            try:
+                r = _HTTP_SESSION.get(url, timeout=25)
+                if r.status_code in (429, 500, 502, 503, 504):
+                    retry_after = r.headers.get("Retry-After")
+                    wait_s = float(retry_after) if (retry_after and retry_after.isdigit()) else min(45.0, 2.5 * (2**attempt))
+                    last_err = RuntimeError(f"HTTP {r.status_code} for {url}")
+                    time.sleep(wait_s)
+                    continue
+                r.raise_for_status()
+                break
+            except Exception as exc:
+                last_err = exc
+                time.sleep(min(30.0, 1.5 * (2**attempt)))
+        else:
+            raise RuntimeError(f"Exhaustive S3 list failed for {prefix}: {last_err}")
+        assert r is not None
+        root = ET.fromstring(r.content)
+        ns = {"s3": root.tag.split("}")[0].strip("{")} if "}" in root.tag else {}
+        p_tag = "s3:CommonPrefixes" if ns else "CommonPrefixes"
+        pref_tag = "s3:Prefix" if ns else "Prefix"
+        c_tag = "s3:Contents" if ns else "Contents"
+        k_tag = "s3:Key" if ns else "Key"
+        sz_tag = "s3:Size" if ns else "Size"
+        tr_tag = "s3:IsTruncated" if ns else "IsTruncated"
+        nm_tag = "s3:NextMarker" if ns else "NextMarker"
+
+        dirs = [el.findtext(pref_tag, "", ns) for el in root.findall(p_tag, ns)]
+        files = [(el.findtext(k_tag, "", ns), int(el.findtext(sz_tag, "0", ns))) for el in root.findall(c_tag, ns)]
+        all_dirs.extend(dirs)
+        all_files.extend(files)
+
+        is_trunc = (root.findtext(tr_tag, "false", ns) or "false").lower() == "true"
+        if not is_trunc:
+            break
+        next_marker = root.findtext(nm_tag, "", ns)
+        if next_marker:
+            marker = next_marker
+        elif files:
+            marker = files[-1][0]
+        elif dirs:
+            marker = dirs[-1]
+        else:
+            break
+    return all_dirs, all_files
+
+
 def read_remote_parquet(
     key: str,
     columns: list[str] | None = None,
